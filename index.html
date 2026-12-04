@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JM NextWeb | Il tuo valore, la nostra missione</title>
+<meta name="description" content="JM NextWeb crea siti vetrina e automatizza le prenotazioni per piccole imprese e professionisti.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta name="theme-color" content="#030a1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="home">
+<header id="hdr">
+  <nav class="nav" aria-label="Principale">
+    <a class="logo" href="index.html"><img src="assets/logo.webp" alt="" width="44" height="44"><span class="silver">JM NextWeb</span></a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="links" aria-label="Apri il menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <ul id="links">
+      <li class="dd"><button type="button" aria-expanded="false">Servizi<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="menu-pop"><a href="prenotazioni-online.html"><i><svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="5"/><path d="M4 13h24M11 3v6M21 3v6"/></svg></i><span><b>Prenotazioni online</b><small>I clienti prenotano da soli, 24 ore su 24</small></span></a><a href="automazioni.html"><i><svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3L6 18h9l-2 11 12-15h-9z"/></svg></i><span><b>Automazioni</b><small>Promemoria, risposte e richieste in automatico</small></span></a><a href="siti-vetrina.html"><i><svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="26" height="18" rx="3"/><path d="M3 11h26M11 28h10M16 23v5"/></svg></i><span><b>Siti vetrina</b><small>Il tuo sito su misura, creato da zero</small></span></a></div></li>
+      <li class="dd"><button type="button" aria-expanded="false">Agenzia<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="menu-pop"><a href="chi-siamo.html"><i><svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="5"/><circle cx="23" cy="13" r="4"/><path d="M2 27c1-5 5-8 9-8s8 3 9 8M20 20c4 0 8 2 10 6"/></svg></i><span><b>Chi siamo e missione</b><small>La nostra storia e perché esistiamo</small></span></a><a href="come-lavoriamo.html"><i><svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="25" r="3"/><circle cx="25" cy="7" r="3"/><path d="M10 25h9a5 5 0 000-10h-6a5 5 0 010-10h9"/></svg></i><span><b>Come lavoriamo</b><small>Dall'idea al lancio in quattro passi</small></span></a></div></li>
+      <li><a href="demo.html">Demo live</a></li>
+      <li><a href="contatti.html">Contatti</a></li>
+      <li><a class="btn pri" href="contatti.html#modulo">Consulenza gratuita</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="portal" aria-hidden="true">
+    <svg viewBox="0 0 1000 1000">
+      <defs>
+        <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd4ff"/><stop offset=".5" stop-color="#1677ff"/><stop offset="1" stop-color="#3fd4ff"/></linearGradient>
+        <linearGradient id="og" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1677ff" stop-opacity="0"/><stop offset=".35" stop-color="#1677ff"/><stop offset=".8" stop-color="#3fd4ff"/><stop offset="1" stop-color="#3fd4ff" stop-opacity="0"/></linearGradient>
+        <filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <circle class="ring" cx="500" cy="500" r="480"/>
+      <path class="orb" id="orbit" d="M40 640 C 220 470, 760 330, 980 400"/>
+      <circle class="comet" r="7" fill="#e9fbff" filter="url(#gl)" opacity=".95"><animateMotion dur="7s" repeatCount="indefinite" begin="2s" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".5 0 .5 1"><mpath href="#orbit"/></animateMotion></circle>
+    </svg>
+  </div>
+
+  <div class="core">
+    <h1 class="silver"><span>Il tuo valore,</span><span>la nostra missione</span></h1>
+    <p class="what">Creiamo <b>siti vetrina</b> e <b>automatizziamo le prenotazioni</b> per piccole imprese e professionisti. Più clienti, meno telefonate, più tempo per il tuo lavoro.</p>
+    <div class="doors">
+      <a class="btn pri" href="prenotazioni-online.html">Ho già un sito: automatizzalo</a>
+      <a class="btn out" href="siti-vetrina.html">Mi serve un sito nuovo</a>
+    </div>
+    <div class="sats" id="sats"></div>
+  </div>
+
+  <div id="satsWide"></div>
+</section>
+
+<section class="split" id="cosa-facciamo">
+  <div class="door" id="automazioni">
+    <p class="q">Hai già un sito?</p>
+    <h2 class="silver">Lo facciamo lavorare al posto tuo</h2>
+    <p>Aggiungiamo al tuo sito strumenti che gestiscono da soli le prenotazioni e le richieste dei clienti, senza rifarlo da capo.</p>
+    <div class="mock" aria-hidden="true">
+      <div class="mbar"><i></i><i></i><i></i><span>il-tuo-sito.it/prenota</span></div>
+      <div class="cal">
+        <div>
+          <div class="days"><span>Lun</span><span class="on">Mar</span><span>Mer</span><span>Gio</span><span>Ven</span></div>
+          <div class="hours"><span>09:30</span><span class="on">11:00</span><span>15:30</span><span>17:00</span></div>
+        </div>
+        <div style="display:grid;gap:8px;align-content:start">
+          <div class="ok"><i>✓</i><span><b>Confermata</b>Martedì, 11:00</span></div>
+          <div class="ok"><i>✓</i><span><b>Promemoria</b>Programmato</span></div>
+        </div>
+      </div>
+    </div>
+    <ul>
+      <li>Prenotazioni online 24 ore su 24, con calendario sempre aggiornato</li>
+      <li>Conferme e promemoria automatici ai clienti</li>
+      <li>Richieste e preventivi che arrivano già in ordine</li>
+    </ul>
+    <a class="btn pri" href="prenotazioni-online.html">Scopri le prenotazioni online</a>
+  </div>
+  <div class="door" id="siti">
+    <p class="q">Non hai ancora un sito, o non ti rappresenta più?</p>
+    <h2 class="silver">Lo creiamo da zero, su misura</h2>
+    <p>Un sito vetrina moderno che racconta chi sei, si fa trovare su Google e trasforma chi lo visita in un cliente.</p>
+    <div class="mock" aria-hidden="true">
+      <div class="mbar"><i></i><i></i><i></i><span>latuaattivita.it</span></div>
+      <div class="page">
+        <div class="img"></div>
+        <div class="t">Studio Aurora</div>
+        <div class="l" style="width:86%"></div>
+        <div class="l" style="width:62%"></div>
+        <div class="row"><span></span><span></span><span class="c"></span></div>
+      </div>
+    </div>
+    <ul>
+      <li>Design su misura, coerente con la tua immagine</li>
+      <li>Perfetto da telefono e pensato per Google</li>
+      <li>Pronto ad accogliere prenotazioni e automazioni</li>
+    </ul>
+    <a class="btn out" href="siti-vetrina.html">Scopri i siti vetrina</a>
+  </div>
+</section>
+
+<section class="band" id="differenza">
+  <div class="wrap">
+    <div class="center">
+      <h2 class="silver">La stessa giornata, con e senza di noi</h2>
+      <p class="lead" style="margin-top:18px">Il lavoro che fai resta lo stesso. Cambia tutto quello che ci gira intorno.</p>
+    </div>
+    <div class="compare">
+      <div class="col before">
+        <h3>Senza JM NextWeb</h3>
+        <ol id="before"></ol>
+      </div>
+      <div class="col after">
+        <h3><img src="assets/logo.webp" alt="" width="36" height="36">Con JM NextWeb</h3>
+        <ol id="after"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="band" style="padding-top:0">
+  <div class="wrap two">
+    <div class="prose">
+      <h2 class="silver">Un sito che lavora. Non solo una vetrina.</h2>
+      <p>Siamo un'agenzia digitale nata per le piccole imprese e i professionisti. Uniamo design curato e strumenti intelligenti, così il tuo sito non si limita a farsi guardare: prende prenotazioni, risponde ai clienti e ti fa risparmiare ore ogni settimana.</p>
+      <p>Questo stesso sito è un esempio di quello che sappiamo costruire. Provalo nelle nostre demo live.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="btn pri" href="demo.html">Prova le demo live</a><a class="btn out" href="chi-siamo.html">Conosci chi siamo</a></div>
+    </div>
+    <div class="vals" style="grid-template-columns:minmax(0,1fr);margin-top:0">
+      <div><b>Tempo</b><span>Prenotazioni, conferme e risposte ripetitive si gestiscono da sole.</span></div>
+      <div><b>Clienti</b><span>Chi ti cerca la sera o nel weekend prenota subito, invece di scegliere un altro.</span></div>
+      <div><b>Immagine</b><span>Un sito moderno che trasmette la stessa qualità che metti nel tuo lavoro.</span></div>
+    </div>
+  </div>
+</section>
+<section class="band" style="background:linear-gradient(180deg,var(--bg),#06132c);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="center"><h2 class="silver">Per chi lavoriamo</h2><p class="lead" style="margin-top:16px">Piccole imprese e professionisti che vogliono una presenza online all'altezza del loro lavoro.</p></div>
+    <div class="tags" id="tags" style="justify-content:center"></div>
+  </div>
+</section>
+<section class="band" style="padding-top:0"><div class="wrap"><h2 class="silver" style="font-size:clamp(26px,2.6vw,34px);margin-bottom:24px">Continua a scoprire</h2><div class="next"><a href="demo.html"><h3>Demo live</h3><p>Prova una prenotazione, crea un sito in anteprima e calcola il tempo che risparmi.</p><span>Apri la pagina</span></a><a href="come-lavoriamo.html"><h3>Come lavoriamo</h3><p>Quattro passi chiari, dall'ascolto al lancio, con un referente unico.</p><span>Apri la pagina</span></a><a href="chi-siamo.html"><h3>Chi siamo e missione</h3><p>La storia di Michele e Jessica e perché è nata JM NextWeb.</p><span>Apri la pagina</span></a></div></div></section><section class="band cta-band"><div class="wrap"><h2 class="silver">Facciamo crescere il valore della tua attività</h2><a class="btn pri" href="contatti.html#modulo">Prenota la consulenza gratuita</a></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="assets/logo.webp" alt="" width="44" height="44"><span class="silver">JM NextWeb</span></a>
+    <nav aria-label="Piè di pagina"><a href="prenotazioni-online.html">Prenotazioni online</a><a href="automazioni.html">Automazioni</a><a href="siti-vetrina.html">Siti vetrina</a><a href="chi-siamo.html">Chi siamo</a><a href="demo.html">Demo live</a><a href="contatti.html">Contatti</a></nav>
+    <p>© <span class="yr">2026</span> JM NextWeb. Il tuo valore, la nostra missione.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo live | JM NextWeb</title>
+<meta name="description" content="Prova le demo interattive di JM NextWeb: prenotazione online, configuratore di siti, assistente clienti e calcolatore del tempo.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta name="theme-color" content="#030a1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="inner">
+<header id="hdr">
+  <nav class="nav" aria-label="Principale">
+    <a class="logo" href="index.html"><img src="assets/logo.webp" alt="" width="44" height="44"><span class="silver">JM NextWeb</span></a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="links" aria-label="Apri il menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <ul id="links">
+      <li class="dd"><button type="button" aria-expanded="false">Servizi<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="menu-pop"><a href="prenotazioni-online.html"><i><svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="5"/><path d="M4 13h24M11 3v6M21 3v6"/></svg></i><span><b>Prenotazioni online</b><small>I clienti prenotano da soli, 24 ore su 24</small></span></a><a href="automazioni.html"><i><svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3L6 18h9l-2 11 12-15h-9z"/></svg></i><span><b>Automazioni</b><small>Promemoria, risposte e richieste in automatico</small></span></a><a href="siti-vetrina.html"><i><svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="26" height="18" rx="3"/><path d="M3 11h26M11 28h10M16 23v5"/></svg></i><span><b>Siti vetrina</b><small>Il tuo sito su misura, creato da zero</small></span></a></div></li>
+      <li class="dd"><button type="button" aria-expanded="false">Agenzia<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="menu-pop"><a href="chi-siamo.html"><i><svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="5"/><circle cx="23" cy="13" r="4"/><path d="M2 27c1-5 5-8 9-8s8 3 9 8M20 20c4 0 8 2 10 6"/></svg></i><span><b>Chi siamo e missione</b><small>La nostra storia e perché esistiamo</small></span></a><a href="come-lavoriamo.html"><i><svg width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="25" r="3"/><circle cx="25" cy="7" r="3"/><path d="M10 25h9a5 5 0 000-10h-6a5 5 0 010-10h9"/></svg></i><span><b>Come lavoriamo</b><small>Dall'idea al lancio in quattro passi</small></span></a></div></li>
+      <li><a href="demo.html" aria-current="page">Demo live</a></li>
+      <li><a href="contatti.html">Contatti</a></li>
+      <li><a class="btn pri" href="contatti.html#modulo">Consulenza gratuita</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="top">
+<section class="phero"><div class="wrap">
+  <div><p class="crumb"><a href="index.html">Home</a> / Demo live</p><h1 class="silver">Non raccontiamo. Ti facciamo provare.</h1></div>
+  <div><p class="lead">Siamo un'agenzia digitale: il modo migliore per capire cosa sappiamo fare è vederlo funzionare. Queste demo sono interattive, provale.</p><div class="acts"><nav class="demo-nav" aria-label="Demo"><a href="#prenotazione">Prenotazione</a><a href="#configuratore">Configuratore sito</a><a href="#assistente">Assistente clienti</a><a href="#calcolatore">Calcolatore tempo</a></nav></div></div>
+</div></section><section style="padding-inline:max(5vw,16px)"><div class="wrap">
+<div class="dblock" id="prenotazione"><div><h2 class="silver">Prenotazione online</h2><p class="lead">Scegli giorno e orario come un tuo cliente. Gli orari barrati sono occupati. Conferma e guarda le automazioni partire, fino al messaggio che riceve il cliente.</p></div><div class="stage" data-booking>
+  <div class="bk">
+    <div>
+      <p class="lbl">Scegli il giorno</p><div class="chips bd" role="group" aria-label="Giorno"></div>
+      <p class="lbl">Scegli l'orario</p><div class="chips bs" role="group" aria-label="Orario"></div>
+      <p class="lbl"><label for="bkName-d" style="font-weight:500">Il tuo nome</label></p>
+      <input id="bkName-d" value="Giulia Rossi" autocomplete="off">
+      <p class="err berr" aria-live="polite"></p>
+      <button class="btn pri go" type="button">Conferma la prenotazione</button>
+    </div>
+    <div>
+      <p class="lbl">Cosa succede in automatico</p>
+      <ol class="flow">
+        <li><i>1</i>Orario bloccato nel calendario</li>
+        <li><i>2</i>Conferma inviata al cliente</li>
+        <li><i>3</i>Promemoria programmato per il giorno prima</li>
+        <li><i>4</i>Notifica al titolare</li>
+      </ol>
+      <div class="sms" aria-live="polite"></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="dblock" id="configuratore"><div><h2 class="silver">Configuratore sito vetrina</h2><p class="lead">Scegli il tipo di attività e lo stile, scrivi un nome: l'anteprima del sito cambia in tempo reale. È un assaggio di come personalizziamo ogni progetto.</p></div>
+<div class="stage cfg" id="cfg"><div>
+  <p class="lbl">Tipo di attività</p><div class="chips" id="cfgSec" role="group" aria-label="Tipo di attività"><button type="button" data-v="parrucchiere" aria-pressed="true">Parrucchiere</button><button type="button" data-v="ristorante" aria-pressed="false">Ristorante</button><button type="button" data-v="medico" aria-pressed="false">Studio medico</button><button type="button" data-v="palestra" aria-pressed="false">Palestra</button></div>
+  <p class="lbl">Stile</p><div class="chips" id="cfgStyle" role="group" aria-label="Stile"><button type="button" data-v="light" aria-pressed="true">Chiaro</button><button type="button" data-v="dark" aria-pressed="false">Scuro</button></div>
+  <p class="lbl"><label for="cfgName" style="font-weight:500">Nome dell'attività</label></p><input id="cfgName" placeholder="Studio Aurora" autocomplete="off">
+</div><div class="prev" id="pv" aria-live="polite"></div></div></div>
+
+<div class="dblock" id="assistente"><div><h2 class="silver">Assistente che risponde ai clienti</h2><p class="lead">Tocca una domanda: l'assistente risponde subito, anche a negozio chiuso. Le risposte si impostano sulle informazioni della tua attività.</p><p class="lead" style="font-size:14px">Esempio dimostrativo per un'attività immaginaria.</p></div>
+<div class="stage"><div class="chat" id="chat" aria-live="polite"></div><div class="chips" id="chatQ" role="group" aria-label="Domande"></div></div></div>
+
+<div class="dblock" id="calcolatore"><div><h2 class="silver">Quanto tempo ti restituiamo?</h2><p class="lead">Muovi i cursori con i numeri della tua attività: vedi quante ore al mese passi oggi a gestire prenotazioni al telefono. È il tempo che un sistema automatico può restituirti.</p></div>
+<div class="stage calc" id="calc"><div>
+  <div class="rng"><label for="cCalls">Telefonate per appuntamenti al giorno <output id="cCallsO"></output></label><input type="range" id="cCalls" min="1" max="40" value="12"></div>
+  <div class="rng"><label for="cMin">Minuti per ogni telefonata <output id="cMinO"></output></label><input type="range" id="cMin" min="1" max="10" value="3"></div>
+  <div class="rng"><label for="cDays">Giorni di lavoro a settimana <output id="cDaysO"></output></label><input type="range" id="cDays" min="1" max="7" value="6"></div>
+</div><div class="res" aria-live="polite"><div class="n silver" id="cRes">0</div><p>ore al mese al telefono per gli appuntamenti</p><p>pari a circa <b id="cDay">0</b> giornate di lavoro da 8 ore</p><small>Stima calcolata solo sui numeri che inserisci.</small></div></div></div>
+</div></section><section class="band cta-band"><div class="wrap"><h2 class="silver">Ti piace quello che vedi? Immagina tutto questo con il nome della tua attività.</h2><a class="btn pri" href="contatti.html#modulo">Richiedi la consulenza gratuita</a></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="assets/logo.webp" alt="" width="44" height="44"><span class="silver">JM NextWeb</span></a>
+    <nav aria-label="Piè di pagina"><a href="prenotazioni-online.html">Prenotazioni online</a><a href="automazioni.html">Automazioni</a><a href="siti-vetrina.html">Siti vetrina</a><a href="chi-siamo.html">Chi siamo</a><a href="demo.html">Demo live</a><a href="contatti.html">Contatti</a></nav>
+    <p>© <span class="yr">2026</span> JM NextWeb. Il tuo valore, la nostra missione.</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
