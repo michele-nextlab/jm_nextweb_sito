@@ -346,9 +346,10 @@ body.has-cursor.at-start:not(.go) .cursor{opacity:1}
 .sphere:active{cursor:grabbing}
 body.in-sphere .sphere{opacity:1;pointer-events:auto}
 body.panel-open .sphere{pointer-events:none}
-.inside{position:absolute;inset:0;overflow:hidden;perspective-origin:50% 50%}
+.inside{position:absolute;inset:0;overflow:hidden;perspective-origin:50% 50%;pointer-events:none}
+.sphere.over{cursor:pointer}
 .ring3d{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
-.tile{all:unset;box-sizing:border-box;position:absolute;left:calc(var(--tw) / -2);top:calc(var(--th) / -2);width:var(--tw);height:var(--th);cursor:pointer;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tile{all:unset;box-sizing:border-box;position:absolute;pointer-events:none;left:calc(var(--tw) / -2);top:calc(var(--th) / -2);width:var(--tw);height:var(--th);cursor:pointer;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 /* scheda futuristica: angoli tagliati, bordo luminoso, griglia olografica */
 .tile-in{--cut:26px;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:26px 24px 28px;text-align:center;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));background:linear-gradient(160deg,rgba(63,212,255,.75),rgba(22,119,255,.25) 40%,rgba(63,212,255,.12) 70%,rgba(63,212,255,.6));transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .7s,filter .5s}
 .tile-in::before{content:"";position:absolute;inset:1.5px;clip-path:inherit;background:radial-gradient(120% 70% at 50% 0%,rgba(22,119,255,.38),transparent 60%),linear-gradient(180deg,rgba(8,26,66,.96),rgba(2,9,26,.97));z-index:0}
@@ -373,7 +374,7 @@ body.in-sphere .tile-in{animation:tileIn 1.3s cubic-bezier(.16,.84,.24,1) both;a
 .tile.cur{filter:drop-shadow(0 0 26px rgba(63,212,255,.45))}
 .tile.cur .ico{transform:translate(-50%,-50%) scale(1.06)}
 .tile.cur em{background:var(--cta);border-color:transparent;color:#fff;box-shadow:0 10px 30px -10px rgba(47,190,255,1)}
-.tile:hover{filter:drop-shadow(0 0 20px rgba(63,212,255,.4))}
+.tile.hov{filter:drop-shadow(0 0 20px rgba(63,212,255,.4))}
 .tile:focus-visible{outline:none}
 .tile:focus-visible{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 18px #3fd4ff)}
 .tile.going .tile-in{transform:translateZ(260px) scale(1.15);opacity:0}

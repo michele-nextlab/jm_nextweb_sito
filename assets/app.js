@@ -126,11 +126,31 @@ prevB.addEventListener('click', () => { go(ringI - 1); hint.classList.add('gone'
 nextB.addEventListener('click', () => { go(ringI + 1); hint.classList.add('gone'); });
 go(0);
 const sphereEl = $('#sfera');
-sphereEl.addEventListener('pointerdown', e => { if (stage !== 'sphere' || openIdx >= 0 || e.target.closest('.nav')) return; drag = {x:e.clientX, id:e.pointerId, t:performance.now()}; moved = false; vel = 0; });
-addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, now = performance.now();
-  drag.x = e.clientX; if (Math.abs(dx) > 1){ moved = true; hint.classList.add('gone'); }
+// le schede si toccano calcolando la loro posizione sullo schermo (più affidabile del clic sugli oggetti 3D)
+function tileAt(x, y){
+  let best = -1, bd = 1e9;
+  TL.forEach((b, i) => { if (b.style.visibility === 'hidden' || +b.style.opacity < .3) return; const r = b.getBoundingClientRect();
+    if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom){ const d = Math.abs(i * STEP - yaw); if (d < bd){ bd = d; best = i; } } });
+  return best;
+}
+let hov = -1;
+function setHover(i){ if (i === hov) return; if (hov >= 0) TL[hov].classList.remove('hov'); hov = i; if (i >= 0) TL[i].classList.add('hov'); sphereEl.classList.toggle('over', i >= 0); }
+sphereEl.addEventListener('pointerdown', e => { if (stage !== 'sphere' || openIdx >= 0 || e.target.closest('.nav')) return; drag = {x:e.clientX, x0:e.clientX, id:e.pointerId, t:performance.now()}; moved = false; vel = 0; });
+addEventListener('pointermove', e => {
+  if (!drag){ if (FINE && stage === 'sphere' && openIdx < 0) setHover(e.target.closest('.nav') ? -1 : tileAt(e.clientX, e.clientY)); return; }
+  if (e.pointerId !== drag.id) return;
+  const now = performance.now();
+  // sotto i 8 pixel è un tocco, non un trascinamento
+  if (!moved && Math.abs(e.clientX - drag.x0) < 8) return;
+  if (!moved){ moved = true; drag.x = e.clientX; setHover(-1); hint.classList.add('gone'); }
+  const dx = e.clientX - drag.x; drag.x = e.clientX;
   const dy = -dx / RAD * 1.15; yaw = yawT = Math.min((NST - 1) * STEP + .15, Math.max(-.15, yaw + dy)); vel = dy / Math.max(8, now - drag.t) * 16; drag.t = now; });
-addEventListener('pointerup', () => { if (!drag) return; drag = null; go(Math.round(clampYaw(yaw + vel * 8) / STEP)); setTimeout(() => moved = false, 60); });
+addEventListener('pointerup', e => {
+  if (!drag || e.pointerId !== drag.id) return; const wasMoved = moved; drag = null; moved = false;
+  if (wasMoved){ go(Math.round(clampYaw(yaw + vel * 8) / STEP)); return; }
+  const i = tileAt(e.clientX, e.clientY); if (i >= 0) openPanel(i);
+});
+addEventListener('pointercancel', () => { if (drag){ drag = null; if (moved) go(Math.round(clampYaw(yaw) / STEP)); moved = false; } });
 let wheelLock = 0;
 addEventListener('wheel', e => {
   if (stage === 'intro'){ if (e.deltaY > 4){ e.preventDefault(); enter(); } return; }
@@ -138,7 +158,8 @@ addEventListener('wheel', e => {
   e.preventDefault(); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
   if (Math.abs(d) < 6 || performance.now() < wheelLock) return; wheelLock = performance.now() + 450; go(ringI + (d > 0 ? 1 : -1)); hint.classList.add('gone');
 }, {passive:false});
-ring.addEventListener('click', e => { const b = e.target.closest('.tile'); if (!b || moved) return; openPanel(+b.dataset.i); });
+// da tastiera (Invio o spazio sulla scheda selezionata)
+ring.addEventListener('click', e => { const b = e.target.closest('.tile'); if (b && e.detail === 0) openPanel(+b.dataset.i); });
 ring.addEventListener('focusin', e => { const b = e.target.closest('.tile'); if (b && openIdx < 0) go(+b.dataset.i); });
 // ogni fotogramma: giro l'anello e accendo la scheda davanti
 let lastT = performance.now();
