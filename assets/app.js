@@ -242,8 +242,8 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
 (function(){ try { (function world(){
   if (!HAS3D) return;
   const cv = $('#scene');
-  const r = new THREE.WebGLRenderer({canvas:cv, antialias:true, powerPreference:SMALL ? 'low-power' : 'high-performance'});
-  r.setPixelRatio(Math.min(devicePixelRatio || 1, SMALL ? 2 : 2)); r.setClearColor(0x020817, 1);
+  const r = new THREE.WebGLRenderer({canvas:cv, antialias:!SMALL, powerPreference:SMALL ? 'low-power' : 'high-performance'});
+  r.setPixelRatio(Math.min(devicePixelRatio || 1, SMALL ? 1.75 : 2)); r.setClearColor(0x020817, 1);
   const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 1, .1, 600); cam.rotation.order = 'YXZ'; sc.add(cam);
   const ADD = THREE.AdditiveBlending, V = (x, y, z) => new THREE.Vector3(x, y, z);
   const RS = 30;
@@ -314,7 +314,9 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
     const dt = Math.min(.05, (now - last) / 1000); last = now; const t = now / 1000;
     const busy = tweens.length || drag || Math.abs(W3.yaw - lastYaw) > 1e-4;
     // sui cellulari, quando nulla si muove, disegno a metà ritmo; con una scheda aperta ancora meno
-    tick++; if (!busy && (SMALL ? (openIdx >= 0 ? tick % 3 : tick % 2) : (openIdx >= 0 ? tick % 2 : 0))) return;
+    // sui cellulari: con una scheda aperta la scena è coperta e si ferma; in prima pagina e da fermi disegna a ritmo ridotto
+    tick++; if (!busy && SMALL && openIdx >= 0 && stage === 'sphere') return;
+    if (!busy && (SMALL ? (stage === 'intro' ? tick % 4 : tick % 2) : (openIdx >= 0 ? tick % 2 : 0))) return;
     tweens = tweens.filter(tw => { const k = Math.min(1, Math.max(0, (now - tw.t0) / tw.dur)), e = ease(k), b = Math.sin(Math.PI * k);
       for (const p in tw.to) S[p] = tw.from[p] + (tw.to[p] - tw.from[p]) * e;
       for (const p in tw.bump) S['_' + p] = tw.bump[p] * b;
