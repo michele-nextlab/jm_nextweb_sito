@@ -420,17 +420,7 @@ body.panel-open .nav,body.panel-open .dots,body.panel-open .hint{opacity:0;point
 .st .card>*{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .9s cubic-bezier(.16,.84,.24,1)}
 .st.on .card>*{opacity:1;transform:none;transition-delay:calc(.55s + var(--i,0) * .13s)}
 
-/* suono */
-.sound{position:fixed;left:18px;bottom:18px;z-index:50;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--cyan);background:rgba(5,14,36,.85);color:var(--cyan);cursor:pointer;box-shadow:0 0 24px -6px var(--cyan);backdrop-filter:blur(8px)}
-.sound svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sound .spk{fill:currentColor}
-.sound .x{display:none}
-.sound[aria-pressed="false"]{color:var(--mute);border-color:var(--line2);box-shadow:none}
-.sound[aria-pressed="false"] .w1,.sound[aria-pressed="false"] .w2{display:none}
-.sound[aria-pressed="false"] .x{display:inline}
-.sound[aria-pressed="true"] .w2{animation:wave 1.6s infinite}
-@keyframes wave{50%{opacity:.3}}
-.kit-pill{left:82px;right:auto;bottom:22px;padding:8px 18px 8px 8px;font-size:15px;box-shadow:0 0 0 1px rgba(63,212,255,.3),0 14px 40px -10px rgba(63,212,255,.9)}
+.kit-pill{left:18px;right:auto;bottom:22px;padding:8px 18px 8px 8px;font-size:15px;box-shadow:0 0 0 1px rgba(63,212,255,.3),0 14px 40px -10px rgba(63,212,255,.9)}
 body:has(#contatto.on) .kit-pill{opacity:0;pointer-events:none}
 .kit-acts{display:flex;flex-wrap:wrap;gap:10px}
 .btn-kit{gap:10px;box-shadow:0 0 0 1px rgba(159,234,255,.6),0 0 34px -6px rgba(63,212,255,1);animation:kitGlow 2.4s ease-in-out infinite}
@@ -510,9 +500,8 @@ body:has(#contatto.on) .kit-pill{opacity:0;pointer-events:none}
   .prev{left:8px}.next{right:8px}
   .tile .d{font-size:14px}
   .tile-in{padding:22px 20px}
-  body.in-sphere .sound{bottom:18px}
   .card{max-height:calc(100svh - 84px);border-radius:22px;padding:20px 16px;backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(160deg,rgba(9,26,64,.93),rgba(3,11,30,.93))}
-  .top.solid,.sound,.kit-pill{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .top.solid,.kit-pill{backdrop-filter:none;-webkit-backdrop-filter:none}
   .intro h1{top:96px}
   .enter{bottom:28px}
   .founders{width:100vw;transform:translateY(2%)}

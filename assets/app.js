@@ -71,69 +71,6 @@ function dotTexture(inner, outer){
   g.fillStyle = r; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(c);
 }
 function whenVisible(el, cb){ new IntersectionObserver(([en]) => cb(en.isIntersecting), {rootMargin:'100px'}).observe(el); }
-/* --- Suoni: accordi morbidi e armonici con un leggero riverbero, niente "ting" --- */
-const SFX = (() => {
-  let ctx = null, master = null, dry = null, wet = null, on = true;
-  const VOL = .5;
-  try { const v = localStorage.getItem('jm_sound'); if (v === '0') on = false; } catch (e) {}
-  const btn = $('#sound');
-  const paint = () => { btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', on ? 'Suoni attivi: tocca per spegnerli' : 'Suoni spenti: tocca per accenderli'); };
-  function init(){
-    if (ctx) return ctx.state === 'suspended' ? ctx.resume() : null;
-    try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
-    master = ctx.createGain(); master.gain.value = on ? VOL : 0;
-    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -24; comp.ratio.value = 3; master.connect(comp); comp.connect(ctx.destination);
-    // riverbero: una stanza ampia e morbida, creata al volo
-    const len = ctx.sampleRate * 3.2, ir = ctx.createBuffer(2, len, ctx.sampleRate);
-    for (let c = 0; c < 2; c++){ const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
-    const rev = ctx.createConvolver(); rev.buffer = ir;
-    dry = ctx.createGain(); dry.gain.value = .7; dry.connect(master);
-    wet = ctx.createGain(); wet.gain.value = .55; wet.connect(rev); rev.connect(master);
-    // tappeto di sottofondo: do e sol gravi, il filtro respira piano
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 260;
-    const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = .05; lg.gain.value = 90; lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
-    const pad = ctx.createGain(); pad.gain.value = 0; lp.connect(pad); pad.connect(dry); pad.connect(wet);
-    [65.4, 98, 130.8].forEach((f, i) => { const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f; o.detune.value = (i - 1) * 5; o.connect(lp); o.start(); });
-    pad.gain.linearRampToValueAtTime(.03, ctx.currentTime + 6);
-  }
-  const ok = () => ctx && on && ctx.state === 'running';
-  // un accordo che sboccia e si spegne lentamente: seni leggermente scordati tra loro, filtro caldo
-  function chord(freqs, {attack = .6, release = 2.6, gain = .05, bright = 1400, delay = 0, spread = .06} = {}){
-    if (!ok()) return;
-    const t = ctx.currentTime + .03 + delay, lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = .3;
-    lp.frequency.setValueAtTime(bright * .45, t); lp.frequency.linearRampToValueAtTime(bright, t + attack); lp.frequency.exponentialRampToValueAtTime(bright * .4, t + attack + release);
-    lp.connect(dry); lp.connect(wet);
-    freqs.forEach((f, i) => [-6, 6].forEach(cents => {
-      const o = ctx.createOscillator(), g = ctx.createGain(), s = t + i * spread; o.type = 'sine'; o.frequency.value = f; o.detune.value = cents;
-      g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(gain / Math.sqrt(freqs.length), s + attack); g.gain.exponentialRampToValueAtTime(.0001, s + attack + release);
-      o.connect(g); g.connect(lp); o.start(s); o.stop(s + attack + release + .1); }));
-  }
-  // otto accordi della stessa tonalità (do maggiore): uno per scheda, tutti si sposano tra loro
-  const CH = [
-    [130.8, 196, 246.9, 329.6, 392],      // Do maj7
-    [146.8, 220, 261.6, 349.2, 329.6],    // Re m9
-    [164.8, 246.9, 293.7, 392, 493.9],    // Mi m7
-    [174.6, 261.6, 329.6, 440, 493.9],    // Fa maj7(#11)
-    [196, 293.7, 329.6, 493.9, 587.3],    // Sol 6/9
-    [110, 164.8, 196, 261.6, 493.9],      // La m9
-    [174.6, 220, 329.6, 392, 523.3],      // Fa maj9
-    [130.8, 196, 293.7, 329.6, 587.3]     // Do add9
-  ];
-  const api = {
-    // ingresso nella sfera: un accordo ampio che sale piano
-    enter(){ chord([65.4, 130.8, 196, 246.9, 293.7, 392], {attack:1.4, release:3.6, gain:.11, bright:1700, spread:.12}); },
-    // apertura di una scheda: il suo accordo
-    open(k = 0){ chord(CH[k % CH.length], {attack:.55, release:2.8, gain:.085, bright:1500}); },
-    // chiusura: un accordo più basso e breve che si posa
-    close(){ chord([87.3, 174.6, 220, 261.6], {attack:.35, release:1.8, gain:.06, bright:900, spread:.03}); }
-  };
-  // i browser accendono l'audio solo dopo un tocco o un tasto
-  ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, init, {passive:true}));
-  btn.addEventListener('click', () => { on = !on; try { localStorage.setItem('jm_sound', on ? '1' : '0'); } catch (e) {} init(); if (master) master.gain.setTargetAtTime(on ? VOL : 0, ctx.currentTime, .2); paint(); });
-  paint();
-  return api;
-})();
-
 /* --- Prima pagina, ingresso dentro la sfera, schede in fila sulla parete interna --- */
 const STS = $$('.st'), NST = STS.length, body = document.body;
 const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -221,14 +158,14 @@ let lastT = performance.now();
 /* --- Ingresso, apertura e chiusura delle schede --- */
 function enter(then){
   if (stage !== 'intro') return;
-  stage = 'entering'; body.classList.add('go'); SFX.enter();
+  stage = 'entering'; body.classList.add('go');
   W3.enter();
   setTimeout(() => { stage = 'sphere'; body.classList.remove('at-start'); body.classList.add('in-sphere'); if (then) then(); }, RM ? 0 : 2300);
 }
 function toIntro(){
   if (stage === 'intro' || stage === 'entering') return;
   closePanel(true);
-  stage = 'intro'; body.classList.remove('in-sphere', 'go'); body.classList.add('at-start'); SFX.close(); W3.toIntro(); go(0);
+  stage = 'intro'; body.classList.remove('in-sphere', 'go'); body.classList.add('at-start'); W3.toIntro(); go(0);
 }
 function openPanel(i){
   if (stage === 'intro'){ enter(() => openPanel(i)); return; }
@@ -239,7 +176,7 @@ function openPanel(i){
   const far = Math.abs(yaw - i * STEP) > STEP * .3; go(i); hint.classList.add('gone');
   stage = 'opening'; openIdx = i;
   setTimeout(() => {
-    SFX.open(i); TL[i].classList.add('going'); body.classList.add('panel-open');
+    TL[i].classList.add('going'); body.classList.add('panel-open');
     const st = STS[i], wait = RM ? 0 : W3.focus(i);
     setTimeout(() => {
       st.classList.add('show'); void st.offsetWidth; st.classList.add('on');
@@ -255,7 +192,7 @@ function closePanel(quiet){
   st.classList.remove('on'); body.classList.remove('panel-open'); back.hidden = true; TL[i].classList.remove('going');
   setTimeout(() => { if (!st.classList.contains('on')) st.classList.remove('show'); }, RM ? 0 : 900);
   W3.unfocus(i);
-  if (!quiet){ SFX.close(); TL[i].focus({preventScroll:true}); }
+  if (!quiet){ TL[i].focus({preventScroll:true}); }
 }
 
 // come si entra dalla prima pagina: rotella (sopra), dito, tasti o clic
