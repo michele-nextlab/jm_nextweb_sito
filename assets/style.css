@@ -267,9 +267,9 @@ img{display:block;max-width:100%;height:auto}
 .planets .tool{will-change:left,top}
 .tool .ic{background:rgba(7,22,53,.55);backdrop-filter:blur(2px)}
 .drag-hint{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);font-size:13px;color:var(--mute);pointer-events:none}
-.no-gl .drag-hint{display:none}
-.no-gl .solar::before{content:"";position:absolute;inset:8%;border-radius:50%;border:1px dashed var(--line2)}
-.no-gl .solar-core{width:30%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#0e2a63,var(--night) 75%);border:1px solid var(--line2)}
+.no-gl .drag-hint,.solar.flat .drag-hint{display:none}
+.no-gl .solar::before,.solar.flat::before{content:"";position:absolute;inset:8%;border-radius:50%;border:1px dashed var(--line2)}
+.no-gl .solar-core,.solar.flat .solar-core{width:30%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#0e2a63,var(--night) 75%);border:1px solid var(--line2)}
 
 /* AUTOMAZIONI NELLA CHAT */
 .auto{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
@@ -309,8 +309,7 @@ body.at-start .top,body.at-start .minimap,body.at-start .kit-pill{opacity:0;poin
 
 /* postazioni */
 .st{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:92px max(4vw,16px) 56px;scroll-snap-align:center}
-.st[data-side="right"]{justify-content:flex-end}
-.st[data-side="left"]{justify-content:flex-start}
+.st[data-side]{justify-content:center}
 .card{position:relative;width:min(560px,100%);max-height:calc(100svh - 150px);overflow:auto;overscroll-behavior:contain;display:grid;gap:14px;align-content:start;padding:clamp(22px,3vw,36px);border-radius:28px;background:linear-gradient(160deg,rgba(9,26,64,.86),rgba(3,11,30,.86));border:1px solid var(--line2);box-shadow:0 0 0 1px rgba(63,212,255,.08),0 40px 90px -30px rgba(0,0,0,.9),0 0 80px -30px rgba(63,212,255,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
 .card-wide{width:min(880px,100%)}
 .card h2{font-size:clamp(24px,2.5vw,36px);max-width:24ch}
@@ -436,9 +435,9 @@ body.at-start .top,body.at-start .minimap,body.at-start .kit-pill{opacity:0;poin
   .solar{margin:0 auto}
 }
 @media (max-width:700px){
-  .st{align-items:flex-end;padding:70px 10px 84px}
-  .st[data-side]{justify-content:center}
-  .card{max-height:68svh;border-radius:22px;padding:20px 16px}
+  .st{padding:66px 10px 80px}
+  .card{max-height:calc(100svh - 150px);border-radius:22px;padding:20px 16px;backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(160deg,rgba(9,26,64,.93),rgba(3,11,30,.93))}
+  .top.solid,.sound,.kit-pill{backdrop-filter:none;-webkit-backdrop-filter:none}
   .minimap{display:none}
   .open h1{top:96px}
   .founders{width:100vw;transform:translateY(2%)}
