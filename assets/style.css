@@ -508,8 +508,9 @@ body:has(#contatto.on) .kit-pill{opacity:0;pointer-events:none}
   .steps button{padding:10px 12px;font-size:14px}
   .chat{height:420px}
   .row2{grid-template-columns:1fr}
-  .planets .tool:not([aria-pressed="true"]) .lb{display:none}
-  .tool{width:76px;font-size:11px}.tool .ic{width:42px;height:42px}.tool svg{width:19px;height:19px}
+  .tool{width:88px;gap:4px;font-size:11px;line-height:1.15}.tool .ic{width:42px;height:42px}.tool svg{width:19px;height:19px}
+  .tool .lb{padding:2px 5px;background:rgba(2,8,23,.88)}
+  .solar{width:100%;max-width:none}
   .brand span{display:none}
 }
 /* telefono in orizzontale: poco spazio in altezza */
