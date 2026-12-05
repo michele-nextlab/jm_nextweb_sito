@@ -1,4 +1,4 @@
-/* JM NextWeb v10: prima pagina con la foto, poi dentro una sfera con le schede in fila */
+/* JM NextWeb v11: prima pagina con la foto, poi dentro una sfera con le schede in fila */
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -71,49 +71,61 @@ function dotTexture(inner, outer){
   g.fillStyle = r; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(c);
 }
 function whenVisible(el, cb){ new IntersectionObserver(([en]) => cb(en.isIntersecting), {rootMargin:'100px'}).observe(el); }
-/* --- Suoni d'atmosfera: soffi bassi e morbidi, niente beep --- */
+/* --- Suoni: accordi morbidi e armonici con un leggero riverbero, niente "ting" --- */
 const SFX = (() => {
-  let ctx = null, master = null, on = true;
-  const VOL = .35;
+  let ctx = null, master = null, dry = null, wet = null, on = true;
+  const VOL = .5;
   try { const v = localStorage.getItem('jm_sound'); if (v === '0') on = false; } catch (e) {}
   const btn = $('#sound');
   const paint = () => { btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', on ? 'Suoni attivi: tocca per spegnerli' : 'Suoni spenti: tocca per accenderli'); };
   function init(){
     if (ctx) return ctx.state === 'suspended' ? ctx.resume() : null;
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
-    master = ctx.createGain(); master.gain.value = on ? VOL : 0; master.connect(ctx.destination);
-    // tappeto sonoro quasi impercettibile
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 220;
-    const pad = ctx.createGain(); pad.gain.value = 0; lp.connect(pad); pad.connect(master);
-    [55, 82.4].forEach((f, i) => { const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f; o.detune.value = i * 5; o.connect(lp); o.start(); });
-    pad.gain.linearRampToValueAtTime(.025, ctx.currentTime + 5);
+    master = ctx.createGain(); master.gain.value = on ? VOL : 0;
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -24; comp.ratio.value = 3; master.connect(comp); comp.connect(ctx.destination);
+    // riverbero: una stanza ampia e morbida, creata al volo
+    const len = ctx.sampleRate * 3.2, ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++){ const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+    const rev = ctx.createConvolver(); rev.buffer = ir;
+    dry = ctx.createGain(); dry.gain.value = .7; dry.connect(master);
+    wet = ctx.createGain(); wet.gain.value = .55; wet.connect(rev); rev.connect(master);
+    // tappeto di sottofondo: do e sol gravi, il filtro respira piano
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 260;
+    const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = .05; lg.gain.value = 90; lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
+    const pad = ctx.createGain(); pad.gain.value = 0; lp.connect(pad); pad.connect(dry); pad.connect(wet);
+    [65.4, 98, 130.8].forEach((f, i) => { const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f; o.detune.value = (i - 1) * 5; o.connect(lp); o.start(); });
+    pad.gain.linearRampToValueAtTime(.03, ctx.currentTime + 6);
   }
   const ok = () => ctx && on && ctx.state === 'running';
-  // rumore "marrone": morbido, senza fischi
-  let noiseBuf = null;
-  const noise = () => { if (noiseBuf) return noiseBuf; const b = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++){ l = (l + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = l * 3.5; } return noiseBuf = b; };
-  function env(g, t, a, peak, dec){ g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + dec); }
+  // un accordo che sboccia e si spegne lentamente: seni leggermente scordati tra loro, filtro caldo
+  function chord(freqs, {attack = .6, release = 2.6, gain = .05, bright = 1400, delay = 0, spread = .06} = {}){
+    if (!ok()) return;
+    const t = ctx.currentTime + .03 + delay, lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = .3;
+    lp.frequency.setValueAtTime(bright * .45, t); lp.frequency.linearRampToValueAtTime(bright, t + attack); lp.frequency.exponentialRampToValueAtTime(bright * .4, t + attack + release);
+    lp.connect(dry); lp.connect(wet);
+    freqs.forEach((f, i) => [-6, 6].forEach(cents => {
+      const o = ctx.createOscillator(), g = ctx.createGain(), s = t + i * spread; o.type = 'sine'; o.frequency.value = f; o.detune.value = cents;
+      g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(gain / Math.sqrt(freqs.length), s + attack); g.gain.exponentialRampToValueAtTime(.0001, s + attack + release);
+      o.connect(g); g.connect(lp); o.start(s); o.stop(s + attack + release + .1); }));
+  }
+  // otto accordi della stessa tonalità (do maggiore): uno per scheda, tutti si sposano tra loro
+  const CH = [
+    [130.8, 196, 246.9, 329.6, 392],      // Do maj7
+    [146.8, 220, 261.6, 349.2, 329.6],    // Re m9
+    [164.8, 246.9, 293.7, 392, 493.9],    // Mi m7
+    [174.6, 261.6, 329.6, 440, 493.9],    // Fa maj7(#11)
+    [196, 293.7, 329.6, 493.9, 587.3],    // Sol 6/9
+    [110, 164.8, 196, 261.6, 493.9],      // La m9
+    [174.6, 220, 329.6, 392, 523.3],      // Fa maj9
+    [130.8, 196, 293.7, 329.6, 587.3]     // Do add9
+  ];
   const api = {
-    // partenza verso il prossimo portale: un soffio d'aria che sale piano e si spegne
-    whoosh(k = 0){ if (!ok()) return; const t = ctx.currentTime, s = ctx.createBufferSource(); s.buffer = noise();
-      const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = .5; const base = 180 + (k % 4) * 30;
-      f.frequency.setValueAtTime(base, t); f.frequency.exponentialRampToValueAtTime(base * 4, t + 1.3); f.frequency.exponentialRampToValueAtTime(base, t + 2.6);
-      const g = ctx.createGain(); env(g, t, 1.1, .12, 1.6); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + 3); },
-    // ingresso nel portale: un respiro grave
-    enter(){ if (!ok()) return; const t = ctx.currentTime;
-      const o = ctx.createOscillator(), og = ctx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(72, t); o.frequency.exponentialRampToValueAtTime(42, t + 1.6);
-      env(og, t, .35, .22, 1.5); o.connect(og); og.connect(master); o.start(t); o.stop(t + 2.1);
-      const s = ctx.createBufferSource(); s.buffer = noise(); const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(160, t + 1.4);
-      const g = ctx.createGain(); env(g, t, .2, .1, 1.3); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + 1.8); },
-    // apertura di una scheda: un accordo morbido che sboccia piano (attacco lento, niente "bip")
-    open(k = 0){ if (!ok()) return; const t = ctx.currentTime + .05, roots = [220, 246.9, 261.6, 293.7, 329.6, 196, 174.6, 207.7], f0 = roots[k % roots.length];
-      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(500, t); lp.frequency.linearRampToValueAtTime(1300, t + .8); lp.connect(master);
-      [1, 1.5, 2, 2.52].forEach((m, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = i ? 'sine' : 'triangle'; o.frequency.value = f0 * m; o.detune.value = (i - 1.5) * 4;
-        env(g, t + i * .09, .45, [.07, .045, .03, .018][i], 2.4); o.connect(g); g.connect(lp); o.start(t); o.stop(t + 3.2); }); },
-    // chiusura: il soffio che si richiude
-    close(){ if (!ok()) return; const t = ctx.currentTime, s = ctx.createBufferSource(); s.buffer = noise();
-      const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(700, t); f.frequency.exponentialRampToValueAtTime(140, t + 1.1);
-      const g = ctx.createGain(); env(g, t, .25, .09, 1); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + 1.5); }
+    // ingresso nella sfera: un accordo ampio che sale piano
+    enter(){ chord([65.4, 130.8, 196, 246.9, 293.7, 392], {attack:1.4, release:3.6, gain:.11, bright:1700, spread:.12}); },
+    // apertura di una scheda: il suo accordo
+    open(k = 0){ chord(CH[k % CH.length], {attack:.55, release:2.8, gain:.085, bright:1500}); },
+    // chiusura: un accordo più basso e breve che si posa
+    close(){ chord([87.3, 174.6, 220, 261.6], {attack:.35, release:1.8, gain:.06, bright:900, spread:.03}); }
   };
   // i browser accendono l'audio solo dopo un tocco o un tasto
   ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, init, {passive:true}));
@@ -129,8 +141,21 @@ let stage = 'intro', openIdx = -1, glOK = false;
 const ring = $('#ring'), back = $('#back'), hint = $('#hint'), FX = $('#fx'), dotsEl = $('#dots');
 STS.forEach(st => { st.setAttribute('aria-label', st.dataset.name); $$(':scope > .card > *', st).forEach((el, i) => el.style.setProperty('--i', i)); });
 // le schede in fila: pulsanti veri, funzionano anche da tastiera
+// icone delle schede: disegni a linea che richiamano il contenuto
+const TICO = {
+  giornata:'<circle cx="24" cy="26" r="15"/><path d="M24 17v9l6 4"/><path d="M8 9l5 4M40 9l-5 4"/><path d="M24 5v2"/>',
+  metodo:'<path d="M24 6l18 9-18 9-18-9z"/><path d="M6 24l18 9 18-9"/><path d="M6 33l18 9 18-9"/>',
+  strumenti:'<rect x="7" y="7" width="14" height="14" rx="3"/><rect x="27" y="7" width="14" height="14" rx="3"/><rect x="7" y="27" width="14" height="14" rx="3"/><circle cx="34" cy="34" r="7"/><path d="M34 30v8M30 34h8"/>',
+  ai:'<path d="M8 10h32v22H22l-9 7v-7H8z"/><path d="M24 15l2 4.5 4.5 2-4.5 2L24 28l-2-4.5-4.5-2 4.5-2z"/>',
+  calcolo:'<path d="M14 6h20M14 42h20"/><path d="M16 6c0 10 16 12 16 18S16 32 16 42M32 6c0 10-16 12-16 18s16 8 16 18"/><path d="M19 38h10"/>',
+  noi:'<circle cx="17" cy="16" r="6"/><circle cx="32" cy="16" r="6"/><path d="M6 40c0-7 5-12 11-12s11 5 11 12"/><path d="M24 31c2-2 5-3 8-3 6 0 10 5 10 12"/>',
+  domande:'<path d="M8 10h32v22H22l-9 7v-7H8z"/><path d="M20 17a4 4 0 117 3c-2 1-3 2-3 4"/><circle cx="24" cy="28" r=".6"/>',
+  contatto:'<path d="M42 6L6 21l14 6 6 15z"/><path d="M42 6L20 27"/>'
+};
 const TL = STS.map((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tile'; b.dataset.i = i; b.style.setProperty('--k', i);
-  b.innerHTML = `<span class="tile-in"><i class="orb" aria-hidden="true"></i><b>${s.dataset.name}</b><span>${s.dataset.desc || ''}</span><em>Apri</em></span>`; ring.appendChild(b); return b; });
+  b.innerHTML = `<span class="tile-in"><span class="tile-grid" aria-hidden="true"></span><span class="tile-scan" aria-hidden="true"></span>
+    <span class="ico" aria-hidden="true"><i class="halo"></i><svg viewBox="0 0 48 48">${TICO[s.id] || ''}</svg></span>
+    <b>${s.dataset.name}</b><span class="d">${s.dataset.desc || ''}</span><em>Apri</em></span>`; ring.appendChild(b); return b; });
 dotsEl.innerHTML = STS.map(() => '<i></i>').join('');
 const DOTS = $$('i', dotsEl);
 // motore 3D (se manca, tutto funziona lo stesso)
@@ -259,11 +284,12 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
 (function(){ try { (function world(){
   if (!HAS3D) return;
   const cv = $('#scene');
-  const r = new THREE.WebGLRenderer({canvas:cv, antialias:!SMALL, powerPreference:SMALL ? 'low-power' : 'high-performance'});
-  r.setPixelRatio(Math.min(devicePixelRatio || 1, SMALL ? 1.25 : 1.6)); r.setClearColor(0x020817, 1);
+  const r = new THREE.WebGLRenderer({canvas:cv, antialias:true, powerPreference:SMALL ? 'low-power' : 'high-performance'});
+  r.setPixelRatio(Math.min(devicePixelRatio || 1, SMALL ? 2 : 2)); r.setClearColor(0x020817, 1);
   const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 1, .1, 600); cam.rotation.order = 'YXZ'; sc.add(cam);
   const ADD = THREE.AdditiveBlending, V = (x, y, z) => new THREE.Vector3(x, y, z);
   const RS = 30;
+  const world = new THREE.Group(); sc.add(world); world.scale.setScalar(.0001);
   // stelle fuori dalla sfera
   const NS = SMALL ? 600 : 1400, sp = new Float32Array(NS * 3);
   for (let i = 0; i < NS; i++){ const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, q = Math.sqrt(1 - u * u), d = 120 + Math.random() * 200; sp.set([q * Math.cos(th) * d, u * d, q * Math.sin(th) * d], i * 3); }
@@ -271,21 +297,21 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
   sc.add(new THREE.Points(sg, new THREE.PointsMaterial({size:.9, map:dotTexture('#fff', 'rgba(159,216,255,.5)'), transparent:true, opacity:.8, blending:ADD, depthWrite:false})));
   // la sfera: guscio esterno, parete interna, rete luminosa
   const shellV = 'varying vec3 n; varying vec3 v; varying vec3 p; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); n = normalize(normalMatrix * normal); v = normalize(-mv.xyz); p = position; gl_Position = projectionMatrix * mv; }';
-  sc.add(new THREE.Mesh(new THREE.SphereGeometry(RS, 64, 40), new THREE.ShaderMaterial({transparent:true, depthWrite:false, side:THREE.FrontSide, vertexShader:shellV,
+  world.add(new THREE.Mesh(new THREE.SphereGeometry(RS, 64, 40), new THREE.ShaderMaterial({transparent:true, depthWrite:false, side:THREE.FrontSide, vertexShader:shellV,
     fragmentShader:'varying vec3 n; varying vec3 v; varying vec3 p; void main(){ float f = pow(1.0 - max(dot(n, v), 0.0), 2.0); gl_FragColor = vec4(mix(vec3(.01, .05, .16), vec3(.25, .83, 1.0), f), .55 + f * .4); }'})));
-  sc.add(new THREE.Mesh(new THREE.SphereGeometry(RS * .995, 64, 40), new THREE.ShaderMaterial({side:THREE.BackSide, vertexShader:shellV,
+  world.add(new THREE.Mesh(new THREE.SphereGeometry(RS * .995, 64, 40), new THREE.ShaderMaterial({side:THREE.BackSide, vertexShader:shellV,
     fragmentShader:'varying vec3 p; void main(){ float y = p.y / 30.0; float band = exp(-pow(y * 4.0, 2.0)); vec3 c = mix(vec3(.008, .025, .08), vec3(.03, .12, .32), band * .9 + max(-y, 0.0) * .25); c += vec3(.12, .45, .75) * pow(band, 6.0) * .35; gl_FragColor = vec4(c, 1.0); }'})));
-  const G = new THREE.Group(); sc.add(G);
+  const G = new THREE.Group(); world.add(G);
   G.add(new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(RS * .99, SMALL ? 3 : 4)), new THREE.LineBasicMaterial({color:0x3fd4ff, transparent:true, opacity:.12, blending:ADD, depthWrite:false})));
   G.add(new THREE.Points(new THREE.IcosahedronGeometry(RS * .985, SMALL ? 5 : 6), new THREE.PointsMaterial({size:.22, map:dotTexture('#e9fbff', 'rgba(63,212,255,.5)'), transparent:true, opacity:.8, blending:ADD, depthWrite:false})));
   // anelli orizzontali e pavimento a cerchi
-  [-.32, .32].forEach(y => { const rr = RS * Math.sqrt(1 - y * y) * .985, m = new THREE.Mesh(new THREE.TorusGeometry(rr, .05, 6, 200), new THREE.MeshBasicMaterial({color:0x3fd4ff, transparent:true, opacity:.5, blending:ADD, depthWrite:false})); m.rotation.x = Math.PI / 2; m.position.y = RS * y; sc.add(m); });
-  const floor = new THREE.PolarGridHelper(RS * .9, 24, 10, 96, 0x1677ff, 0x0d3070); floor.position.y = -RS * .42; floor.material.transparent = true; floor.material.opacity = .45; sc.add(floor);
+  [-.32, .32].forEach(y => { const rr = RS * Math.sqrt(1 - y * y) * .985, m = new THREE.Mesh(new THREE.TorusGeometry(rr, .05, 6, 200), new THREE.MeshBasicMaterial({color:0x3fd4ff, transparent:true, opacity:.5, blending:ADD, depthWrite:false})); m.rotation.x = Math.PI / 2; m.position.y = RS * y; world.add(m); });
+  const floor = new THREE.PolarGridHelper(RS * .9, 24, 10, 96, 0x1677ff, 0x0d3070); floor.position.y = -RS * .42; floor.material.transparent = true; floor.material.opacity = .45; world.add(floor);
   // polvere luminosa dentro la sfera
   const ND = SMALL ? 220 : 600, dp = new Float32Array(ND * 3);
   for (let i = 0; i < ND; i++){ const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, q = Math.sqrt(1 - u * u), d = 6 + Math.random() * 20; dp.set([q * Math.cos(th) * d, u * d * .6, q * Math.sin(th) * d], i * 3); }
   const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
-  const dust = new THREE.Points(dg, new THREE.PointsMaterial({size:.25, map:dotTexture('#fff', 'rgba(63,212,255,.5)'), transparent:true, opacity:.7, blending:ADD, depthWrite:false})); sc.add(dust);
+  const dust = new THREE.Points(dg, new THREE.PointsMaterial({size:.25, map:dotTexture('#fff', 'rgba(63,212,255,.5)'), transparent:true, opacity:.7, blending:ADD, depthWrite:false})); world.add(dust);
   // scie del viaggio: legate alla camera, scorrono verso chi guarda
   const NW = SMALL ? 140 : 320, wb = new Float32Array(NW * 3), wp = new Float32Array(NW * 6);
   for (let i = 0; i < NW; i++){ const a = Math.random() * Math.PI * 2, rr = 1.5 + Math.random() * 12; wb.set([Math.cos(a) * rr, Math.sin(a) * rr, Math.random()], i * 3); }
@@ -293,7 +319,7 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
   const warp = new THREE.LineSegments(wg, new THREE.LineBasicMaterial({color:0xbff3ff, transparent:true, opacity:0, blending:ADD, depthWrite:false})); cam.add(warp);
 
   // stato della camera: valori che si animano dolcemente
-  const S = {z:150, fov:50, roll:0, fwd:0, warp:0};
+  const S = {z:150, fov:50, roll:0, fwd:0, warp:0, sc:0};
   let tweens = [];
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   function tween(to, dur, opts = {}){ const from = {}; for (const k in to) from[k] = S[k]; const keys = Object.keys(to);
@@ -314,8 +340,8 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
     {roll:-.5,  fov:70, warp:.6, flash:.3}    // volo radente
   ];
   Object.assign(W3, {
-    enter(){ tween({z:0}, 2300, {bump:{fov:28, warp:1}}); tween({}, 700, {delay:1200, bump:{flash:.6}}); },
-    toIntro(){ tween({z:150, fwd:0, roll:0, fov:50}, 1900, {bump:{fov:20, warp:.7}}); },
+    enter(){ tween({sc:1}, 1000); tween({z:0}, 2200, {delay:250, bump:{fov:28, warp:1}}); tween({}, 700, {delay:1350, bump:{flash:.6}}); },
+    toIntro(){ tween({z:150, fwd:0, roll:0, fov:50}, 1900, {bump:{fov:20, warp:.7}}); tween({sc:0}, 900, {delay:1100}); },
     focus(i){ const f = FLOW[i % FLOW.length];
       if (f.pull) tween({fwd:-6}, 500, {done:() => tween({fwd:16, fov:f.fov}, 900)});
       else tween({fwd:16, roll:f.roll, fov:f.fov}, 1300, {bump:{warp:f.warp || 0, flash:f.flash || 0, scan:f.scan || 0, spin:f.spin || 0}});
@@ -341,6 +367,7 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
     cam.getWorldDirection(fw);
     cam.position.set(fw.x * S.fwd, 0, S.z + fw.z * S.fwd);
     const fov = S.fov + (S._fov || 0); if (Math.abs(cam.fov - fov) > .01){ cam.fov = fov; cam.updateProjectionMatrix(); }
+    world.scale.setScalar(Math.max(.0001, S.sc)); world.visible = S.sc > .001;
     G.rotation.y = t * .01; dust.rotation.y = -t * .02;
     // scie
     const wv = Math.max(S.warp, S._warp || 0); warp.visible = wv > .01;
@@ -426,7 +453,7 @@ function showTool(k, fromUser){
   panel.innerHTML = `<h3>${t.t}</h3><p class="what">${t.what}</p><ul>${t.li.map(x=>`<li>${x}</li>`).join('')}</ul>
     <p class="ex">${t.ex(b)}</p>
     <p class="fine">Lavora insieme a: ${t.link.map(x => TOOLS.find(y => y.k === x).t).join(', ')}.</p>
-    <button type="button" class="btn" id="kitBtn" aria-pressed="${inK}">${inK ? 'Nel tuo kit: togli' : 'Aggiungi al mio kit'}</button>`;
+    <div class="kit-acts"><button type="button" class="btn${kit.length ? ' btn-ghost' : ''}" id="kitBtn" aria-pressed="${inK}">${inK ? 'Nel tuo kit: togli' : 'Aggiungi al mio kit'}</button>${kit.length ? `<a class="btn btn-kit" href="#contatto">Clicca qui per il tuo kit <span>${kit.length}</span></a>` : ''}</div>`;
   solar3d.select(k, fromUser); solar3d.sync();
 }
 let dragMoved = false;
