@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JM NextWeb | Il tuo valore, la nostra missione</title>
-<meta name="description" content="JM NextWeb, agenzia di Jessica e Michele: siti su misura, prenotazioni online, automazioni e assistenti AI per piccole imprese e professionisti. Un percorso interattivo per scoprire come lavoriamo.">
+<meta name="description" content="JM NextWeb, agenzia di Jessica e Michele: siti su misura, prenotazioni online, automazioni e assistenti AI per piccole imprese e professionisti. Una sfera interattiva per scoprire come lavoriamo.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <meta name="theme-color" content="#020817">
 <meta property="og:title" content="JM NextWeb | Il tuo valore, la nostra missione">
@@ -16,13 +16,14 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="at-start">
-<a class="skip" href="#giornata">Vai al contenuto</a>
+<a class="skip" href="#hot">Vai alle schede</a>
 
-<canvas id="map" aria-hidden="true"></canvas>
+<canvas id="scene" aria-hidden="true"></canvas>
 <div class="fx" id="fx" aria-hidden="true"><i class="flash"></i><i class="vig"></i><i class="scan"></i></div>
+<div class="cursor" id="cursor" aria-hidden="true"><i></i><span>Scorri ed entra</span></div>
 
 <header class="top" id="top">
-  <a class="brand" href="#inizio" aria-label="JM NextWeb, torna all'inizio"><img src="assets/logo.webp" alt="" width="40" height="40"><span>JM NextWeb</span></a>
+  <a class="brand" href="#inizio" aria-label="JM NextWeb, torna alla prima pagina"><img src="assets/logo.webp" alt="" width="40" height="40"><span>JM NextWeb</span></a>
   <a class="btn btn-sm" href="#contatto">Consulenza gratuita</a>
 </header>
 
@@ -30,26 +31,31 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="w1" d="M16 9.5a3.5 3.5 0 010 5"/><path class="w2" d="M18.5 7a7 7 0 010 10"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg>
 </button>
 
-<nav class="minimap" id="minimap" aria-label="Mappa del percorso"></nav>
 
 <a class="kit-pill" id="kitPill" href="#contatto" hidden><span id="kitCount">0</span> strumenti nel tuo kit</a>
 
 <main id="main">
 
-<!-- POSTAZIONE 0: apertura -->
-<section class="st st-open" id="inizio" data-name="Inizio" aria-labelledby="h1">
-  <div class="open">
-    <h1 id="h1">Il tuo valore, la nostra missione</h1>
-    <figure class="founders">
-      <div class="ring" aria-hidden="true"></div>
-      <img src="assets/foto/fondatori-cut.webp" alt="Jessica e Michele, fondatori di JM NextWeb" width="1086" height="1073">
-    </figure>
-    <a class="cue" href="#giornata" aria-label="Inizia il percorso"><span class="mouse" aria-hidden="true"><i></i></span></a>
-  </div>
+<!-- PRIMA PAGINA -->
+<section class="intro" id="inizio" aria-labelledby="h1">
+  <h1 id="h1">Il tuo valore, la nostra missione</h1>
+  <figure class="founders">
+    <div class="ring" aria-hidden="true"></div>
+    <img src="assets/foto/fondatori-cut.webp" alt="Jessica e Michele, fondatori di JM NextWeb" width="1086" height="1073">
+  </figure>
+  <button class="enter" id="enter" type="button"><span class="mouse" aria-hidden="true"><i></i></span>Scorri ed entra</button>
 </section>
 
-<!-- POSTAZIONE 1 -->
-<section class="st" id="giornata" data-name="La tua giornata" data-side="right" data-fx="iris">
+<!-- LA SFERA -->
+<section class="sphere" id="sfera" aria-label="Le aree di JM NextWeb">
+  <h2 class="sr">Scegli un'area</h2>
+  <div class="hot" id="hot"></div>
+  <p class="hint" id="hint">Trascina per ruotare la sfera. Tocca un'area per entrare.</p>
+</section>
+<button class="back" id="back" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M14 8l-4 4 4 4"/></svg>Torna alla sfera</button>
+
+<!-- SCHEDA 1 -->
+<section class="st" role="dialog" aria-modal="true" id="giornata" data-name="La tua giornata" data-fx="iris">
   <article class="card" aria-labelledby="h-day">
     <h2 id="h-day">La stessa giornata, con e senza di noi.</h2>
     <p class="lead">Il tuo lavoro resta lo stesso. Cambia tutto quello che ci gira intorno. Gira le carte.</p>
@@ -61,8 +67,8 @@
   </article>
 </section>
 
-<!-- POSTAZIONE 2 -->
-<section class="st" id="metodo" data-name="Come lavoriamo" data-side="left" data-fx="flip">
+<!-- SCHEDA 2 -->
+<section class="st" role="dialog" aria-modal="true" id="metodo" data-name="Come lavoriamo" data-fx="flip">
   <article class="card card-wide" aria-labelledby="h-metodo">
     <h2 id="h-metodo">Dall'idea al lancio, strato dopo strato.</h2>
     <p class="lead">Quattro passi chiari, con un referente unico. Tocca un passo e guarda il progetto prendere forma.</p>
@@ -78,8 +84,8 @@
   </article>
 </section>
 
-<!-- POSTAZIONE 3 -->
-<section class="st" id="strumenti" data-name="Strumenti" data-side="right" data-fx="unfold">
+<!-- SCHEDA 3 -->
+<section class="st" role="dialog" aria-modal="true" id="strumenti" data-name="Strumenti" data-fx="unfold">
   <article class="card card-wide" aria-labelledby="h-str">
     <h2 id="h-str">Componi il tuo kit di strumenti.</h2>
     <p class="lead">Ogni strumento è un pianeta che gira intorno alla tua attività. Trascina per ruotare, tocca un pianeta e aggiungilo al tuo kit.</p>
@@ -94,8 +100,8 @@
   </article>
 </section>
 
-<!-- POSTAZIONE 4 -->
-<section class="st" id="ai" data-name="Assistente AI" data-side="left" data-fx="glitch">
+<!-- SCHEDA 4 -->
+<section class="st" role="dialog" aria-modal="true" id="ai" data-name="Assistente AI" data-fx="glitch">
   <article class="card card-wide" aria-labelledby="h-ai">
     <div class="ai-grid">
       <div>
@@ -119,8 +125,8 @@
   </article>
 </section>
 
-<!-- POSTAZIONE 5 -->
-<section class="st" id="calcolo" data-name="Il tuo tempo" data-side="right" data-fx="rise">
+<!-- SCHEDA 5 -->
+<section class="st" role="dialog" aria-modal="true" id="calcolo" data-name="Il tuo tempo" data-fx="rise">
   <article class="card card-wide" aria-labelledby="h-calc">
     <div class="calc-grid">
       <div>
@@ -141,8 +147,8 @@
   </article>
 </section>
 
-<!-- POSTAZIONE 6 -->
-<section class="st" id="noi" data-name="Chi siamo" data-side="left" data-fx="zoom">
+<!-- SCHEDA 6 -->
+<section class="st" role="dialog" aria-modal="true" id="noi" data-name="Chi siamo" data-fx="zoom">
   <article class="card" aria-labelledby="h-noi">
     <h2 id="h-noi">Dietro ogni schermo: Jessica e Michele.</h2>
     <p>Abbiamo visto da vicino quanto lavoro c'è dietro una piccola attività, e quanto spesso la tecnologia sembri pensata solo per le grandi aziende. JM NextWeb nasce per cambiare questo: strumenti digitali semplici, su misura e accessibili, con un rapporto diretto da persona a persona.</p>
@@ -155,8 +161,8 @@
   </article>
 </section>
 
-<!-- POSTAZIONE 7 -->
-<section class="st" id="domande" data-name="Domande" data-side="right" data-fx="slice">
+<!-- SCHEDA 7 -->
+<section class="st" role="dialog" aria-modal="true" id="domande" data-name="Domande" data-fx="slice">
   <article class="card" aria-labelledby="h-faq">
     <h2 id="h-faq">Le domande che ci fanno tutti.</h2>
     <div class="faq-list">
@@ -169,8 +175,8 @@
   </article>
 </section>
 
-<!-- POSTAZIONE 8 -->
-<section class="st" id="contatto" data-name="Contatto" data-side="left" data-fx="swing">
+<!-- SCHEDA 8 -->
+<section class="st" role="dialog" aria-modal="true" id="contatto" data-name="Contatto" data-fx="swing">
   <article class="card card-wide" aria-labelledby="h-ct">
     <div class="ct-grid">
       <div>
