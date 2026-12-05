@@ -1,3 +1,5 @@
+@font-face{font-family:Unbounded;font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/unbounded.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/instrument-sans.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* JM NextWeb v9: prima pagina con la foto, poi una sfera con tutte le schede
    IDEA: l'anello del logo e un portale 3D che si attraversa scorrendo; dall'altra parte la tua attivita si costruisce in diretta.
    3D: portale (WebGL), carte della giornata che si girano, telefono esploso a strati, sistema solare degli strumenti (WebGL).
@@ -117,7 +119,7 @@ img{display:block;max-width:100%;height:auto}
 .strumenti{padding:clamp(80px,10vw,140px) 0}
 .orbit-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:40px}
 .tool{position:absolute;z-index:2;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:6px;width:116px;padding:0;border:0;background:none;color:#dbe5f7;font:600 13px/1.2 var(--f-t);text-align:center;cursor:pointer}
-.tool .lb{background:rgba(2,8,23,.8);padding:2px 7px;border-radius:6px}
+.tool .lb{background:none;padding:2px 4px;text-shadow:0 1px 2px rgba(2,8,23,1),0 0 10px rgba(2,8,23,.95),0 0 22px rgba(2,8,23,.8)}
 .tool .ic{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--deep);border:1.5px solid var(--line2);transition:all .3s;position:relative}
 .tool svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tool:hover .ic,.tool[aria-pressed="true"] .ic{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 24px -4px var(--cyan)}
@@ -317,7 +319,7 @@ body.has-cursor.at-start .intro,body.has-cursor.at-start .intro *{cursor:none}
 .founders .ring::before,.founders .ring::after{content:"";position:absolute;border-radius:50%;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px))}
 .founders .ring::before{inset:-1px;background:conic-gradient(from 0deg,transparent 0 55%,rgba(63,212,255,.15) 70%,rgba(63,212,255,.95) 92%,#fff 95%,transparent 96%);filter:drop-shadow(0 0 8px rgba(63,212,255,.9));animation:turn 7s linear infinite}
 .founders .ring::after{inset:-16px;background:conic-gradient(from 180deg,transparent 0 70%,rgba(159,234,255,.5) 90%,transparent 92%);opacity:.7;animation:turn 13s linear infinite reverse}
-.intro h1,.founders img,.founders .ring{animation:openIn 2.2s cubic-bezier(.16,.84,.24,1) both}
+.founders img,.founders .ring{animation:openIn 2.2s cubic-bezier(.16,.84,.24,1) both}
 .founders img{animation-delay:.5s}.founders .ring{animation-name:ringIn;animation-delay:.2s}
 @keyframes openIn{from{opacity:0;transform:translateY(60px) scale(.96);filter:blur(10px)}}
 @keyframes ringIn{from{opacity:0;transform:scale(.4) rotate(-90deg)}}
@@ -351,11 +353,11 @@ body.panel-open .sphere{pointer-events:none}
 .ring3d{position:absolute;left:0;top:0;width:0;height:0}
 /* pulsanti trasparenti sopra le icone 3D, con l'etichetta sotto */
 .ic3{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;width:120px;height:120px;border-radius:50%;cursor:pointer;pointer-events:auto;will-change:transform}
-.ic3 .lb{position:absolute;left:50%;top:100%;transform:translate(-50%,4px);display:grid;justify-items:center;gap:2px;white-space:nowrap;padding:8px 16px;border-radius:16px;background:rgba(2,8,23,.72);border:1px solid var(--line2);font:600 15px/1.2 var(--f-d);color:#fff;transition:border-color .4s,background .4s,box-shadow .4s}
+.ic3 .lb{position:absolute;left:50%;top:100%;transform:translate(-50%,14px);display:grid;justify-items:center;gap:2px;white-space:nowrap;padding:6px 8px;background:none;border:0;font:600 15px/1.2 var(--f-d);color:#fff;text-shadow:0 1px 2px rgba(2,8,23,1),0 0 10px rgba(2,8,23,.95),0 0 22px rgba(2,8,23,.8);transition:color .4s,text-shadow .4s}
 .ic3 .lb small{font:600 12px var(--f-t);color:var(--cyan);display:none}
-.ic3.cur .lb{border-color:var(--cyan);background:rgba(7,22,53,.92);box-shadow:0 0 30px -8px rgba(63,212,255,.9)}
+.ic3.cur .lb{color:#fff;text-shadow:0 1px 2px rgba(2,8,23,1),0 0 10px rgba(2,8,23,.95),0 0 18px rgba(63,212,255,.75)}
 .ic3.cur .lb small{display:block}
-.ic3.hov .lb{border-color:var(--cyan)}
+.ic3.hov .lb{color:var(--cyan)}
 .ic3:focus-visible{outline:none;box-shadow:0 0 0 3px var(--cyan),0 0 30px rgba(63,212,255,.7)}
 body.panel-open .ic3{opacity:0!important;pointer-events:none}
 .nav{position:absolute;top:50%;z-index:4;width:54px;height:54px;margin-top:-27px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--cyan);background:rgba(2,8,23,.75);color:var(--cyan);cursor:pointer;box-shadow:0 0 24px -6px var(--cyan);transition:opacity .4s,transform .3s}
@@ -509,7 +511,7 @@ body:has(#contatto.on) .kit-pill{opacity:0;pointer-events:none}
   .chat{height:420px}
   .row2{grid-template-columns:1fr}
   .tool{width:88px;gap:4px;font-size:11px;line-height:1.15}.tool .ic{width:42px;height:42px}.tool svg{width:19px;height:19px}
-  .tool .lb{padding:2px 5px;background:rgba(2,8,23,.88)}
+  .tool .lb{padding:2px 3px;background:none}
   .solar{width:100%;max-width:none}
   .brand span{display:none}
 }
