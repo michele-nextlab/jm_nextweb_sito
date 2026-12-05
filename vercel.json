@@ -1,0 +1,15 @@
+{
+  "cleanUrls": false,
+  "redirects": [
+    { "source": "/prenotazioni-online.html", "destination": "/#strumenti", "permanent": true },
+    { "source": "/automazioni.html", "destination": "/#strumenti", "permanent": true },
+    { "source": "/siti-vetrina.html", "destination": "/#attivita", "permanent": true },
+    { "source": "/chi-siamo.html", "destination": "/#noi", "permanent": true },
+    { "source": "/come-lavoriamo.html", "destination": "/#metodo", "permanent": true },
+    { "source": "/demo.html", "destination": "/#attivita", "permanent": true },
+    { "source": "/contatti.html", "destination": "/#contatto", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+  ]
+}
