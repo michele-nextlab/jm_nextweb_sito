@@ -1,4 +1,4 @@
-/* JM NextWeb v11: prima pagina con la foto, poi dentro una sfera con le schede in fila */
+/* JM NextWeb v14: prima pagina con la foto, poi dentro una sfera con le icone 3D cliccabili */
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -71,31 +71,19 @@ function dotTexture(inner, outer){
   g.fillStyle = r; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(c);
 }
 function whenVisible(el, cb){ new IntersectionObserver(([en]) => cb(en.isIntersecting), {rootMargin:'100px'}).observe(el); }
-/* --- Prima pagina, ingresso dentro la sfera, schede in fila sulla parete interna --- */
+/* --- Prima pagina, ingresso dentro la sfera, icone 3D cliccabili in fila sulla parete --- */
 const STS = $$('.st'), NST = STS.length, body = document.body;
 const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
 let stage = 'intro', openIdx = -1, glOK = false;
 const ring = $('#ring'), back = $('#back'), hint = $('#hint'), FX = $('#fx'), dotsEl = $('#dots');
 STS.forEach(st => { st.setAttribute('aria-label', st.dataset.name); $$(':scope > .card > *', st).forEach((el, i) => el.style.setProperty('--i', i)); });
-// le schede in fila: pulsanti veri, funzionano anche da tastiera
-// icone delle schede: disegni a linea che richiamano il contenuto
-const TICO = {
-  giornata:'<circle cx="24" cy="26" r="15"/><path d="M24 17v9l6 4"/><path d="M8 9l5 4M40 9l-5 4"/><path d="M24 5v2"/>',
-  metodo:'<path d="M24 6l18 9-18 9-18-9z"/><path d="M6 24l18 9 18-9"/><path d="M6 33l18 9 18-9"/>',
-  strumenti:'<rect x="7" y="7" width="14" height="14" rx="3"/><rect x="27" y="7" width="14" height="14" rx="3"/><rect x="7" y="27" width="14" height="14" rx="3"/><circle cx="34" cy="34" r="7"/><path d="M34 30v8M30 34h8"/>',
-  ai:'<path d="M8 10h32v22H22l-9 7v-7H8z"/><path d="M24 15l2 4.5 4.5 2-4.5 2L24 28l-2-4.5-4.5-2 4.5-2z"/>',
-  calcolo:'<path d="M14 6h20M14 42h20"/><path d="M16 6c0 10 16 12 16 18S16 32 16 42M32 6c0 10-16 12-16 18s16 8 16 18"/><path d="M19 38h10"/>',
-  noi:'<circle cx="17" cy="16" r="6"/><circle cx="32" cy="16" r="6"/><path d="M6 40c0-7 5-12 11-12s11 5 11 12"/><path d="M24 31c2-2 5-3 8-3 6 0 10 5 10 12"/>',
-  domande:'<path d="M8 10h32v22H22l-9 7v-7H8z"/><path d="M20 17a4 4 0 117 3c-2 1-3 2-3 4"/><circle cx="24" cy="28" r=".6"/>',
-  contatto:'<path d="M42 6L6 21l14 6 6 15z"/><path d="M42 6L20 27"/>'
-};
-const TL = STS.map((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tile'; b.dataset.i = i; b.style.setProperty('--k', i);
-  b.innerHTML = `<span class="tile-in"><span class="tile-grid" aria-hidden="true"></span><span class="tile-scan" aria-hidden="true"></span>
-    <span class="ico" aria-hidden="true"><i class="halo"></i><svg viewBox="0 0 48 48">${TICO[s.id] || ''}</svg></span>
-    <b>${s.dataset.name}</b><span class="d">${s.dataset.desc || ''}</span><em>Apri</em></span>`; ring.appendChild(b); return b; });
+// sopra ogni icona 3D c'è un pulsante vero (trasparente) con l'etichetta: funziona anche da tastiera
+const TL = STS.map((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ic3'; b.dataset.i = i;
+  b.setAttribute('aria-label', `${s.dataset.name}: ${s.dataset.desc || ''}`);
+  b.innerHTML = `<span class="lb" aria-hidden="true">${s.dataset.name}<small>Tocca per aprire</small></span>`; ring.appendChild(b); return b; });
 dotsEl.innerHTML = STS.map(() => '<i></i>').join('');
 const DOTS = $$('i', dotsEl);
-// motore 3D (se manca, tutto funziona lo stesso)
+// motore 3D (se manca, le icone diventano pulsanti piatti in fila)
 let W3 = {yaw:0, enter(){}, toIntro(){}, focus(){ return 0; }, unfocus(){}};
 
 // cursore con la scritta "Scorri ed entra"
@@ -106,17 +94,13 @@ if (FINE && !RM){
   (function loop(){ cx += (tx - cx) * .18; cy += (ty - cy) * .18; cursor.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
 }
 
-/* --- L'anello di schede: si gira a destra e a sinistra --- */
-let RAD = 900, STEP = .4, yaw = 0, yawT = 0, vel = 0, drag = null, moved = false, ringI = 0;
+/* --- Il giro delle icone: si scorre a destra e a sinistra --- */
+let STEP = .5, HFOV = 1.2, yaw = 0, yawT = 0, vel = 0, drag = null, moved = false, ringI = 0;
 const prevB = $('#prev'), nextB = $('#next');
 function layout(){
-  const w = innerWidth, h = innerHeight, small = w <= 700;
-  const tw = small ? Math.min(w * .68, 290) : Math.min(320, w * .24), th = Math.min(small ? 360 : 420, h * .56);
-  RAD = small ? Math.max(520, w * 1.35) : Math.max(900, w * .75);
-  STEP = (tw + (small ? 22 : 46)) / RAD;
-  ring.style.setProperty('--tw', tw + 'px'); ring.style.setProperty('--th', th + 'px');
-  $('#inside').style.perspective = RAD + 'px';
-  TL.forEach((b, i) => b.style.transform = `rotateY(${-i * STEP}rad) translateZ(${-RAD}px)`);
+  const a = innerWidth / innerHeight;
+  HFOV = 2 * Math.atan(Math.tan(25 * Math.PI / 180) * a);
+  STEP = innerWidth <= 700 ? .4 : .6;
   yaw = yawT = ringI * STEP;
 }
 addEventListener('resize', layout); layout();
@@ -126,25 +110,25 @@ prevB.addEventListener('click', () => { go(ringI - 1); hint.classList.add('gone'
 nextB.addEventListener('click', () => { go(ringI + 1); hint.classList.add('gone'); });
 go(0);
 const sphereEl = $('#sfera');
-// le schede si toccano calcolando la loro posizione sullo schermo (più affidabile del clic sugli oggetti 3D)
+// quale icona c'è sotto il dito o il mouse (dalla posizione sullo schermo)
 function tileAt(x, y){
   let best = -1, bd = 1e9;
   TL.forEach((b, i) => { if (b.style.visibility === 'hidden' || +b.style.opacity < .3) return; const r = b.getBoundingClientRect();
-    if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom){ const d = Math.abs(i * STEP - yaw); if (d < bd){ bd = d; best = i; } } });
+    if (x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 40){ const d = Math.abs(i * STEP - yaw); if (d < bd){ bd = d; best = i; } } });
   return best;
 }
 let hov = -1;
-function setHover(i){ if (i === hov) return; if (hov >= 0) TL[hov].classList.remove('hov'); hov = i; if (i >= 0) TL[i].classList.add('hov'); sphereEl.classList.toggle('over', i >= 0); }
+function setHover(i){ if (i === hov) return; if (hov >= 0) TL[hov].classList.remove('hov'); hov = i; if (i >= 0) TL[i].classList.add('hov'); sphereEl.classList.toggle('over', i >= 0); W3.hover = i; }
 sphereEl.addEventListener('pointerdown', e => { if (stage !== 'sphere' || openIdx >= 0 || e.target.closest('.nav')) return; drag = {x:e.clientX, x0:e.clientX, id:e.pointerId, t:performance.now()}; moved = false; vel = 0; });
 addEventListener('pointermove', e => {
   if (!drag){ if (FINE && stage === 'sphere' && openIdx < 0) setHover(e.target.closest('.nav') ? -1 : tileAt(e.clientX, e.clientY)); return; }
   if (e.pointerId !== drag.id) return;
   const now = performance.now();
-  // sotto i 8 pixel è un tocco, non un trascinamento
+  // sotto gli 8 pixel è un tocco, non un trascinamento
   if (!moved && Math.abs(e.clientX - drag.x0) < 8) return;
   if (!moved){ moved = true; drag.x = e.clientX; setHover(-1); hint.classList.add('gone'); }
   const dx = e.clientX - drag.x; drag.x = e.clientX;
-  const dy = -dx / RAD * 1.15; yaw = yawT = Math.min((NST - 1) * STEP + .15, Math.max(-.15, yaw + dy)); vel = dy / Math.max(8, now - drag.t) * 16; drag.t = now; });
+  const dy = -dx * HFOV / innerWidth; yaw = yawT = Math.min((NST - 1) * STEP + .15, Math.max(-.15, yaw + dy)); vel = dy / Math.max(8, now - drag.t) * 16; drag.t = now; });
 addEventListener('pointerup', e => {
   if (!drag || e.pointerId !== drag.id) return; const wasMoved = moved; drag = null; moved = false;
   if (wasMoved){ go(Math.round(clampYaw(yaw + vel * 8) / STEP)); return; }
@@ -158,25 +142,26 @@ addEventListener('wheel', e => {
   e.preventDefault(); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
   if (Math.abs(d) < 6 || performance.now() < wheelLock) return; wheelLock = performance.now() + 450; go(ringI + (d > 0 ? 1 : -1)); hint.classList.add('gone');
 }, {passive:false});
-// da tastiera (Invio o spazio sulla scheda selezionata)
-ring.addEventListener('click', e => { const b = e.target.closest('.tile'); if (b && e.detail === 0) openPanel(+b.dataset.i); });
-ring.addEventListener('focusin', e => { const b = e.target.closest('.tile'); if (b && openIdx < 0) go(+b.dataset.i); });
-// ogni fotogramma: giro l'anello e accendo la scheda davanti
+// da tastiera (Invio o spazio sull'icona selezionata)
+ring.addEventListener('click', e => { const b = e.target.closest('.ic3'); if (b && e.detail === 0) openPanel(+b.dataset.i); });
+ring.addEventListener('focusin', e => { const b = e.target.closest('.ic3'); if (b && openIdx < 0) go(+b.dataset.i); });
+// versione senza 3D: pulsanti in fila che scorrono
+function placeFlat(){ const W = innerWidth, H = innerHeight, sz = Math.min(W * .42, 170);
+  TL.forEach((b, i) => { const d = i * STEP - yaw, x = W / 2 + d / HFOV * W; b.style.width = b.style.height = sz + 'px'; b.style.transform = `translate(${x - sz / 2}px,${H / 2 - sz / 2}px)`; const o = Math.max(0, 1 - Math.abs(d) / (HFOV * .7)); b.style.opacity = o.toFixed(2); b.style.visibility = o > .02 ? 'visible' : 'hidden'; }); }
 let lastT = performance.now();
 (function spin(now){
   requestAnimationFrame(spin);
   const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
   if (stage === 'intro' && Math.abs(yaw) < 1e-4) return;
   if (!drag) yaw += (yawT - yaw) * (RM ? 1 : 1 - Math.exp(-dt * 6));
-  ring.style.transform = `translateZ(${RAD}px) rotateY(${yaw}rad)`;
   const c = Math.round(clampYaw(yaw) / STEP);
-  TL.forEach((b, i) => { const d = Math.abs(i * STEP - yaw), vis = d < 1.25;
-    b.style.visibility = vis ? 'visible' : 'hidden'; b.style.opacity = vis ? Math.max(.15, 1 - d * .75).toFixed(2) : 0; b.classList.toggle('ringI', i === c); });
+  TL.forEach((b, i) => b.classList.toggle('cur', i === c));
   DOTS.forEach((d, i) => d.classList.toggle('on', i === c));
-  W3.yaw = yaw;
+  W3.yaw = yaw; W3.cur = c;
+  if (!glOK) placeFlat();
 })(lastT);
 
-/* --- Ingresso, apertura e chiusura delle schede --- */
+/* --- Ingresso, apertura e chiusura dei contenuti --- */
 function enter(then){
   if (stage !== 'intro') return;
   stage = 'entering'; body.classList.add('go');
@@ -193,11 +178,11 @@ function openPanel(i){
   if (stage !== 'sphere') return;
   if (openIdx === i) return;
   if (openIdx >= 0){ closePanel(true); setTimeout(() => openPanel(i), RM ? 0 : 700); return; }
-  // prima la scheda arriva davanti, poi ci si entra
-  const far = Math.abs(yaw - i * STEP) > STEP * .3; go(i); hint.classList.add('gone');
+  // prima l'icona arriva davanti, poi ci si entra
+  const far = Math.abs(yaw - i * STEP) > STEP * .3; go(i); hint.classList.add('gone'); setHover(-1);
   stage = 'opening'; openIdx = i;
   setTimeout(() => {
-    TL[i].classList.add('going'); body.classList.add('panel-open');
+    body.classList.add('panel-open');
     const st = STS[i], wait = RM ? 0 : W3.focus(i);
     setTimeout(() => {
       st.classList.add('show'); void st.offsetWidth; st.classList.add('on');
@@ -210,10 +195,10 @@ function openPanel(i){
 function closePanel(quiet){
   if (openIdx < 0) return;
   const st = STS[openIdx], i = openIdx; openIdx = -1;
-  st.classList.remove('on'); body.classList.remove('panel-open'); back.hidden = true; TL[i].classList.remove('going');
+  st.classList.remove('on'); body.classList.remove('panel-open'); back.hidden = true;
   setTimeout(() => { if (!st.classList.contains('on')) st.classList.remove('show'); }, RM ? 0 : 900);
   W3.unfocus(i);
-  if (!quiet){ TL[i].focus({preventScroll:true}); }
+  if (!quiet) TL[i].focus({preventScroll:true});
 }
 
 // come si entra dalla prima pagina: rotella (sopra), dito, tasti o clic
@@ -228,7 +213,7 @@ addEventListener('keydown', e => {
 $('#enter').addEventListener('click', () => enter());
 $('#inizio').addEventListener('click', e => { if (!e.target.closest('a,button')) enter(); });
 back.addEventListener('click', () => closePanel());
-// i link interni (#contatto, #inizio...) aprono la scheda giusta
+// i link interni (#contatto, #inizio...) aprono il contenuto giusto
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
   const id = a.getAttribute('href').slice(1);
@@ -236,7 +221,7 @@ document.addEventListener('click', e => {
   const i = STS.findIndex(s => s.id === id); if (i < 0) return;
   e.preventDefault(); openPanel(i);
 });
-// clic fuori dalla scheda: si torna nella sfera
+// tocco fuori dal contenuto: si torna nella sfera
 STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) closePanel(); }));
 
 (function(){ try { (function world(){
@@ -262,66 +247,107 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
   const G = new THREE.Group(); world.add(G);
   G.add(new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(RS * .99, SMALL ? 3 : 4)), new THREE.LineBasicMaterial({color:0x3fd4ff, transparent:true, opacity:.12, blending:ADD, depthWrite:false})));
   G.add(new THREE.Points(new THREE.IcosahedronGeometry(RS * .985, SMALL ? 5 : 6), new THREE.PointsMaterial({size:.22, map:dotTexture('#e9fbff', 'rgba(63,212,255,.5)'), transparent:true, opacity:.8, blending:ADD, depthWrite:false})));
-  // anelli orizzontali e pavimento a cerchi
   [-.32, .32].forEach(y => { const rr = RS * Math.sqrt(1 - y * y) * .985, m = new THREE.Mesh(new THREE.TorusGeometry(rr, .05, 6, 200), new THREE.MeshBasicMaterial({color:0x3fd4ff, transparent:true, opacity:.5, blending:ADD, depthWrite:false})); m.rotation.x = Math.PI / 2; m.position.y = RS * y; world.add(m); });
   const floor = new THREE.PolarGridHelper(RS * .9, 24, 10, 96, 0x1677ff, 0x0d3070); floor.position.y = -RS * .42; floor.material.transparent = true; floor.material.opacity = .45; world.add(floor);
-  // polvere luminosa dentro la sfera
   const ND = SMALL ? 220 : 600, dp = new Float32Array(ND * 3);
   for (let i = 0; i < ND; i++){ const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, q = Math.sqrt(1 - u * u), d = 6 + Math.random() * 20; dp.set([q * Math.cos(th) * d, u * d * .6, q * Math.sin(th) * d], i * 3); }
   const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
   const dust = new THREE.Points(dg, new THREE.PointsMaterial({size:.25, map:dotTexture('#fff', 'rgba(63,212,255,.5)'), transparent:true, opacity:.7, blending:ADD, depthWrite:false})); world.add(dust);
-  // scie del viaggio: legate alla camera, scorrono verso chi guarda
+  // luci per le icone
+  world.add(new THREE.AmbientLight(0x6688cc, .55));
+  const key = new THREE.PointLight(0xbff3ff, 1.6, 60); key.position.set(0, 6, 0); world.add(key);
+  const fill = new THREE.DirectionalLight(0x3fd4ff, .6); fill.position.set(-5, 3, 4); world.add(fill);
+
+  /* --- le icone 3D: una per ogni contenuto --- */
+  const RR = 12, ICON_Y = .4, SCALE = SMALL ? 1 : 1.05;
+  const body3 = () => new THREE.MeshStandardMaterial({color:0x0d2a66, emissive:0x1677ff, emissiveIntensity:.5, metalness:.65, roughness:.28});
+  const lit = new THREE.MeshBasicMaterial({color:0xbff3ff});
+  const lineM = new THREE.LineBasicMaterial({color:0x8fecff, transparent:true, opacity:.85});
+  function add(g, geo, glow, at, rot){ const m = new THREE.Mesh(geo, glow ? lit : body3()); if (at) m.position.set(...at); if (rot) m.rotation.set(...rot); g.add(m);
+    if (!glow){ const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), lineM); e.position.copy(m.position); e.rotation.copy(m.rotation); e.scale.copy(m.scale); g.add(e); } return m; }
+  const MAKE = {
+    giornata(g){ add(g, new THREE.CylinderGeometry(1.25, 1.25, .28, 48), false, [0, 0, 0], [Math.PI / 2, 0, 0]);
+      add(g, new THREE.TorusGeometry(1.3, .08, 10, 64), true);
+      add(g, new THREE.BoxGeometry(.1, .75, .08), true, [0, .3, .2]); add(g, new THREE.BoxGeometry(.55, .1, .08), true, [.24, 0, .2]);
+      for (let k = 0; k < 12; k++){ const a = k / 12 * Math.PI * 2; add(g, new THREE.BoxGeometry(k % 3 ? .05 : .09, k % 3 ? .14 : .24, .06), true, [Math.sin(a) * 1.02, Math.cos(a) * 1.02, .17], [0, 0, -a]); }
+      add(g, new THREE.SphereGeometry(.28, 20, 12), false, [-.85, 1.15, 0]); add(g, new THREE.SphereGeometry(.28, 20, 12), false, [.85, 1.15, 0]); },
+    metodo(g){ [-.62, 0, .62].forEach((y, k) => { const m = add(g, new THREE.BoxGeometry(2.1, .16, 1.5), k === 2, [0, y, 0], [.5, .5, 0]); if (k === 2){ m.material = new THREE.MeshBasicMaterial({color:0x3fd4ff, transparent:true, opacity:.85}); } }); },
+    strumenti(g){ add(g, new THREE.IcosahedronGeometry(.62, 1), false);
+      const orb = new THREE.Mesh(new THREE.TorusGeometry(1.3, .03, 8, 96), lit); orb.rotation.x = 1.2; g.add(orb);
+      [0, 2.1, 4.2].forEach((a, k) => add(g, k === 1 ? new THREE.OctahedronGeometry(.3) : new THREE.BoxGeometry(.42, .42, .42), k === 1, [Math.cos(a) * 1.3, Math.sin(a) * 1.3 * Math.cos(1.2), Math.sin(a) * 1.3 * Math.sin(1.2)], [a, a, 0])); },
+    ai(g){ const b = add(g, new THREE.SphereGeometry(1, 32, 20), false); b.scale.set(1.3, .92, .6); g.children[g.children.length - 1].scale.set(1.3, .92, .6);
+      add(g, new THREE.ConeGeometry(.3, .7, 16), false, [-.75, -.85, 0], [0, 0, -.6]);
+      const s1 = add(g, new THREE.OctahedronGeometry(.36), true, [0, 0, .62]); s1.scale.set(.8, 1.4, .5);
+      const s2 = add(g, new THREE.OctahedronGeometry(.16), true, [.62, .36, .5]); s2.scale.set(.8, 1.4, .5); },
+    calcolo(g){ add(g, new THREE.ConeGeometry(.85, 1.05, 32), false, [0, .53, 0], [Math.PI, 0, 0]); add(g, new THREE.ConeGeometry(.85, 1.05, 32), false, [0, -.53, 0]);
+      add(g, new THREE.CylinderGeometry(1.05, 1.05, .14, 32), true, [0, 1.12, 0]); add(g, new THREE.CylinderGeometry(1.05, 1.05, .14, 32), true, [0, -1.12, 0]);
+      add(g, new THREE.ConeGeometry(.42, .38, 24), true, [0, -.84, 0]); },
+    noi(g){ add(g, new THREE.SphereGeometry(.36, 24, 16), false, [-.5, .62, 0]); add(g, new THREE.SphereGeometry(.55, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), false, [-.5, -.5, 0]);
+      add(g, new THREE.SphereGeometry(.33, 24, 16), true, [.55, .7, -.35]); add(g, new THREE.SphereGeometry(.5, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), false, [.55, -.38, -.35]);
+      add(g, new THREE.TorusGeometry(1.25, .03, 8, 80), true, [0, -.5, -.15], [Math.PI / 2, 0, 0]); },
+    domande(g){ add(g, new THREE.TorusGeometry(.6, .17, 16, 48, Math.PI * 1.35), false, [0, .45, 0], [0, 0, -.6]);
+      add(g, new THREE.CylinderGeometry(.17, .17, .5, 16), false, [0, -.35, 0]); add(g, new THREE.SphereGeometry(.21, 20, 14), true, [0, -.95, 0]); },
+    contatto(g){ const p = add(g, new THREE.ConeGeometry(.95, 2.6, 3), false, [0, 0, 0], [0, 0, -Math.PI / 2 + .35]); p.scale.z = .35; g.children[g.children.length - 1].scale.z = .35;
+      const tr = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, 1.6, 6), lit); tr.position.set(-1.6, -.62, 0); tr.rotation.z = Math.PI / 2 + .35; g.add(tr); }
+  };
+  const icons = STS.map((s, i) => {
+    const holder = new THREE.Group(), a = i * STEP; holder.position.set(Math.sin(a) * RR, ICON_Y, -Math.cos(a) * RR); holder.rotation.set(0, -a, 0); world.add(holder);
+    const model = new THREE.Group(); (MAKE[s.id] || MAKE.domande)(model); model.scale.setScalar(SCALE); holder.add(model);
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({map:dotTexture('rgba(63,212,255,.45)', 'rgba(22,119,255,.12)'), blending:ADD, transparent:true, depthWrite:false})); halo.scale.setScalar(6 * SCALE); halo.position.z = -1; holder.add(halo);
+    const base = new THREE.Mesh(new THREE.TorusGeometry(1.5 * SCALE, .025, 8, 96), new THREE.MeshBasicMaterial({color:0x3fd4ff, transparent:true, opacity:.5, blending:ADD, depthWrite:false})); base.rotation.x = Math.PI / 2; base.position.y = -1.75 * SCALE; holder.add(base);
+    return {holder, model, halo, base, s:1};
+  });
+  function placeIcons(){ icons.forEach((ic, i) => { const a = i * STEP; ic.holder.position.set(Math.sin(a) * RR, ICON_Y, -Math.cos(a) * RR); ic.holder.rotation.set(0, -a, 0); }); }
+
+  // scie del viaggio: legate alla camera
   const NW = SMALL ? 140 : 320, wb = new Float32Array(NW * 3), wp = new Float32Array(NW * 6);
   for (let i = 0; i < NW; i++){ const a = Math.random() * Math.PI * 2, rr = 1.5 + Math.random() * 12; wb.set([Math.cos(a) * rr, Math.sin(a) * rr, Math.random()], i * 3); }
   const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.BufferAttribute(wp, 3));
   const warp = new THREE.LineSegments(wg, new THREE.LineBasicMaterial({color:0xbff3ff, transparent:true, opacity:0, blending:ADD, depthWrite:false})); cam.add(warp);
 
-  // stato della camera: valori che si animano dolcemente
   const S = {z:150, fov:50, roll:0, fwd:0, warp:0, sc:0};
   let tweens = [];
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   function tween(to, dur, opts = {}){ const from = {}; for (const k in to) from[k] = S[k]; const keys = Object.keys(to);
     if (keys.length) tweens = tweens.filter(t => !keys.some(k => k in t.to));
     tweens.push({from, to, t0:performance.now() + (opts.delay || 0), dur:RM ? 1 : dur, bump:opts.bump || {}, done:opts.done}); }
-  function size(){ r.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
+  function size(){ r.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); placeIcons(); }
   addEventListener('resize', size); size();
 
-  // un tuffo diverso per ogni scheda
+  // un tuffo diverso per ogni icona
   const FLOW = [
-    {roll:0,    fov:38, flash:.25},           // tuffo dritto
-    {roll:.5,   fov:44, flash:.2},            // tuffo in virata
-    {roll:0,    fov:96, warp:1},              // salto nell'iperspazio
-    {roll:-1.1, fov:46, spin:1},              // spirale
-    {roll:0,    fov:40, flash:.55},           // lampo di luce
-    {roll:0,    fov:30, pull:1},              // prima indietro, poi dentro
-    {roll:.3,   fov:52, scan:.9},             // linee di scansione
-    {roll:-.5,  fov:70, warp:.6, flash:.3}    // volo radente
+    {roll:0,    fov:38, flash:.25},
+    {roll:.5,   fov:44, flash:.2},
+    {roll:0,    fov:96, warp:1},
+    {roll:-1.1, fov:46, spin:1},
+    {roll:0,    fov:40, flash:.55},
+    {roll:0,    fov:30, pull:1},
+    {roll:.3,   fov:52, scan:.9},
+    {roll:-.5,  fov:70, warp:.6, flash:.3}
   ];
   Object.assign(W3, {
     enter(){ tween({sc:1}, 1000); tween({z:0}, 2200, {delay:250, bump:{fov:28, warp:1}}); tween({}, 700, {delay:1350, bump:{flash:.6}}); },
     toIntro(){ tween({z:150, fwd:0, roll:0, fov:50}, 1900, {bump:{fov:20, warp:.7}}); tween({sc:0}, 900, {delay:1100}); },
     focus(i){ const f = FLOW[i % FLOW.length];
-      if (f.pull) tween({fwd:-6}, 500, {done:() => tween({fwd:16, fov:f.fov}, 900)});
-      else tween({fwd:16, roll:f.roll, fov:f.fov}, 1300, {bump:{warp:f.warp || 0, flash:f.flash || 0, scan:f.scan || 0, spin:f.spin || 0}});
+      if (f.pull) tween({fwd:-5}, 500, {done:() => tween({fwd:RR - 2, fov:f.fov}, 900)});
+      else tween({fwd:RR - 2, roll:f.roll, fov:f.fov}, 1300, {bump:{warp:f.warp || 0, flash:f.flash || 0, scan:f.scan || 0, spin:f.spin || 0}});
       return f.pull ? 1100 : 950; },
     unfocus(){ tween({fwd:0, roll:0, fov:50}, 1200, {bump:{warp:.35}}); }
   });
 
-  const fw = V(0, 0, 0);
+  const fw = V(0, 0, 0), pv = V(0, 0, 0), pe = V(0, 0, 0), right = V(0, 0, 0);
   let raf = 0, last = performance.now(), tick = 0, lastYaw = 0;
   function frame(now){
     raf = requestAnimationFrame(frame);
     const dt = Math.min(.05, (now - last) / 1000); last = now; const t = now / 1000;
     const busy = tweens.length || drag || Math.abs(W3.yaw - lastYaw) > 1e-4;
-    // sui cellulari, quando nulla si muove, disegno a metà ritmo; con una scheda aperta ancora meno
-    // sui cellulari: con una scheda aperta la scena è coperta e si ferma; in prima pagina e da fermi disegna a ritmo ridotto
+    // sui cellulari: con un contenuto aperto la scena si ferma; in prima pagina disegna a ritmo ridotto
     tick++; if (!busy && SMALL && openIdx >= 0 && stage === 'sphere') return;
-    if (!busy && (SMALL ? (stage === 'intro' ? tick % 4 : tick % 2) : (openIdx >= 0 ? tick % 2 : 0))) return;
+    if (!busy && (SMALL ? (stage === 'intro' ? tick % 4 : 0) : (openIdx >= 0 ? tick % 2 : 0))) return;
     tweens = tweens.filter(tw => { const k = Math.min(1, Math.max(0, (now - tw.t0) / tw.dur)), e = ease(k), b = Math.sin(Math.PI * k);
       for (const p in tw.to) S[p] = tw.from[p] + (tw.to[p] - tw.from[p]) * e;
       for (const p in tw.bump) S['_' + p] = tw.bump[p] * b;
       if (k >= 1){ for (const p in tw.bump) S['_' + p] = 0; if (tw.done) tw.done(); return false; } return true; });
-    // camera: dentro la sfera gira insieme all'anello di schede
     const yaw = W3.yaw; lastYaw = yaw;
     cam.rotation.set(0, -yaw, S.roll + (S._spin || 0) * Math.sin(t * 2.2) * .8);
     cam.getWorldDirection(fw);
@@ -329,6 +355,19 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
     const fov = S.fov + (S._fov || 0); if (Math.abs(cam.fov - fov) > .01){ cam.fov = fov; cam.updateProjectionMatrix(); }
     world.scale.setScalar(Math.max(.0001, S.sc)); world.visible = S.sc > .001;
     G.rotation.y = t * .01; dust.rotation.y = -t * .02;
+    // icone: quella davanti si accende e si avvicina un poco, tutte ondeggiano piano
+    icons.forEach((ic, i) => { const on = i === W3.cur, hv = i === W3.hover, k = (on ? 1.12 : .92) * (hv ? 1.06 : 1);
+      ic.s += (k - ic.s) * .1; ic.holder.scale.setScalar(ic.s);
+      ic.model.rotation.y = Math.sin(t * .7 + i) * .45; ic.model.position.y = Math.sin(t * 1.1 + i * .8) * .12;
+      ic.halo.material.opacity = on ? .95 : .45; ic.base.material.opacity = on ? .9 : .35; ic.base.rotation.z = t * .3; });
+    // i pulsanti trasparenti seguono le icone sullo schermo
+    if (stage !== 'intro'){ right.set(1, 0, 0).applyQuaternion(cam.quaternion);
+      TL.forEach((b, i) => { const ic = icons[i]; ic.holder.getWorldPosition(pv); const facing = pv.clone().sub(cam.position).normalize().dot(fw);
+        pe.copy(pv).addScaledVector(right, 1.7 * SCALE * ic.s); pv.project(cam); pe.project(cam);
+        const x = (pv.x * .5 + .5) * innerWidth, y = (-pv.y * .5 + .5) * innerHeight, rad = Math.max(30, Math.abs(pe.x - pv.x) * .5 * innerWidth);
+        const vis = facing > .5 && pv.z < 1 && x > -rad && x < innerWidth + rad;
+        b.style.visibility = vis ? 'visible' : 'hidden'; b.style.opacity = vis ? Math.min(1, (facing - .5) * 4).toFixed(2) : 0;
+        b.style.width = b.style.height = (rad * 2).toFixed(0) + 'px'; b.style.transform = `translate(${(x - rad).toFixed(1)}px,${(y - rad).toFixed(1)}px)`; }); }
     // scie
     const wv = Math.max(S.warp, S._warp || 0); warp.visible = wv > .01;
     if (warp.visible){ const wl = 1 + wv * 12;
@@ -366,10 +405,12 @@ const ex = $('#explode');
 ex.style.setProperty('--acc', BIZ[bizKey].acc); ex.style.setProperty('--acc2', BIZ[bizKey].acc2);
 ex.innerHTML = explodeHTML(BIZ[bizKey]);
 function playNotifs(root){ const nts = $$('.nt', root); nts.forEach(n => n.classList.remove('in')); nts.forEach((n, i) => setTimeout(() => { n.classList.add('in'); }, RM ? 0 : 700 + i * 900)); }
-const stepBtns = $$('#steps button');
+const stepBtns = $$('#steps button'), cap = $('#stageCap');
+const CAPS = ['Passo 1: ascoltiamo te e la tua attività', 'Passo 2: disegniamo la struttura', 'Passo 3: design, prenotazioni e automazioni', 'Passo 4: online, con i promemoria ai clienti'];
 let autoStep = null;
 function setStep(n, user){
   stepBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.step === String(n)));
+  cap.textContent = CAPS[n - 1];
   if (ex.dataset.stage !== String(n)){ ex.dataset.stage = n; if (n === 4) playNotifs(ex); }
   if (user){ clearInterval(autoStep); autoStep = null; }
 }
