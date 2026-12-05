@@ -1,11 +1,11 @@
-/* JM NextWeb v6: portale 3D, personalizzazione, giornata a carte 3D, metodo a strati, sistema solare 3D, assistente demo, calcolatore, richiesta */
+/* JM NextWeb v7: il sito come percorso 3D su una mappa, con postazioni, schede e suoni */
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* --- Attività: tutto il sito si adatta a quella scelta --- */
+/* --- Attività di esempio usata nelle demo (salone) --- */
 const BIZ = {
   parrucchiere: {label:'Parrucchiere e barbiere', name:'Atelier Capelli Aurora', tag:'Taglio, colore e piega su misura', acc:'#ff7ac8', acc2:'#7b2ff7', who:'Aurora',
     svc:[['Taglio e piega','35 €'],['Colore','55 €'],['Barba','15 €']], cta:'Prenota il taglio',
@@ -32,10 +32,9 @@ const BIZ = {
     pings:[['Consulenza prenotata','Elena, giovedì 15:00'],['Documenti ricevuti','730 di 3 clienti'],['Scadenza ricordata','a 18 clienti via email']],
     chat:{posto:'Domani ho uno spazio alle 11:00 o alle 16:00, anche in videochiamata. Le fisso la prima consulenza gratuita?', costo:'La prima consulenza di 30 minuti è gratuita. Il 730 parte da 60 €, l\'apertura della partita IVA da 150 €.', sposta:'Certo. Posso proporle giovedì alle 10:00 o venerdì alle 15:00.', ok:'Consulenza fissata domani alle 16:00. Le invio il link e l\'elenco dei documenti da portare.'}}
 };
-let bizKey = 'parrucchiere';
-try { const s = localStorage.getItem('jm_biz'); if (s && BIZ[s]) bizKey = s; } catch (e) {}
+const bizKey = 'parrucchiere';
 
-/* --- Telefono: pezzi riusati dal telefono dell'apertura e da quello a strati --- */
+/* --- Telefono a strati --- */
 const P = {
   listen: () => `<div class="s-listen"><small>Consulenza con JM NextWeb</small>
       <p>Raccontaci la tua giornata: cosa ti porta via più tempo?</p>
@@ -62,50 +61,6 @@ const explodeHTML = b => `<div class="ly base"><div class="scr">${P.listen()}</d
   <div class="ly design"><div class="scr">${P.site(b)}</div><span class="tag">Design su misura</span></div>
   <div class="ly book"><div class="scr">${P.book(b)}</div><span class="tag">Prenotazioni</span></div>
   <div class="ly notif"><div class="scr">${P.notif(b)}</div></div>`;
-const phH = $('#phoneHero'), ex = $('#explode');
-function playNotifs(root){
-  const nts = $$('.nt', root); nts.forEach(n => n.classList.remove('in'));
-  nts.forEach((n, i) => setTimeout(() => n.classList.add('in'), RM ? 0 : 700 + i * 900));
-}
-function renderPhones(swap){
-  const b = BIZ[bizKey];
-  [phH, ex].forEach(el => { el.style.setProperty('--acc', b.acc); el.style.setProperty('--acc2', b.acc2); });
-  phH.innerHTML = phoneHTML(b);
-  ex.innerHTML = explodeHTML(b);
-  if (swap && !RM){ phH.classList.remove('swap'); void phH.offsetWidth; phH.classList.add('swap'); }
-  if (ex.dataset.stage === '4') playNotifs(ex);
-  heroPings(b);
-}
-/* Notifiche intorno al telefono, nell'apertura */
-const pings = $('#pings');
-let pingTimers = [];
-function heroPings(b){
-  pingTimers.forEach(clearTimeout); pingTimers = [];
-  pings.innerHTML = b.pings.map((p, i) => `<div class="ping p${i+1}"><i>${['+','↻','★'][i]}</i><span>${esc(p[0])}<small>${esc(p[1])}</small></span></div>`).join('');
-  $$('.ping', pings).forEach((el, i) => pingTimers.push(setTimeout(() => el.classList.add('in'), RM ? 0 : 1300 + i * 700)));
-}
-
-/* --- Scelta attività --- */
-const chips = $('#chips');
-chips.innerHTML = Object.entries(BIZ).map(([k, b]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${k===bizKey}">${esc(b.label)}</button>`).join('');
-chips.addEventListener('click', e => {
-  const c = e.target.closest('.chip'); if (!c) return;
-  bizKey = c.dataset.k;
-  try { localStorage.setItem('jm_biz', bizKey); } catch (err) {}
-  $$('.chip', chips).forEach(x => x.setAttribute('aria-pressed', x === c));
-  applyBiz(true);
-});
-function applyBiz(swap){
-  const b = BIZ[bizKey];
-  renderPhones(swap);
-  $('#coreName').textContent = b.name;
-  $('#chatName').textContent = 'Assistente ' + b.who;
-  $('#chatAv').textContent = b.who[0];
-  const f = $('#fAtt'); if (!f.dataset.touched) f.value = b.label;
-  if (typeof buildMsg === 'function') buildMsg();
-  resetChat();
-}
-
 /* --- 3D: utilità --- */
 const HAS3D = (() => { try { const c = document.createElement('canvas'); return !!(window.THREE && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } })();
 if (!HAS3D) document.documentElement.classList.add('no-gl');
@@ -116,95 +71,211 @@ function dotTexture(inner, outer){
   g.fillStyle = r; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(c);
 }
 function whenVisible(el, cb){ new IntersectionObserver(([en]) => cb(en.isIntersecting), {rootMargin:'100px'}).observe(el); }
-
-/* --- Portale 3D: si attraversa scorrendo --- */
-(function(){ try { (function portal(){
-  const sec = $('#portale'), copy = $('#portalCopy'), flash = $('#portalFlash'), cv = $('#gl-portal');
-  let p = 0;
-  const prog = () => { const r = sec.getBoundingClientRect(); p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))); };
-  const paintCopy = () => {
-    const e = Math.min(1, p * 2.6);
-    copy.style.opacity = String(1 - e);
-    copy.style.transform = `translateY(${-e * 60}px) scale(${1 + e * .35})`;
-    flash.style.opacity = String(Math.max(0, 1 - Math.abs(p - .42) / .16) * .75);
+/* --- Suoni: sintetizzati dal browser, nessun file da scaricare --- */
+const SFX = (() => {
+  let ctx = null, master = null, pad = null, on = true;
+  try { const v = localStorage.getItem('jm_sound'); if (v === '0') on = false; } catch (e) {}
+  const btn = $('#sound');
+  const paint = () => { btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', on ? 'Suoni attivi: tocca per spegnerli' : 'Suoni spenti: tocca per accenderli'); };
+  function init(){
+    if (ctx) return ctx.state === 'suspended' ? ctx.resume() : null;
+    try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+    master = ctx.createGain(); master.gain.value = on ? .9 : 0; master.connect(ctx.destination);
+    // tappeto sonoro leggerissimo
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 380;
+    pad = ctx.createGain(); pad.gain.value = 0; lp.connect(pad); pad.connect(master);
+    [55, 82.4, 110.3].forEach((f, i) => { const o = ctx.createOscillator(); o.type = i ? 'sine' : 'triangle'; o.frequency.value = f; o.detune.value = i * 4; o.connect(lp); o.start(); });
+    pad.gain.linearRampToValueAtTime(.05, ctx.currentTime + 3);
+  }
+  const ok = () => ctx && on && ctx.state === 'running';
+  let noiseBuf = null;
+  const noise = () => { if (noiseBuf) return noiseBuf; const b = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return noiseBuf = b; };
+  function env(g, t, a, peak, dec){ g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + dec); }
+  const api = {
+    whoosh(k = 0){ if (!ok()) return; const t = ctx.currentTime, s = ctx.createBufferSource(); s.buffer = noise();
+      const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.2; const base = 260 + (k % 8) * 70;
+      f.frequency.setValueAtTime(base, t); f.frequency.exponentialRampToValueAtTime(base * 7, t + 1.1); f.frequency.exponentialRampToValueAtTime(base * 1.5, t + 2.2);
+      const g = ctx.createGain(); env(g, t, .7, .32, 1.6); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + 2.5); },
+    chime(k = 0){ if (!ok()) return; const notes = [523.3, 587.3, 659.3, 784, 880, 1046.5, 1174.7, 1318.5, 1568], t = ctx.currentTime + .05;
+      [1, 2.01, 3].forEach((m, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = notes[k % notes.length] * m; env(g, t + i * .02, .01, [.14, .05, .025][i], 1.8 - i * .4); o.connect(g); g.connect(master); o.start(t); o.stop(t + 2.2); }); },
+    click(){ if (!ok()) return; const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(1400, t); o.frequency.exponentialRampToValueAtTime(600, t + .06); env(g, t, .003, .09, .08); o.connect(g); g.connect(master); o.start(t); o.stop(t + .12); },
+    flip(){ if (!ok()) return; const t = ctx.currentTime, s = ctx.createBufferSource(); s.buffer = noise(); const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1800; const g = ctx.createGain(); env(g, t, .01, .16, .18); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + .3); },
+    blip(up = 1){ if (!ok()) return; const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(up ? 660 : 990, t); o.frequency.exponentialRampToValueAtTime(up ? 990 : 660, t + .12); env(g, t, .01, .08, .2); o.connect(g); g.connect(master); o.start(t); o.stop(t + .3); },
+    tick(){ if (!ok()) return; const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'square'; o.frequency.value = 2200; env(g, t, .001, .02, .025); o.connect(g); g.connect(master); o.start(t); o.stop(t + .05); }
   };
-  addEventListener('scroll', () => { prog(); paintCopy(); }, {passive:true}); prog(); paintCopy();
-  if (!HAS3D) return;
-  let r;
-  try { r = new THREE.WebGLRenderer({canvas:cv, antialias:!SMALL, powerPreference:'high-performance'}); } catch (e) { document.documentElement.classList.add('no-gl'); return; }
-  r.setPixelRatio(Math.min(devicePixelRatio || 1, SMALL ? 1.5 : 1.75)); r.setClearColor(0x020817, 1);
-  const sc = new THREE.Scene(); sc.fog = new THREE.FogExp2(0x020817, .035);
-  const cam = new THREE.PerspectiveCamera(60, 1, .1, 200); cam.position.set(0, 0, 10);
-  const ADD = THREE.AdditiveBlending, mat = (c, o) => new THREE.MeshBasicMaterial({color:c, transparent:true, opacity:o, blending:ADD, depthWrite:false});
-  const ring = new THREE.Group(); sc.add(ring);
-  const R = 4.7;
-  [[.028,0xe9fbff,1],[.08,0x3fd4ff,.5],[.22,0x1677ff,.22],[.5,0x1677ff,.07]].forEach(([t,c,o]) => ring.add(new THREE.Mesh(new THREE.TorusGeometry(R, t, 16, 240), mat(c, o))));
-  const arcG = new THREE.Group(); ring.add(arcG);
-  const arc = new THREE.Mesh(new THREE.TorusGeometry(R * 1.18, .045, 12, 200, Math.PI * 1.05), mat(0xbff3ff, .95));
-  const arc2 = new THREE.Mesh(new THREE.TorusGeometry(R * 1.18, .14, 12, 200, Math.PI * 1.05), mat(0x3fd4ff, .25));
-  arcG.add(arc, arc2); arcG.rotation.set(1.28, 0, -.32); arcG.position.y = -R * .86; arc.material.opacity = .7; arc2.material.opacity = .14;
-  const glow = new THREE.Sprite(new THREE.SpriteMaterial({map:dotTexture('rgba(63,212,255,.55)','rgba(22,119,255,.18)'), blending:ADD, depthWrite:false, transparent:true}));
-  glow.scale.set(16, 16, 1); glow.position.z = -2; sc.add(glow);
-  // tunnel di particelle oltre il portale
-  const N = SMALL ? 1100 : 2200, pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
-  const C1 = new THREE.Color(0x3fd4ff), C2 = new THREE.Color(0x1677ff), C3 = new THREE.Color(0xe9fbff);
-  for (let i = 0; i < N; i++){
-    const a = Math.random() * Math.PI * 2, rr = 1.6 + Math.pow(Math.random(), .7) * 7 + (Math.random() < .12 ? 6 : 0), z = 12 - Math.random() * 95;
-    pos.set([Math.cos(a) * rr, Math.sin(a) * rr, z], i * 3);
-    const c = Math.random() < .12 ? C3 : (Math.random() < .55 ? C1 : C2); col.set([c.r, c.g, c.b], i * 3);
-  }
-  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); pg.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  const pts = new THREE.Points(pg, new THREE.PointsMaterial({size:.13, map:dotTexture('#fff','rgba(255,255,255,.4)'), vertexColors:true, transparent:true, blending:ADD, depthWrite:false}));
-  sc.add(pts);
-  // rete di linee come nella vostra foto
-  const L = SMALL ? 120 : 220, lp = [];
-  for (let i = 0; i < L; i++){ const a = Math.random() * Math.PI * 2, rr = 4.5 + Math.random() * 8; lp.push(new THREE.Vector3(Math.cos(a) * rr, Math.sin(a) * rr, -2 - Math.random() * 30)); }
-  const seg = [];
-  for (let i = 0; i < L; i++) for (let j = i + 1; j < L; j++) if (lp[i].distanceTo(lp[j]) < 3.1) seg.push(lp[i].x, lp[i].y, lp[i].z, lp[j].x, lp[j].y, lp[j].z);
-  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(seg, 3));
-  const net = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({color:0x3fd4ff, transparent:true, opacity:.16, blending:ADD, depthWrite:false}));
-  sc.add(net);
-  const nodes = new THREE.Points(new THREE.BufferGeometry().setFromPoints(lp), new THREE.PointsMaterial({size:.3, map:dotTexture('#e9fbff','rgba(63,212,255,.5)'), transparent:true, blending:ADD, depthWrite:false, color:0xbff3ff}));
-  sc.add(nodes);
-  // scie di velocità: si allungano quando scorri
-  const WN = SMALL ? 260 : 520, wBase = new Float32Array(WN * 3), wPos = new Float32Array(WN * 6);
-  for (let i = 0; i < WN; i++){ const a = Math.random() * Math.PI * 2, rr = 1.8 + Math.random() * 6; wBase.set([Math.cos(a) * rr, Math.sin(a) * rr, 8 - Math.random() * 80], i * 3); }
-  const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.BufferAttribute(wPos, 3));
-  const warp = new THREE.LineSegments(wg, new THREE.LineBasicMaterial({color:0x9feaff, transparent:true, opacity:.0, blending:ADD, depthWrite:false}));
-  sc.add(warp);
-  let lastZ = 10, speed = 0;
-  let mx = 0, my = 0, vis = true, raf = 0, t0 = performance.now();
-  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive:true});
-  function size(){ const w = cv.clientWidth, h = cv.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.fov = w < h ? 78 : 60; cam.updateProjectionMatrix(); }
-  addEventListener('resize', size); size();
-  function frame(now){
-    const t = (now - t0) / 1000, e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-    cam.position.z = 10 - e * 40;
-    cam.position.x += (mx * 1.4 - cam.position.x) * .05;
-    cam.position.y += (-my * 1.0 - cam.position.y) * .05;
-    cam.lookAt(cam.position.x * .3, cam.position.y * .3, cam.position.z - 10);
-    ring.rotation.z = t * .05; arc.rotation.z = arc2.rotation.z = t * .45; arcG.rotation.x = 1.28 + Math.sin(t * .5) * .06;
-    pts.rotation.z = t * .02; net.rotation.z = -t * .01; nodes.rotation.z = -t * .01;
-    glow.material.opacity = .8 + Math.sin(t * 2) * .12;
-    speed += (Math.min(6, Math.abs(lastZ - cam.position.z) * 9) - speed) * .15; lastZ = cam.position.z;
-    const len = .2 + speed * 1.6;
-    for (let i = 0; i < WN; i++){ const x = wBase[i*3], y = wBase[i*3+1], z = wBase[i*3+2]; wPos.set([x, y, z, x, y, z + len], i * 6); }
-    wg.attributes.position.needsUpdate = true; warp.material.opacity = Math.min(.8, .12 + speed * .25);
-    r.render(sc, cam);
-    if (vis && !RM) raf = requestAnimationFrame(frame);
-  }
-  whenVisible(sec, v => { vis = v; cancelAnimationFrame(raf); if (v) raf = requestAnimationFrame(frame); });
-  if (RM) addEventListener('scroll', () => requestAnimationFrame(frame), {passive:true});
-  requestAnimationFrame(frame);
-})(); } catch (e) { console.error(e); document.documentElement.classList.add('no-gl'); } })();
-
-/* --- Telefono dell'apertura: si inclina col mouse --- */
-(function tilt(){
-  const st = $('#tiltStage'), ph = $('#tiltPhone');
-  if (RM || !matchMedia('(hover:hover)').matches) return;
-  st.closest('section').addEventListener('pointermove', e => { const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; ph.style.transform = `rotateY(${x * 22}deg) rotateX(${-y * 14}deg)`; });
-  st.closest('section').addEventListener('pointerleave', () => ph.style.transform = '');
+  // i browser accendono l'audio solo dopo un tocco o un tasto
+  ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, init, {passive:true}));
+  btn.addEventListener('click', () => { on = !on; try { localStorage.setItem('jm_sound', on ? '1' : '0'); } catch (e) {} init(); if (master) master.gain.setTargetAtTime(on ? .9 : 0, ctx.currentTime, .1); paint(); if (on) setTimeout(() => api.chime(4), 60); });
+  paint();
+  // un clic morbido su ogni pulsante e link
+  document.addEventListener('click', e => { if (e.target.closest('#sound')) return; if (e.target.closest('a,button,summary,label')) api.click(); });
+  let lastTick = 0;
+  document.addEventListener('input', e => { if (e.target.type === 'range' && performance.now() - lastTick > 45){ lastTick = performance.now(); api.tick(); } });
+  return api;
 })();
+
+/* --- Il percorso: mappa 3D vista dall'alto con le postazioni --- */
+const STS = $$('.st'), NST = STS.length;
+let target = 0, active = -1;
+STS.forEach(st => { $$(':scope > .card > *', st).forEach((el, i) => el.style.setProperty('--i', i)); });
+// posizione nel percorso dallo scroll (numero decimale: 2,5 = a metà tra la postazione 2 e la 3)
+function scrollStation(){
+  const mid = scrollY + innerHeight / 2, c = STS.map(s => s.offsetTop + s.offsetHeight / 2);
+  if (mid <= c[0]) return 0; if (mid >= c[NST - 1]) return NST - 1;
+  for (let i = 0; i < NST - 1; i++) if (mid < c[i + 1]) return i + (mid - c[i]) / (c[i + 1] - c[i]);
+  return 0;
+}
+function onScrollPath(){
+  target = scrollStation();
+  const a = Math.round(target);
+  document.body.classList.toggle('at-start', target < .35);
+  if (a !== active){
+    const prev = active; active = a;
+    STS.forEach((s, i) => s.classList.toggle('on', i === a || (RM && true)));
+    if (prev !== -1){ SFX.whoosh(a); setTimeout(() => { if (active === a) SFX.chime(a); }, 1150); }
+    paintMini();
+    STS[a].dispatchEvent(new CustomEvent('arrive'));
+  }
+}
+addEventListener('scroll', onScrollPath, {passive:true});
+addEventListener('resize', onScrollPath);
+
+// mappa piccola cliccabile
+const mini = $('#minimap');
+const PATH = Array.from({length:NST}, (_, i) => ({x:Math.sin(i * 1.15) * 13 + Math.sin(i * .5) * 4, z:-i * 17}));
+(function buildMini(){
+  const xs = PATH.map(p => p.x), zs = PATH.map(p => p.z), minX = Math.min(...xs), maxX = Math.max(...xs), minZ = Math.min(...zs), maxZ = Math.max(...zs);
+  const P2 = PATH.map(p => ({x:18 + (p.x - minX) / (maxX - minX || 1) * 134, y:18 + (maxZ - p.z) / (maxZ - minZ || 1) * 134}));
+  mini._p = P2;
+  mini.innerHTML = `<svg viewBox="0 0 170 170" aria-hidden="true"><path d="M${P2.map(p => p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join(' L')}"/><circle class="me" r="4" cx="${P2[0].x}" cy="${P2[0].y}"/></svg>` +
+    STS.map((s, i) => `<a href="#${s.id}" style="left:${P2[i].x}px;top:${P2[i].y}px" aria-label="${s.dataset.name}"><span>${s.dataset.name}</span></a>`).join('');
+})();
+function paintMini(){ $$('a', mini).forEach((a, i) => { a.setAttribute('aria-current', i === active); a.classList.toggle('done', i < active); }); }
+function moveMini(s){ const P2 = mini._p, i = Math.min(NST - 2, Math.floor(s)), f = s - i, a = P2[i], b = P2[i + 1] || a, me = $('.me', mini); if (me){ me.setAttribute('cx', a.x + (b.x - a.x) * f); me.setAttribute('cy', a.y + (b.y - a.y) * f); } }
+
+const FX = $('#fx');
+(function(){ try { (function world(){
+  if (!HAS3D) return;
+  const cv = $('#map');
+  const r = new THREE.WebGLRenderer({canvas:cv, antialias:!SMALL, powerPreference:'high-performance'});
+  r.setPixelRatio(Math.min(devicePixelRatio || 1, SMALL ? 1.4 : 1.6)); r.setClearColor(0x020817, 1);
+  const sc = new THREE.Scene(); sc.fog = new THREE.Fog(0x020817, 26, 95);
+  const cam = new THREE.PerspectiveCamera(50, 1, .1, 400);
+  const ADD = THREE.AdditiveBlending;
+  sc.add(new THREE.AmbientLight(0x3355aa, .6));
+  const dl = new THREE.DirectionalLight(0x9fd8ff, .7); dl.position.set(-20, 40, 10); sc.add(dl);
+  const pts3 = PATH.map(p => new THREE.Vector3(p.x, 0, p.z));
+  const curve = new THREE.CatmullRomCurve3(pts3, false, 'catmullrom', .5);
+  const at = s => curve.getPoint(Math.min(1, Math.max(0, s / (NST - 1))));
+  // terreno: griglia luminosa
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshBasicMaterial({color:0x030c22})); ground.rotation.x = -Math.PI / 2; ground.position.y = -.02; sc.add(ground);
+  const grid = new THREE.GridHelper(600, 300, 0x1677ff, 0x0d3070); grid.material.transparent = true; grid.material.opacity = .35; grid.position.z = -60; sc.add(grid);
+  // isolati della città digitale, lontani dal percorso
+  const NB = SMALL ? 500 : 1100, box = new THREE.BoxGeometry(1, 1, 1); box.translate(0, .5, 0);
+  const bm = new THREE.MeshStandardMaterial({color:0x0b1f4a, emissive:0x0a3a8a, emissiveIntensity:.35, roughness:.6, metalness:.3});
+  const blocks = new THREE.InstancedMesh(box, bm, NB), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sv = new THREE.Vector3(), pv = new THREE.Vector3();
+  const near = (x, z) => { let d = 1e9; for (let k = 0; k <= 80; k++){ const p = curve.getPoint(k / 80); d = Math.min(d, Math.hypot(p.x - x, p.z - z)); } return d; };
+  let made = 0, tries = 0;
+  while (made < NB && tries < NB * 6){ tries++; const x = (Math.random() - .5) * 120, z = 20 - Math.random() * 190; const d = near(x, z); if (d < 5.5) continue;
+    const h = .2 + Math.pow(Math.random(), 3) * (d > 14 ? 7 : 2.5), w = .5 + Math.random() * 1.1;
+    m4.compose(pv.set(Math.round(x / 2) * 2, 0, Math.round(z / 2) * 2), q, sv.set(w, h, w)); blocks.setMatrixAt(made++, m4); }
+  blocks.count = made; sc.add(blocks);
+  // tetti luminosi
+  const roofs = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({color:0x3fd4ff, transparent:true, opacity:.18, blending:ADD, depthWrite:false}), made);
+  for (let i = 0; i < made; i++){ blocks.getMatrixAt(i, m4); m4.decompose(pv, q, sv); m4.compose(pv.set(pv.x, sv.y + .01, pv.z), q, sv.set(sv.x * .9, 1, sv.z * .9)); roofs.setMatrixAt(i, m4); }
+  sc.add(roofs);
+  // la strada luminosa del percorso
+  const tube = new THREE.TubeGeometry(curve, 400, .16, 8, false);
+  sc.add(new THREE.Mesh(tube, new THREE.MeshBasicMaterial({color:0x9feaff, transparent:true, opacity:.9, blending:ADD, depthWrite:false})));
+  sc.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 400, .6, 8, false), new THREE.MeshBasicMaterial({color:0x1677ff, transparent:true, opacity:.14, blending:ADD, depthWrite:false})));
+  // luci che scorrono lungo la strada
+  const NF = 160, fl = new Float32Array(NF * 3), fo = Array.from({length:NF}, () => Math.random());
+  const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.BufferAttribute(fl, 3));
+  sc.add(new THREE.Points(fg, new THREE.PointsMaterial({size:.45, map:dotTexture('#fff','rgba(63,212,255,.6)'), transparent:true, blending:ADD, depthWrite:false})));
+  // le postazioni
+  const label = (txt, n) => { const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const g = c.getContext('2d');
+    g.font = '600 64px Unbounded, Arial'; g.textAlign = 'center'; g.fillStyle = '#e9fbff'; g.shadowColor = '#3fd4ff'; g.shadowBlur = 24; g.fillText(txt, 512, 150);
+    const t = new THREE.CanvasTexture(c); const s = new THREE.Sprite(new THREE.SpriteMaterial({map:t, transparent:true, depthWrite:false})); s.scale.set(10, 2.5, 1); return s; };
+  const stations = pts3.map((p, i) => {
+    const g = new THREE.Group(); g.position.copy(p); sc.add(g);
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3, .5, 6), new THREE.MeshStandardMaterial({color:0x0b1f4a, emissive:0x1677ff, emissiveIntensity:.25, roughness:.4, metalness:.6})); base.position.y = .25; g.add(base);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(3.1, .07, 8, 6), new THREE.MeshBasicMaterial({color:0x3fd4ff, transparent:true, opacity:.9, blending:ADD})); rim.rotation.x = Math.PI / 2; rim.rotation.z = Math.PI / 6; rim.position.y = .52; g.add(rim);
+    const beam = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.6, 16, 24, 1, true), new THREE.MeshBasicMaterial({color:0x3fd4ff, transparent:true, opacity:.06, blending:ADD, depthWrite:false, side:THREE.DoubleSide})); beam.position.y = 8; g.add(beam);
+    const wave = new THREE.Mesh(new THREE.RingGeometry(2.9, 3.1, 48), new THREE.MeshBasicMaterial({color:0x9feaff, transparent:true, opacity:0, blending:ADD, depthWrite:false, side:THREE.DoubleSide})); wave.rotation.x = -Math.PI / 2; wave.position.y = .55; g.add(wave);
+    const lb = label(STS[i].dataset.name, i); lb.position.set(0, 4.2, 0); if (i) g.add(lb);
+    return {g, base, rim, beam, wave, lb};
+  });
+  // polvere luminosa
+  const ND = SMALL ? 400 : 900, dp = new Float32Array(ND * 3);
+  for (let i = 0; i < ND; i++) dp.set([(Math.random() - .5) * 120, Math.random() * 30, 20 - Math.random() * 180], i * 3);
+  const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+  const dust = new THREE.Points(dg, new THREE.PointsMaterial({size:.18, color:0x9fd8ff, transparent:true, opacity:.6, blending:ADD, depthWrite:false})); sc.add(dust);
+  // scie del passaggio veloce
+  const NW = 300, wb = new Float32Array(NW * 3), wp = new Float32Array(NW * 6);
+  const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.BufferAttribute(wp, 3));
+  const warp = new THREE.LineSegments(wg, new THREE.LineBasicMaterial({color:0xbff3ff, transparent:true, opacity:0, blending:ADD, depthWrite:false})); sc.add(warp);
+  for (let i = 0; i < NW; i++) wb.set([(Math.random() - .5) * 30, 2 + Math.random() * 20, (Math.random() - .5) * 30], i * 3);
+
+  let W = 1, H = 1, cur = scrollStation(), raf = 0, last = performance.now(), vx = 0;
+  function size(){ W = innerWidth; H = innerHeight; r.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
+  addEventListener('resize', size); size();
+  const lookV = new THREE.Vector3(), tmp = new THREE.Vector3(), up = new THREE.Vector3();
+  const smooth = x => x * x * (3 - 2 * x);
+  function frame(now){
+    const dt = Math.min(.05, (now - last) / 1000); last = now; const t = now / 1000;
+    // volo lento verso la postazione
+    const prevCur = cur;
+    cur += (target - cur) * (RM ? 1 : 1 - Math.exp(-dt * 1.25));
+    const speed = Math.abs(cur - prevCur) / Math.max(dt, .001);
+    const seg = Math.min(NST - 2, Math.floor(cur)), f = cur - seg, b = Math.sin(Math.PI * Math.min(1, Math.max(0, f)));
+    const L = at(cur);
+    // effetto diverso per ogni tratto del percorso
+    let height = 24, dist = 15, orbit = Math.sin(t * .08) * .12, roll = 0, fov = 50, flash = 0, vig = .25, scan = 0, warpOn = 0;
+    if (cur < 1){ const k = smooth(Math.min(1, cur)); height = 58 - 34 * k; dist = 4 + 11 * k; vig = .5 * (1 - k) + .25; }           // 0 > 1: discesa dall'alto
+    else switch (seg){
+      case 1: orbit += b * 1.5; break;                                   // orbita intorno alla strada
+      case 2: fov = 50 + b * 42; warpOn = b; break;                      // salto nell'iperspazio
+      case 3: roll = b * .55; scan = b * .9; break;                      // rollio con linee di scansione
+      case 4: height += b * 20; dist += b * 6; break;                    // salto in alto sopra la città
+      case 5: flash = b * .55; break;                                    // onda di luce
+      case 6: orbit -= b * 2.4; height += b * 7; break;                  // spirale
+      case 7: height -= b * 17; dist += b * 4; vig = .25 + b * .5; break;// volo radente tra i palazzi
+    }
+    const ang = orbit;
+    cam.position.set(L.x + Math.sin(ang) * dist, height, L.z + Math.cos(ang) * dist);
+    lookV.set(L.x, 0, L.z);
+    up.set(Math.sin(roll), Math.cos(roll), 0); cam.up.copy(up);
+    cam.lookAt(lookV);
+    cam.fov += (fov - cam.fov) * .2; 
+    // la scheda occupa un lato: sposto il centro della vista dall'altro lato
+    const st = STS[Math.round(cur)], side = st && st.dataset.side === 'right' ? 1 : st && st.dataset.side === 'left' ? -1 : 0;
+    vx += ((W > 700 ? side * W * .22 : 0) - vx) * .05;
+    const vy = W > 700 ? 0 : (Math.round(cur) ? H * .26 : 0);
+    cam.setViewOffset(W, H, vx, vy, W, H); cam.updateProjectionMatrix();
+    // postazioni: quella attiva si accende
+    stations.forEach((s, i) => { const on = i === Math.round(cur) && Math.abs(cur - i) < .3;
+      s.beam.material.opacity += ((on ? .28 : .05) - s.beam.material.opacity) * .08;
+      s.base.material.emissiveIntensity += ((on ? .9 : .22) - s.base.material.emissiveIntensity) * .08;
+      s.rim.rotation.z = Math.PI / 6 + t * (on ? .6 : .1);
+      const w = (t * .6 + i * .3) % 1; s.wave.scale.setScalar(1 + w * (on ? 2.4 : 0)); s.wave.material.opacity = on ? (1 - w) * .7 : 0;
+      s.lb.position.y = 4.2 + Math.sin(t * 1.2 + i) * .15; s.lb.material.opacity = on ? 1 : .75; });
+    // luci sulla strada
+    for (let i = 0; i < NF; i++){ const u = (fo[i] + t * .015) % 1, p = curve.getPoint(u); fl.set([p.x, .35, p.z], i * 3); }
+    fg.attributes.position.needsUpdate = true;
+    dust.position.y = Math.sin(t * .2) * .5; dust.rotation.y = t * .005;
+    // scie
+    const wl = .2 + speed * 3 * (1 + warpOn * 3);
+    for (let i = 0; i < NW; i++){ const x = L.x + wb[i * 3], y = wb[i * 3 + 1], z = L.z + wb[i * 3 + 2]; wp.set([x, y, z, x, y, z + wl], i * 6); }
+    wg.attributes.position.needsUpdate = true; warp.material.opacity = Math.min(.7, warpOn * .8 + speed * .25);
+    FX.style.setProperty('--flash', flash.toFixed(3)); FX.style.setProperty('--vig', vig.toFixed(3)); FX.style.setProperty('--scan', scan.toFixed(3));
+    moveMini(cur);
+    r.render(sc, cam);
+    raf = requestAnimationFrame(frame);
+  }
+  document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden){ last = performance.now(); raf = requestAnimationFrame(frame); } });
+  raf = requestAnimationFrame(frame);
+})(); } catch (e) { console.error(e); document.documentElement.classList.add('no-gl'); } })();
+if (!HAS3D) addEventListener('scroll', () => moveMini(scrollStation()), {passive:true});
 
 /* --- La stessa giornata: carte 3D --- */
 (function day(){
@@ -215,45 +286,33 @@ function whenVisible(el, cb){ new IntersectionObserver(([en]) => cb(en.isInterse
     ['21:30','Chi ti cerca la sera trova solo un numero di telefono, e sceglie un altro.','Prenota alle 21:30 e domattina trovi l\'agenda già aggiornata.']
   ];
   const ol = $('#cards'), sw = $('.switch');
-  ol.innerHTML = D.map(d => `<li class="card"><button type="button" aria-label="Ore ${d[0]}: gira la carta"><div class="card-in">
+  ol.innerHTML = D.map(d => `<li class="dcard"><button type="button" aria-label="Ore ${d[0]}: gira la carta"><div class="card-in">
     <div class="face a"><time>${d[0]}</time><p>${esc(d[1])}</p><small>Senza JM NextWeb</small></div>
     <div class="face b"><time>${d[0]}</time><p>${esc(d[2])}</p><small>Con JM NextWeb</small></div></div></button></li>`).join('');
-  const cards = $$('.card', ol);
+  const cards = $$('.dcard', ol);
   const syncSwitch = () => { const all = cards.every(c => c.classList.contains('flip')); $$('button', sw).forEach(b => b.setAttribute('aria-pressed', (b.dataset.side === '1') === all)); };
-  const setAll = on => cards.forEach((c, i) => setTimeout(() => { c.classList.toggle('flip', on); if (i === cards.length - 1) syncSwitch(); }, RM ? 0 : i * 140));
-  ol.addEventListener('click', e => { const c = e.target.closest('.card'); if (!c) return; c.classList.toggle('flip'); syncSwitch(); });
+  const setAll = on => cards.forEach((c, i) => setTimeout(() => { if (c.classList.contains('flip') !== on) SFX.flip(); c.classList.toggle('flip', on); if (i === cards.length - 1) syncSwitch(); }, RM ? 0 : i * 140));
+  ol.addEventListener('click', e => { const c = e.target.closest('.dcard'); if (!c) return; c.classList.toggle('flip'); SFX.flip(); syncSwitch(); });
   sw.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setAll(b.dataset.side === '1'); });
   new IntersectionObserver(([en], ob) => { if (en.isIntersecting){ ob.disconnect(); setTimeout(() => setAll(true), RM ? 0 : 1100); } }, {threshold:.5}).observe(ol);
 })();
-
-/* --- Barra delle sezioni: invita a proseguire --- */
-(function rail(){
-  const rl = $('#rail'), secs = $$('[data-rail]');
-  rl.innerHTML = secs.map(x => `<a href="#${x.id}" aria-label="${x.dataset.rail}"><span>${x.dataset.rail}</span></a>`).join('');
-  const as = $$('a', rl);
-  const railIO = new IntersectionObserver(ens => ens.forEach(en => { if (en.isIntersecting) as.forEach((a, i) => a.setAttribute('aria-current', secs[i] === en.target)); }), {rootMargin:'-50% 0px -50% 0px'});
-  secs.forEach(x => railIO.observe(x));
-})();
-
-/* --- Testata --- */
-const top = $('#top');
-const onScroll = () => { top.classList.toggle('solid', scrollY > 30); $('#rail').classList.toggle('on', scrollY > innerHeight * 1.2); };
-addEventListener('scroll', onScroll, {passive:true}); onScroll();
-
-/* --- Metodo: il telefono a strati si costruisce mentre scorri --- */
-const STEPN = ['Ascolto','Progetto','Costruzione','Online'];
-const stepEls = $$('#steps li');
-const io = new IntersectionObserver(ens => {
-  ens.forEach(en => {
-    if (!en.isIntersecting) return;
-    const s = en.target.dataset.step;
-    stepEls.forEach(li => li.classList.toggle('on', li === en.target));
-    if (ex.dataset.stage !== s){ ex.dataset.stage = s; if (s === '4') playNotifs(ex); }
-    $('#meterTxt').textContent = STEPN[s-1];
-    $('#meterBar').style.width = (s*25) + '%';
-  });
-}, {rootMargin:'-45% 0px -45% 0px'});
-stepEls.forEach(li => io.observe(li));
+/* --- Come lavoriamo: passi da toccare, il telefono si apre a strati --- */
+const ex = $('#explode');
+ex.style.setProperty('--acc', BIZ[bizKey].acc); ex.style.setProperty('--acc2', BIZ[bizKey].acc2);
+ex.innerHTML = explodeHTML(BIZ[bizKey]);
+function playNotifs(root){ const nts = $$('.nt', root); nts.forEach(n => n.classList.remove('in')); nts.forEach((n, i) => setTimeout(() => { n.classList.add('in'); SFX.blip(1); }, RM ? 0 : 700 + i * 900)); }
+const stepBtns = $$('#steps button');
+let autoStep = null;
+function setStep(n, user){
+  stepBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.step === String(n)));
+  if (ex.dataset.stage !== String(n)){ ex.dataset.stage = n; if (n === 4) playNotifs(ex); }
+  if (user){ clearInterval(autoStep); autoStep = null; }
+}
+$('#steps').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setStep(+b.dataset.step, true); });
+$('#metodo').addEventListener('arrive', () => {
+  if (autoStep || RM) return; let n = 1; setStep(1);
+  autoStep = setInterval(() => { n++; setStep(n); if (n >= 4){ clearInterval(autoStep); autoStep = 'done'; } }, 3200);
+});
 
 /* --- Strumenti: dati e kit --- */
 const IC = {
@@ -363,7 +422,7 @@ panel.addEventListener('click', e => { if (e.target.id === 'kitBtn') toggleKit(c
 function toggleKit(k){
   kit = kit.includes(k) ? kit.filter(x => x !== k) : [...kit, k];
   try { localStorage.setItem('jm_kit', JSON.stringify(kit)); } catch (e) {}
-  showTool(cur); renderKit(true); buildMsg();
+  showTool(cur); renderKit(true); buildMsg(); if (kit.includes(k)) SFX.chime(7); else SFX.blip(0);
 }
 const pill = $('#kitPill');
 function renderKit(bump){
@@ -380,7 +439,7 @@ $('#kitList').addEventListener('click', e => { const b = e.target.closest('butto
 const log = $('#chatLog'), ask = $('#chatAsk');
 const QS = [['posto','Avete posto domani?'],['costo','Quanto costa?'],['sposta','Posso spostare l\'appuntamento di giovedì?'],['ok','Va bene, prenota!']];
 let busy = false, asked = new Set();
-function addMsg(cls, html){ const m = document.createElement('div'); m.className = 'msg ' + cls; m.innerHTML = html; log.appendChild(m); log.scrollTop = log.scrollHeight; return m; }
+function addMsg(cls, html){ if (cls !== 'u') SFX.blip(1); const m = document.createElement('div'); m.className = 'msg ' + cls; m.innerHTML = html; log.appendChild(m); log.scrollTop = log.scrollHeight; return m; }
 function resetChat(){
   log.innerHTML = ''; asked = new Set(); busy = false;
   addMsg('a', `Buonasera! Sono l'assistente di ${esc(BIZ[bizKey].name)}. Come posso aiutarti?`);
@@ -410,7 +469,7 @@ ask.addEventListener('click', e => {
 });
 
 // la prima domanda parte da sola quando la chat entra in vista
-new IntersectionObserver(([en], ob) => { if (en.isIntersecting){ ob.disconnect(); setTimeout(() => { const b = $('button[data-q="posto"]', ask); if (b && !asked.size) b.click(); }, RM ? 0 : 600); } }, {threshold:.6}).observe($('.chat'));
+$('#ai').addEventListener('arrive', () => setTimeout(() => { const b = $('button[data-q="posto"]', ask); if (b && !asked.size && active === 4) b.click(); }, RM ? 0 : 1800));
 
 /* --- Calcolatore --- */
 const R = id => +$('#' + id).value;
@@ -430,18 +489,10 @@ function animNum(id, key, to){
   requestAnimationFrame(step);
 }
 $$('.sliders input').forEach(i => i.addEventListener('input', calc));
-new IntersectionObserver(([en], ob) => { if (en.isIntersecting){ calc(); ob.disconnect(); } }, {threshold:.3}).observe($('.result'));
-
-/* --- Foto fondatori: leggera profondità al passaggio del mouse --- */
-const tilt = $('#tilt');
-if (!RM && matchMedia('(hover:hover)').matches){
-  tilt.addEventListener('pointermove', e => { const r = tilt.getBoundingClientRect(), x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5; tilt.style.transform = `perspective(900px) rotateY(${x*10}deg) rotateX(${-y*8}deg)`; });
-  tilt.addEventListener('pointerleave', () => tilt.style.transform = '');
-}
+$('#calcolo').addEventListener('arrive', () => setTimeout(calc, RM ? 0 : 900));
 
 /* --- Richiesta di consulenza: WhatsApp o email, già compilata --- */
 const form = $('#form');
-$('#fAtt').addEventListener('input', e => e.target.dataset.touched = '1');
 function buildMsg(){
   const fd = new FormData(form), nome = (fd.get('nome')||'').trim(), att = (fd.get('attivita')||'').trim();
   const lines = [`Ciao JM NextWeb, sono ${nome || '...'}.`, `Attività: ${att || '...'}.`];
@@ -463,7 +514,9 @@ form.addEventListener('submit', e => e.preventDefault());
 }));
 
 /* --- Avvio --- */
-applyBiz(false);
+resetChat();
 showTool('pren');
 renderKit(false);
+buildMsg();
+onScrollPath();
 })();

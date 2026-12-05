@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JM NextWeb | Il tuo valore, la nostra missione</title>
-<meta name="description" content="JM NextWeb crea siti su misura, prenotazioni online, automazioni e assistenti AI per piccole imprese e professionisti. Scegli la tua attività e guarda in diretta cosa possiamo costruire per te.">
+<meta name="description" content="JM NextWeb, agenzia di Jessica e Michele: siti su misura, prenotazioni online, automazioni e assistenti AI per piccole imprese e professionisti. Un percorso interattivo per scoprire come lavoriamo.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <meta name="theme-color" content="#020817">
 <meta property="og:title" content="JM NextWeb | Il tuo valore, la nostra missione">
@@ -15,65 +15,42 @@
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-<a class="skip" href="#attivita">Vai al contenuto</a>
+<body class="at-start">
+<a class="skip" href="#giornata">Vai al contenuto</a>
+
+<canvas id="map" aria-hidden="true"></canvas>
+<div class="fx" id="fx" aria-hidden="true"><i class="flash"></i><i class="vig"></i><i class="scan"></i></div>
 
 <header class="top" id="top">
-  <a class="brand" href="#portale" aria-label="JM NextWeb, torna all'inizio"><img src="assets/logo.webp" alt="" width="40" height="40"><span>JM NextWeb</span></a>
-  <nav aria-label="Principale">
-    <a href="#metodo">Come lavoriamo</a>
-    <a href="#strumenti">Strumenti</a>
-    <a href="#ai">AI</a>
-    <a href="#noi">Chi siamo</a>
-    <a href="#domande">Domande</a>
-  </nav>
+  <a class="brand" href="#inizio" aria-label="JM NextWeb, torna all'inizio"><img src="assets/logo.webp" alt="" width="40" height="40"><span>JM NextWeb</span></a>
   <a class="btn btn-sm" href="#contatto">Consulenza gratuita</a>
 </header>
 
-<nav class="rail" id="rail" aria-label="Sezioni della pagina"></nav>
+<button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Suoni attivi: tocca per spegnerli">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="w1" d="M16 9.5a3.5 3.5 0 010 5"/><path class="w2" d="M18.5 7a7 7 0 010 10"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg>
+</button>
+
+<nav class="minimap" id="minimap" aria-label="Mappa del percorso"></nav>
+
+<a class="kit-pill" id="kitPill" href="#contatto" hidden><span id="kitCount">0</span> strumenti nel tuo kit</a>
 
 <main id="main">
 
-<!-- PORTALE 3D: si attraversa scorrendo -->
-<section class="portal" id="portale" aria-labelledby="h1">
-  <div class="portal-stage">
-    <canvas id="gl-portal" aria-hidden="true"></canvas>
-    <div class="portal-fallback" aria-hidden="true"><i></i><i></i></div>
-    <div class="portal-copy" id="portalCopy">
-      <h1 id="h1">Il tuo valore, la nostra missione.</h1>
-      <p>Siti su misura, prenotazioni online, automazioni e assistenti AI per piccole imprese e professionisti.</p>
-      <a class="cue" href="#attivita"><span class="mouse" aria-hidden="true"><i></i></span>Scorri ed entra nel portale</a>
-    </div>
-    <div class="portal-flash" id="portalFlash" aria-hidden="true"></div>
+<!-- POSTAZIONE 0: apertura -->
+<section class="st st-open" id="inizio" data-name="Inizio" aria-labelledby="h1">
+  <div class="open">
+    <h1 id="h1">Il tuo valore, la nostra missione</h1>
+    <figure class="founders">
+      <div class="ring" aria-hidden="true"></div>
+      <img src="assets/foto/fondatori-cut.webp" alt="Jessica e Michele, fondatori di JM NextWeb" width="1086" height="1073">
+    </figure>
+    <a class="cue" href="#giornata" aria-label="Inizia il percorso"><span class="mouse" aria-hidden="true"><i></i></span></a>
   </div>
 </section>
 
-<!-- LA TUA ATTIVITÀ, COSTRUITA IN DIRETTA -->
-<section class="config" id="attivita" aria-labelledby="h-cfg" data-rail="La tua attività">
-  <div class="config-in">
-    <div class="config-copy">
-      <h2 id="h-cfg">Guarda la tua attività lavorare da sola.</h2>
-      <p class="sub">Scegli cosa fai. In tempo reale ti mostriamo il sito, le prenotazioni e l'assistente che costruiremmo per te.</p>
-      <fieldset class="pick">
-        <legend>Che attività hai?</legend>
-        <div class="chips" id="chips"></div>
-      </fieldset>
-      <div class="hero-cta">
-        <a class="btn" href="#contatto">Voglio questo per la mia attività</a>
-        <a class="link" href="#giornata">Guarda cosa cambia nella tua giornata</a>
-      </div>
-    </div>
-    <div class="hero-stage" id="tiltStage">
-      <div class="halo" aria-hidden="true"><i></i><i></i></div>
-      <div class="tilt" id="tiltPhone"><div class="phone" id="phoneHero" data-stage="4" role="img" aria-label="Anteprima del sito per la tua attività"></div></div>
-      <div class="ping-wrap" id="pings" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
-<!-- LA STESSA GIORNATA: carte 3D da girare -->
-<section class="giornata" id="giornata" aria-labelledby="h-day" data-rail="La tua giornata">
-  <div class="wrap">
+<!-- POSTAZIONE 1 -->
+<section class="st" id="giornata" data-name="La tua giornata" data-side="right" data-fx="iris">
+  <article class="card" aria-labelledby="h-day">
     <h2 id="h-day">La stessa giornata, con e senza di noi.</h2>
     <p class="lead">Il tuo lavoro resta lo stesso. Cambia tutto quello che ci gira intorno. Gira le carte.</p>
     <div class="switch" role="group" aria-label="Mostra la giornata">
@@ -81,124 +58,106 @@
       <button type="button" data-side="1" aria-pressed="false">Con JM NextWeb</button>
     </div>
     <ol class="cards" id="cards"></ol>
-  </div>
+  </article>
 </section>
 
-<!-- METODO: il telefono esploso in 3D -->
-<section class="metodo" id="metodo" aria-labelledby="h-metodo" data-rail="Come lavoriamo">
-  <div class="wrap">
+<!-- POSTAZIONE 2 -->
+<section class="st" id="metodo" data-name="Come lavoriamo" data-side="left" data-fx="flip">
+  <article class="card card-wide" aria-labelledby="h-metodo">
     <h2 id="h-metodo">Dall'idea al lancio, strato dopo strato.</h2>
-    <p class="lead">Scorri: il progetto si costruisce davanti a te, un livello alla volta, poi si chiude in un sito pronto. Sai sempre a che punto siamo, quanto costa e quando sarà pronto.</p>
-  </div>
-  <div class="wrap metodo-grid">
-    <ol class="steps" id="steps">
-      <li data-step="1"><span class="n">1</span><h3>Ascoltiamo</h3><p>Una consulenza gratuita, di persona o in videochiamata. Ci racconti la tua giornata e troviamo insieme cosa ti fa perdere più tempo e più clienti.</p><p class="get">Ricevi un quadro chiaro di cosa migliorare per primo.</p></li>
-      <li data-step="2"><span class="n">2</span><h3>Disegniamo</h3><p>Ti mostriamo la struttura del progetto: pagine, percorso del cliente, strumenti. Con tempi e costi scritti prima di iniziare.</p><p class="get">Ricevi un preventivo chiaro, senza sorprese.</p></li>
-      <li data-step="3"><span class="n">3</span><h3>Costruiamo</h3><p>Design su misura, prenotazioni, automazioni. Ogni settimana vedi un'anteprima vera e ci dici cosa cambiare.</p><p class="get">Ricevi anteprime da provare dal tuo telefono.</p></li>
-      <li data-step="4"><span class="n">4</span><h3>Lanciamo e restiamo</h3><p>Mettiamo tutto online, ti spieghiamo come usarlo in mezz'ora e restiamo il tuo referente, anche dopo.</p><p class="get">Ricevi strumenti che lavorano da subito, e noi sempre raggiungibili.</p></li>
-    </ol>
-    <div class="metodo-stage">
-      <div class="explode" id="explode" data-stage="1" role="img" aria-label="Il progetto si costruisce a strati"></div>
-      <div class="build-meter" aria-hidden="true"><span id="meterTxt">Ascolto</span><b><i id="meterBar"></i></b></div>
+    <p class="lead">Quattro passi chiari, con un referente unico. Tocca un passo e guarda il progetto prendere forma.</p>
+    <div class="metodo-grid">
+      <ol class="steps" id="steps">
+        <li><button type="button" data-step="1" aria-pressed="true"><span class="n">1</span><span><b>Ascoltiamo</b>Una consulenza gratuita: ci racconti la tua giornata e troviamo cosa ti fa perdere tempo e clienti.<em>Ricevi un quadro chiaro di cosa migliorare per primo.</em></span></button></li>
+        <li><button type="button" data-step="2" aria-pressed="false"><span class="n">2</span><span><b>Disegniamo</b>Pagine, percorso del cliente e strumenti, con tempi e costi scritti prima di iniziare.<em>Ricevi un preventivo chiaro, senza sorprese.</em></span></button></li>
+        <li><button type="button" data-step="3" aria-pressed="false"><span class="n">3</span><span><b>Costruiamo</b>Design su misura, prenotazioni e automazioni. Ogni settimana vedi un'anteprima vera.<em>Ricevi anteprime da provare dal tuo telefono.</em></span></button></li>
+        <li><button type="button" data-step="4" aria-pressed="false"><span class="n">4</span><span><b>Lanciamo e restiamo</b>Mettiamo tutto online, ti spieghiamo come usarlo e restiamo il tuo referente.<em>Ricevi strumenti che lavorano da subito.</em></span></button></li>
+      </ol>
+      <div class="explode-box"><div class="explode" id="explode" data-stage="1" role="img" aria-label="Il progetto si costruisce a strati"></div></div>
     </div>
-  </div>
+  </article>
 </section>
 
-<!-- STRUMENTI: sistema solare 3D -->
-<section class="strumenti" id="strumenti" aria-labelledby="h-str" data-rail="Strumenti">
-  <div class="wrap">
+<!-- POSTAZIONE 3 -->
+<section class="st" id="strumenti" data-name="Strumenti" data-side="right" data-fx="unfold">
+  <article class="card card-wide" aria-labelledby="h-str">
     <h2 id="h-str">Componi il tuo kit di strumenti.</h2>
-    <p class="lead">Ogni strumento è un pianeta che gira intorno alla tua attività e parla con gli altri. Trascina per ruotare il sistema, tocca un pianeta per capire cosa fa e aggiungilo al tuo kit: lo ritrovi già scritto nella richiesta di consulenza.</p>
-  </div>
-  <div class="wrap orbit-grid">
-    <div class="solar" id="solar">
-      <canvas id="gl-solar" aria-hidden="true"></canvas>
-      <div class="solar-core"><b id="coreName">La tua attività</b></div>
-      <div class="planets" id="planets"></div>
-      <p class="drag-hint" aria-hidden="true">Trascina per ruotare</p>
+    <p class="lead">Ogni strumento è un pianeta che gira intorno alla tua attività. Trascina per ruotare, tocca un pianeta e aggiungilo al tuo kit.</p>
+    <div class="orbit-grid">
+      <div class="solar" id="solar">
+        <canvas id="gl-solar" aria-hidden="true"></canvas>
+        <div class="solar-core"><b>La tua attività</b></div>
+        <div class="planets" id="planets"></div>
+      </div>
+      <div class="tool-panel" id="toolPanel" aria-live="polite"></div>
     </div>
-    <div class="tool-panel" id="toolPanel" aria-live="polite"></div>
-  </div>
+  </article>
 </section>
 
-<!-- AI -->
-<section class="ai" id="ai" aria-labelledby="h-ai" data-rail="AI">
-  <div class="wrap ai-grid">
-    <div class="ai-copy">
-      <h2 id="h-ai">Sono le 21:47. La serranda è chiusa. Il tuo assistente no.</h2>
-      <p class="lead">Prova a scrivergli come farebbe un tuo cliente. Risponde con i tuoi orari, i tuoi prezzi e il tuo tono, prenota, fa partire le automazioni e ti lascia un riepilogo per domattina.</p>
-      <div class="ai-uses">
+<!-- POSTAZIONE 4 -->
+<section class="st" id="ai" data-name="Assistente AI" data-side="left" data-fx="glitch">
+  <article class="card card-wide" aria-labelledby="h-ai">
+    <div class="ai-grid">
+      <div>
+        <h2 id="h-ai">Sono le 21:47. La serranda è chiusa. Il tuo assistente no.</h2>
+        <p class="lead">Scrivigli come farebbe un tuo cliente: risponde, prenota e fa partire le automazioni.</p>
         <h3>Dove usiamo l'AI per te</h3>
-        <ul>
+        <ul class="uses">
           <li><b>Risposte ai clienti</b> su WhatsApp, sito e social, anche di notte.</li>
           <li><b>Testi e foto</b> del sito e dei post, curati poi da noi a mano.</li>
-          <li><b>Riepiloghi</b> delle richieste: chi ha chiesto cosa, chi richiamare.</li>
-          <li><b>Farsi trovare</b> da Google e dagli assistenti come ChatGPT quando qualcuno cerca un'attività come la tua.</li>
+          <li><b>Farsi trovare</b> da Google e dagli assistenti come ChatGPT.</li>
         </ul>
         <h3>Dove non la usiamo</h3>
-        <ul class="no">
-          <li>Le decisioni restano tue: prezzi, sconti, eccezioni.</li>
-          <li>Dietro ogni progetto ci siamo noi, persone vere che ti rispondono.</li>
-        </ul>
+        <ul class="uses no"><li>Le decisioni restano tue. Dietro ogni progetto ci siamo noi.</li></ul>
+      </div>
+      <div class="chat" aria-label="Prova l'assistente">
+        <div class="chat-top"><span class="av">A</span><span><b>Assistente Aurora</b><small><i class="dot"></i>esempio per un salone</small></span><span class="clock">21:47</span></div>
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+        <div class="chat-ask" id="chatAsk"></div>
       </div>
     </div>
-    <div class="chat" aria-label="Prova l'assistente">
-      <div class="chat-top">
-        <span class="av" id="chatAv">A</span>
-        <span><b id="chatName">Assistente</b><small><i class="dot"></i>risponde subito</small></span>
-        <span class="clock">21:47</span>
-      </div>
-      <div class="chat-log" id="chatLog" aria-live="polite"></div>
-      <div class="chat-ask" id="chatAsk"></div>
-    </div>
-  </div>
+  </article>
 </section>
 
-<!-- CALCOLATORE -->
-<section class="calc" id="calcolo" aria-labelledby="h-calc" data-rail="Il tuo tempo">
-  <div class="wrap calc-grid">
-    <div>
-      <h2 id="h-calc">Quanto tempo ti restituiamo?</h2>
-      <p class="lead">Muovi i cursori con i numeri della tua settimana.</p>
-      <div class="sliders">
-        <label>Messaggi e chiamate per prenotare, al giorno <output id="o1">15</output><input type="range" id="r1" min="2" max="60" value="15"></label>
-        <label>Minuti spesi per ognuno <output id="o2">3</output><input type="range" id="r2" min="1" max="10" value="3"></label>
-        <label>Clienti persi a settimana perché non hai risposto in tempo <output id="o3">3</output><input type="range" id="r3" min="0" max="20" value="3"></label>
-        <label>Valore medio di un cliente, in euro <output id="o4">40</output><input type="range" id="r4" min="10" max="300" step="5" value="40"></label>
+<!-- POSTAZIONE 5 -->
+<section class="st" id="calcolo" data-name="Il tuo tempo" data-side="right" data-fx="rise">
+  <article class="card card-wide" aria-labelledby="h-calc">
+    <div class="calc-grid">
+      <div>
+        <h2 id="h-calc">Quanto tempo ti restituiamo?</h2>
+        <div class="sliders">
+          <label>Messaggi e chiamate per prenotare, al giorno <output id="o1">15</output><input type="range" id="r1" min="2" max="60" value="15"></label>
+          <label>Minuti spesi per ognuno <output id="o2">3</output><input type="range" id="r2" min="1" max="10" value="3"></label>
+          <label>Clienti persi a settimana perché non hai risposto in tempo <output id="o3">3</output><input type="range" id="r3" min="0" max="20" value="3"></label>
+          <label>Valore medio di un cliente, in euro <output id="o4">40</output><input type="range" id="r4" min="10" max="300" step="5" value="40"></label>
+        </div>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="big"><span id="hours">0</span><small>ore al mese che tornano a te</small></div>
+        <div class="big"><span id="euro">0</span><small>euro al mese di clienti in più</small></div>
+        <p class="fine">Stima indicativa: 26 giorni lavorativi, 70% dei messaggi gestiti in automatico, metà dei clienti persi recuperati. In consulenza la rifacciamo con i tuoi numeri.</p>
       </div>
     </div>
-    <div class="result" aria-live="polite">
-      <div class="big"><span id="hours">0</span><small>ore al mese che tornano a te</small></div>
-      <div class="big"><span id="euro">0</span><small>euro al mese di clienti in più</small></div>
-      <p class="fine">Stima indicativa: consideriamo 26 giorni lavorativi, che il 70% dei messaggi si gestisca in automatico e che recuperi metà dei clienti persi. In consulenza la rifacciamo con i tuoi dati reali.</p>
-    </div>
-  </div>
+  </article>
 </section>
 
-<!-- CHI SIAMO -->
-<section class="noi" id="noi" aria-labelledby="h-noi" data-rail="Chi siamo">
-  <div class="wrap noi-grid">
-    <div class="noi-photo" id="tilt">
-      <div class="ring back" aria-hidden="true"></div>
-      <img src="assets/foto/fondatori-cut.webp" alt="Jessica e Michele, fondatori di JM NextWeb" width="1086" height="1073" loading="lazy">
-      <div class="ring front" aria-hidden="true"></div>
-    </div>
-    <div class="noi-copy">
-      <h2 id="h-noi">Dietro ogni schermo: Jessica e Michele.</h2>
-      <p>Abbiamo visto da vicino quanto lavoro c'è dietro una piccola attività, e quanto spesso la tecnologia sembri pensata solo per le grandi aziende. JM NextWeb nasce per cambiare questo: strumenti digitali semplici, su misura e accessibili, con un rapporto diretto da persona a persona.</p>
-      <p class="mission">Portare ad alzare il valore delle attività attraverso il nostro lavoro.</p>
-      <ul class="vals">
-        <li><b>Concretezza</b> Solo strumenti che portano un risultato che vedi.</li>
-        <li><b>Vicinanza</b> Ci parli direttamente, senza linguaggio tecnico.</li>
-        <li><b>Cura</b> Ogni dettaglio pensato per farti fare bella figura.</li>
-      </ul>
-    </div>
-  </div>
+<!-- POSTAZIONE 6 -->
+<section class="st" id="noi" data-name="Chi siamo" data-side="left" data-fx="zoom">
+  <article class="card" aria-labelledby="h-noi">
+    <h2 id="h-noi">Dietro ogni schermo: Jessica e Michele.</h2>
+    <p>Abbiamo visto da vicino quanto lavoro c'è dietro una piccola attività, e quanto spesso la tecnologia sembri pensata solo per le grandi aziende. JM NextWeb nasce per cambiare questo: strumenti digitali semplici, su misura e accessibili, con un rapporto diretto da persona a persona.</p>
+    <p class="mission">Portare ad alzare il valore delle attività attraverso il nostro lavoro.</p>
+    <ul class="vals">
+      <li><b>Concretezza</b> Solo strumenti che portano un risultato che vedi.</li>
+      <li><b>Vicinanza</b> Ci parli direttamente, senza linguaggio tecnico.</li>
+      <li><b>Cura</b> Ogni dettaglio pensato per farti fare bella figura.</li>
+    </ul>
+  </article>
 </section>
 
-<!-- DOMANDE -->
-<section class="faq" id="domande" aria-labelledby="h-faq" data-rail="Domande">
-  <div class="wrap faq-grid">
+<!-- POSTAZIONE 7 -->
+<section class="st" id="domande" data-name="Domande" data-side="right" data-fx="slice">
+  <article class="card" aria-labelledby="h-faq">
     <h2 id="h-faq">Le domande che ci fanno tutti.</h2>
     <div class="faq-list">
       <details><summary>Devo rifare il sito per avere le prenotazioni online?</summary><p>No. Nella maggior parte dei casi integriamo lo strumento nel sito che hai già, senza cambiarne l'aspetto.</p></details>
@@ -207,52 +166,42 @@
       <details><summary>L'assistente AI può sbagliare con i miei clienti?</summary><p>Lo impostiamo solo sulle informazioni della tua attività e gli diciamo quando passare la conversazione a te. Le decisioni importanti restano sempre tue.</p></details>
       <details><summary>Cosa succede dopo la messa online?</summary><p>Restiamo al tuo fianco: ti aiutiamo a usare gli strumenti e li aggiorniamo quando la tua attività cresce.</p></details>
     </div>
-  </div>
+  </article>
 </section>
 
-<!-- CONTATTO -->
-<section class="contatto" id="contatto" aria-labelledby="h-ct" data-rail="Contatto">
-  <div class="wrap ct-grid">
-    <div>
-      <h2 id="h-ct">Parliamo della tua attività.</h2>
-      <p class="lead">La prima consulenza è gratuita e senza impegno. Abbiamo già preparato la richiesta con quello che hai scelto qui sopra: controlla e inviala come preferisci.</p>
-      <ul class="direct">
-        <li><a href="mailto:info.jmnextweb@gmail.com">info.jmnextweb@gmail.com</a></li>
-        <li><a href="tel:+393384424011">+39 338 442 4011</a> Michele</li>
-        <li><a href="tel:+393930897204">+39 393 089 7204</a> Jessica</li>
-      </ul>
+<!-- POSTAZIONE 8 -->
+<section class="st" id="contatto" data-name="Contatto" data-side="left" data-fx="swing">
+  <article class="card card-wide" aria-labelledby="h-ct">
+    <div class="ct-grid">
+      <div>
+        <h2 id="h-ct">Parliamo della tua attività.</h2>
+        <p class="lead">La prima consulenza è gratuita e senza impegno. La richiesta è già pronta con il kit che hai scelto: controlla e inviala come preferisci.</p>
+        <ul class="direct">
+          <li><a href="mailto:info.jmnextweb@gmail.com">info.jmnextweb@gmail.com</a></li>
+          <li><a href="tel:+393384424011">+39 338 442 4011</a> Michele</li>
+          <li><a href="tel:+393930897204">+39 393 089 7204</a> Jessica</li>
+        </ul>
+      </div>
+      <form class="form" id="form" novalidate>
+        <div class="row2">
+          <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
+          <label>Attività<input name="attivita" id="fAtt" required placeholder="Es. parrucchiere a Torino"></label>
+        </div>
+        <label>Telefono<input name="tel" type="tel" autocomplete="tel"></label>
+        <div class="kit-field"><span>Il tuo kit</span><div class="kit-list" id="kitList"></div></div>
+        <label>Messaggio<textarea name="msg" rows="2" placeholder="Cosa vorresti migliorare?"></textarea></label>
+        <p class="err" id="err" role="alert"></p>
+        <div class="send">
+          <a class="btn" id="waLink" href="https://wa.me/393384424011" target="_blank" rel="noopener">Invia su WhatsApp</a>
+          <a class="btn btn-ghost" id="mailLink" href="mailto:info.jmnextweb@gmail.com">Invia per email</a>
+        </div>
+      </form>
     </div>
-    <form class="form" id="form" novalidate>
-      <div class="row2">
-        <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
-        <label>Attività<input name="attivita" id="fAtt" required></label>
-      </div>
-      <label>Telefono<input name="tel" type="tel" autocomplete="tel"></label>
-      <div class="kit-field">
-        <span>Il tuo kit</span>
-        <div class="kit-list" id="kitList"></div>
-      </div>
-      <label>Messaggio<textarea name="msg" rows="3" placeholder="Raccontaci in due righe cosa vorresti migliorare"></textarea></label>
-      <p class="err" id="err" role="alert"></p>
-      <div class="send">
-        <a class="btn" id="waLink" href="https://wa.me/393384424011" target="_blank" rel="noopener">Invia su WhatsApp</a>
-        <a class="btn btn-ghost" id="mailLink" href="mailto:info.jmnextweb@gmail.com">Invia per email</a>
-      </div>
-      <p class="fine">Usiamo i tuoi dati solo per ricontattarti.</p>
-    </form>
-  </div>
+    <p class="foot">JM NextWeb. Il tuo valore, la nostra missione. © 2026</p>
+  </article>
 </section>
 
 </main>
-
-<footer class="foot">
-  <div class="wrap">
-    <a class="brand" href="#portale"><img src="assets/logo.webp" alt="" width="36" height="36"><span>JM NextWeb</span></a>
-    <p>Il tuo valore, la nostra missione. © 2026</p>
-  </div>
-</footer>
-
-<a class="kit-pill" id="kitPill" href="#contatto" hidden><span id="kitCount">0</span> strumenti nel tuo kit</a>
 
 <script src="assets/vendor/three.min.js" defer></script>
 <script src="assets/app.js" defer></script>
