@@ -1,4 +1,4 @@
-/* JM NextWeb v9: prima pagina con la foto, poi una sfera 3D con tutte le schede */
+/* JM NextWeb v10: prima pagina con la foto, poi dentro una sfera con le schede in fila */
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -122,17 +122,19 @@ const SFX = (() => {
   return api;
 })();
 
-/* --- La sfera: prima pagina, ingresso e tutte le schede in un'unica scena --- */
+/* --- Prima pagina, ingresso dentro la sfera, schede in fila sulla parete interna --- */
 const STS = $$('.st'), NST = STS.length, body = document.body;
 const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
-let stage = 'intro', openIdx = -1, glOK = false, spinMoved = false;
-const hot = $('#hot'), back = $('#back'), hint = $('#hint'), FX = $('#fx');
+let stage = 'intro', openIdx = -1, glOK = false;
+const ring = $('#ring'), back = $('#back'), hint = $('#hint'), FX = $('#fx'), dotsEl = $('#dots');
 STS.forEach(st => { st.setAttribute('aria-label', st.dataset.name); $$(':scope > .card > *', st).forEach((el, i) => el.style.setProperty('--i', i)); });
-// le aree cliccabili della sfera (pulsanti veri: funzionano anche da tastiera)
-const HS = STS.map((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hs'; b.dataset.i = i;
-  b.innerHTML = `<i aria-hidden="true"></i><span>${s.dataset.name}</span>`; hot.appendChild(b); return b; });
-// motore 3D (se manca, tutto funziona lo stesso in versione piatta)
-let W3 = {enter(){}, toIntro(){}, focus(){ return 0; }, unfocus(){}, face(){}};
+// le schede in fila: pulsanti veri, funzionano anche da tastiera
+const TL = STS.map((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'tile'; b.dataset.i = i; b.style.setProperty('--k', i);
+  b.innerHTML = `<span class="tile-in"><i class="orb" aria-hidden="true"></i><b>${s.dataset.name}</b><span>${s.dataset.desc || ''}</span><em>Apri</em></span>`; ring.appendChild(b); return b; });
+dotsEl.innerHTML = STS.map(() => '<i></i>').join('');
+const DOTS = $$('i', dotsEl);
+// motore 3D (se manca, tutto funziona lo stesso)
+let W3 = {yaw:0, enter(){}, toIntro(){}, focus(){ return 0; }, unfocus(){}};
 
 // cursore con la scritta "Scorri ed entra"
 const cursor = $('#cursor');
@@ -142,6 +144,56 @@ if (FINE && !RM){
   (function loop(){ cx += (tx - cx) * .18; cy += (ty - cy) * .18; cursor.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
 }
 
+/* --- L'anello di schede: si gira a destra e a sinistra --- */
+let RAD = 900, STEP = .4, yaw = 0, yawT = 0, vel = 0, drag = null, moved = false, ringI = 0;
+const prevB = $('#prev'), nextB = $('#next');
+function layout(){
+  const w = innerWidth, h = innerHeight, small = w <= 700;
+  const tw = small ? Math.min(w * .68, 290) : Math.min(320, w * .24), th = Math.min(small ? 360 : 420, h * .56);
+  RAD = small ? Math.max(520, w * 1.35) : Math.max(900, w * .75);
+  STEP = (tw + (small ? 22 : 46)) / RAD;
+  ring.style.setProperty('--tw', tw + 'px'); ring.style.setProperty('--th', th + 'px');
+  $('#inside').style.perspective = RAD + 'px';
+  TL.forEach((b, i) => b.style.transform = `rotateY(${-i * STEP}rad) translateZ(${-RAD}px)`);
+  yaw = yawT = ringI * STEP;
+}
+addEventListener('resize', layout); layout();
+const clampYaw = y => Math.min((NST - 1) * STEP, Math.max(0, y));
+function go(i){ ringI = Math.max(0, Math.min(NST - 1, i)); yawT = ringI * STEP; prevB.disabled = ringI === 0; nextB.disabled = ringI === NST - 1; }
+prevB.addEventListener('click', () => { go(ringI - 1); hint.classList.add('gone'); });
+nextB.addEventListener('click', () => { go(ringI + 1); hint.classList.add('gone'); });
+go(0);
+const sphereEl = $('#sfera');
+sphereEl.addEventListener('pointerdown', e => { if (stage !== 'sphere' || openIdx >= 0 || e.target.closest('.nav')) return; drag = {x:e.clientX, id:e.pointerId, t:performance.now()}; moved = false; vel = 0; });
+addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, now = performance.now();
+  drag.x = e.clientX; if (Math.abs(dx) > 1){ moved = true; hint.classList.add('gone'); }
+  const dy = -dx / RAD * 1.15; yaw = yawT = Math.min((NST - 1) * STEP + .15, Math.max(-.15, yaw + dy)); vel = dy / Math.max(8, now - drag.t) * 16; drag.t = now; });
+addEventListener('pointerup', () => { if (!drag) return; drag = null; go(Math.round(clampYaw(yaw + vel * 8) / STEP)); setTimeout(() => moved = false, 60); });
+let wheelLock = 0;
+addEventListener('wheel', e => {
+  if (stage === 'intro'){ if (e.deltaY > 4){ e.preventDefault(); enter(); } return; }
+  if (stage !== 'sphere' || openIdx >= 0) return;
+  e.preventDefault(); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  if (Math.abs(d) < 6 || performance.now() < wheelLock) return; wheelLock = performance.now() + 450; go(ringI + (d > 0 ? 1 : -1)); hint.classList.add('gone');
+}, {passive:false});
+ring.addEventListener('click', e => { const b = e.target.closest('.tile'); if (!b || moved) return; openPanel(+b.dataset.i); });
+ring.addEventListener('focusin', e => { const b = e.target.closest('.tile'); if (b && openIdx < 0) go(+b.dataset.i); });
+// ogni fotogramma: giro l'anello e accendo la scheda davanti
+let lastT = performance.now();
+(function spin(now){
+  requestAnimationFrame(spin);
+  const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
+  if (stage === 'intro' && Math.abs(yaw) < 1e-4) return;
+  if (!drag) yaw += (yawT - yaw) * (RM ? 1 : 1 - Math.exp(-dt * 6));
+  ring.style.transform = `translateZ(${RAD}px) rotateY(${yaw}rad)`;
+  const c = Math.round(clampYaw(yaw) / STEP);
+  TL.forEach((b, i) => { const d = Math.abs(i * STEP - yaw), vis = d < 1.25;
+    b.style.visibility = vis ? 'visible' : 'hidden'; b.style.opacity = vis ? Math.max(.15, 1 - d * .75).toFixed(2) : 0; b.classList.toggle('ringI', i === c); });
+  DOTS.forEach((d, i) => d.classList.toggle('on', i === c));
+  W3.yaw = yaw;
+})(lastT);
+
+/* --- Ingresso, apertura e chiusura delle schede --- */
 function enter(then){
   if (stage !== 'intro') return;
   stage = 'entering'; body.classList.add('go'); SFX.enter();
@@ -151,44 +203,47 @@ function enter(then){
 function toIntro(){
   if (stage === 'intro' || stage === 'entering') return;
   closePanel(true);
-  stage = 'intro'; body.classList.remove('in-sphere', 'go'); body.classList.add('at-start'); SFX.close(); W3.toIntro();
+  stage = 'intro'; body.classList.remove('in-sphere', 'go'); body.classList.add('at-start'); SFX.close(); W3.toIntro(); go(0);
 }
 function openPanel(i){
   if (stage === 'intro'){ enter(() => openPanel(i)); return; }
   if (stage !== 'sphere') return;
   if (openIdx === i) return;
   if (openIdx >= 0){ closePanel(true); setTimeout(() => openPanel(i), RM ? 0 : 700); return; }
-  stage = 'opening'; openIdx = i; SFX.open(i); hint.classList.add('gone');
-  const st = STS[i], wait = RM ? 0 : W3.focus(i);
+  // prima la scheda arriva davanti, poi ci si entra
+  const far = Math.abs(yaw - i * STEP) > STEP * .3; go(i); hint.classList.add('gone');
+  stage = 'opening'; openIdx = i;
   setTimeout(() => {
-    st.classList.add('show'); void st.offsetWidth; st.classList.add('on');
-    body.classList.add('panel-open'); back.hidden = false; stage = 'sphere';
-    st.dispatchEvent(new CustomEvent('arrive'));
-    const h = $('h2', st); if (h){ h.tabIndex = -1; h.focus({preventScroll:true}); }
-  }, wait);
+    SFX.open(i); TL[i].classList.add('going'); body.classList.add('panel-open');
+    const st = STS[i], wait = RM ? 0 : W3.focus(i);
+    setTimeout(() => {
+      st.classList.add('show'); void st.offsetWidth; st.classList.add('on');
+      back.hidden = false; stage = 'sphere';
+      st.dispatchEvent(new CustomEvent('arrive'));
+      const h = $('h2', st); if (h){ h.tabIndex = -1; h.focus({preventScroll:true}); }
+    }, wait);
+  }, far && !RM ? 650 : 0);
 }
 function closePanel(quiet){
   if (openIdx < 0) return;
   const st = STS[openIdx], i = openIdx; openIdx = -1;
-  st.classList.remove('on'); body.classList.remove('panel-open'); back.hidden = true;
+  st.classList.remove('on'); body.classList.remove('panel-open'); back.hidden = true; TL[i].classList.remove('going');
   setTimeout(() => { if (!st.classList.contains('on')) st.classList.remove('show'); }, RM ? 0 : 900);
   W3.unfocus(i);
-  if (!quiet){ SFX.close(); HS[i].focus({preventScroll:true}); }
+  if (!quiet){ SFX.close(); TL[i].focus({preventScroll:true}); }
 }
 
-// come si entra dalla prima pagina: rotella, scorrimento col dito, tasti o clic
-addEventListener('wheel', e => { if (stage === 'intro' && e.deltaY > 4){ e.preventDefault(); enter(); } }, {passive:false});
+// come si entra dalla prima pagina: rotella (sopra), dito, tasti o clic
 let ty0 = null;
 addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; }, {passive:true});
 addEventListener('touchmove', e => { if (stage === 'intro' && ty0 !== null && ty0 - e.touches[0].clientY > 30){ ty0 = null; enter(); } }, {passive:true});
 addEventListener('keydown', e => {
   if (stage === 'intro' && ['ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key) && !e.target.closest('a,button')){ e.preventDefault(); enter(); }
+  if (stage === 'sphere' && openIdx < 0 && !e.target.closest('input,textarea')){ if (e.key === 'ArrowRight') go(ringI + 1); if (e.key === 'ArrowLeft') go(ringI - 1); }
   if (e.key === 'Escape' && openIdx >= 0) closePanel();
 });
 $('#enter').addEventListener('click', () => enter());
 $('#inizio').addEventListener('click', e => { if (!e.target.closest('a,button')) enter(); });
-hot.addEventListener('click', e => { const b = e.target.closest('.hs'); if (b && !spinMoved) openPanel(+b.dataset.i); });
-hot.addEventListener('focusin', e => { const b = e.target.closest('.hs'); if (b && openIdx < 0) W3.face(+b.dataset.i); });
 back.addEventListener('click', () => closePanel());
 // i link interni (#contatto, #inizio...) aprono la scheda giusta
 document.addEventListener('click', e => {
@@ -198,152 +253,107 @@ document.addEventListener('click', e => {
   const i = STS.findIndex(s => s.id === id); if (i < 0) return;
   e.preventDefault(); openPanel(i);
 });
-// clic fuori dalla scheda: si torna alla sfera
+// clic fuori dalla scheda: si torna nella sfera
 STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) closePanel(); }));
-
-// versione piatta: le aree in cerchio
-function placeFlat(){ HS.forEach((b, i) => { const a = i / NST * Math.PI * 2 - Math.PI / 2, rx = Math.min(innerWidth * .36, 340), ry = Math.min(innerHeight * .3, 260);
-  b.style.transform = `translate(${innerWidth / 2 + Math.cos(a) * rx}px,${innerHeight / 2 + Math.sin(a) * ry}px)`; b.style.opacity = 1; }); }
 
 (function(){ try { (function world(){
   if (!HAS3D) return;
   const cv = $('#scene');
   const r = new THREE.WebGLRenderer({canvas:cv, antialias:!SMALL, powerPreference:SMALL ? 'low-power' : 'high-performance'});
   r.setPixelRatio(Math.min(devicePixelRatio || 1, SMALL ? 1.25 : 1.6)); r.setClearColor(0x020817, 1);
-  const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 1, .1, 400);
+  const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 1, .1, 600); cam.rotation.order = 'YXZ'; sc.add(cam);
   const ADD = THREE.AdditiveBlending, V = (x, y, z) => new THREE.Vector3(x, y, z);
-  const R = 4;
-  // stelle lontane
-  const NS = SMALL ? 700 : 1600, sp = new Float32Array(NS * 3);
-  for (let i = 0; i < NS; i++){ const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, q = Math.sqrt(1 - u * u), d = 40 + Math.random() * 120; sp.set([q * Math.cos(th) * d, u * d, q * Math.sin(th) * d - 40], i * 3); }
+  const RS = 30;
+  // stelle fuori dalla sfera
+  const NS = SMALL ? 600 : 1400, sp = new Float32Array(NS * 3);
+  for (let i = 0; i < NS; i++){ const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, q = Math.sqrt(1 - u * u), d = 120 + Math.random() * 200; sp.set([q * Math.cos(th) * d, u * d, q * Math.sin(th) * d], i * 3); }
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-  const stars = new THREE.Points(sg, new THREE.PointsMaterial({size:.35, map:dotTexture('#fff', 'rgba(159,216,255,.5)'), transparent:true, opacity:.8, blending:ADD, depthWrite:false})); sc.add(stars);
-  // la sfera
+  sc.add(new THREE.Points(sg, new THREE.PointsMaterial({size:.9, map:dotTexture('#fff', 'rgba(159,216,255,.5)'), transparent:true, opacity:.8, blending:ADD, depthWrite:false})));
+  // la sfera: guscio esterno, parete interna, rete luminosa
+  const shellV = 'varying vec3 n; varying vec3 v; varying vec3 p; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); n = normalize(normalMatrix * normal); v = normalize(-mv.xyz); p = position; gl_Position = projectionMatrix * mv; }';
+  sc.add(new THREE.Mesh(new THREE.SphereGeometry(RS, 64, 40), new THREE.ShaderMaterial({transparent:true, depthWrite:false, side:THREE.FrontSide, vertexShader:shellV,
+    fragmentShader:'varying vec3 n; varying vec3 v; varying vec3 p; void main(){ float f = pow(1.0 - max(dot(n, v), 0.0), 2.0); gl_FragColor = vec4(mix(vec3(.01, .05, .16), vec3(.25, .83, 1.0), f), .55 + f * .4); }'})));
+  sc.add(new THREE.Mesh(new THREE.SphereGeometry(RS * .995, 64, 40), new THREE.ShaderMaterial({side:THREE.BackSide, vertexShader:shellV,
+    fragmentShader:'varying vec3 p; void main(){ float y = p.y / 30.0; float band = exp(-pow(y * 4.0, 2.0)); vec3 c = mix(vec3(.008, .025, .08), vec3(.03, .12, .32), band * .9 + max(-y, 0.0) * .25); c += vec3(.12, .45, .75) * pow(band, 6.0) * .35; gl_FragColor = vec4(c, 1.0); }'})));
   const G = new THREE.Group(); sc.add(G);
-  const halo = new THREE.Sprite(new THREE.SpriteMaterial({map:dotTexture('rgba(63,212,255,.55)', 'rgba(22,119,255,.18)'), blending:ADD, transparent:true, depthWrite:false})); halo.scale.set(R * 4.6, R * 4.6, 1); sc.add(halo);
-  const core = new THREE.Mesh(new THREE.SphereGeometry(R * .985, SMALL ? 40 : 64, SMALL ? 28 : 48), new THREE.ShaderMaterial({transparent:true,
-    vertexShader:'varying vec3 n; varying vec3 v; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); n = normalize(normalMatrix * normal); v = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
-    fragmentShader:'varying vec3 n; varying vec3 v; void main(){ float f = pow(1.0 - max(dot(n, v), 0.0), 2.2); gl_FragColor = vec4(mix(vec3(.01, .05, .16), vec3(.25, .83, 1.0), f), .78 + f * .2); }'}));
-  G.add(core);
-  const wire = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(R, 3)), new THREE.LineBasicMaterial({color:0x3fd4ff, transparent:true, opacity:.13, blending:ADD, depthWrite:false})); G.add(wire);
-  const dotsG = new THREE.IcosahedronGeometry(R * 1.004, SMALL ? 5 : 6);
-  const dots = new THREE.Points(dotsG, new THREE.PointsMaterial({size:.09, map:dotTexture('#e9fbff', 'rgba(63,212,255,.5)'), transparent:true, opacity:.85, blending:ADD, depthWrite:false})); G.add(dots);
-  // anelli in orbita
-  const orb = [];
-  [[1.32, .9, .3], [1.5, -.5, .8], [1.18, .2, -1.1]].forEach(([k, ax, az], i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(R * k, .02, 6, 160), new THREE.MeshBasicMaterial({color:i ? 0x1677ff : 0x3fd4ff, transparent:true, opacity:i ? .35 : .6, blending:ADD, depthWrite:false}));
-    const p = new THREE.Group(); p.rotation.set(Math.PI / 2 + ax, 0, az); p.add(m); const sat = new THREE.Sprite(new THREE.SpriteMaterial({map:dotTexture('#fff', 'rgba(63,212,255,.7)'), blending:ADD, transparent:true, depthWrite:false})); sat.scale.set(.5, .5, 1); sat.position.x = R * k; p.add(sat); sc.add(p); orb.push(p); });
-  // le aree: punti distribuiti sulla sfera, lontano dai poli
-  const DIR = STS.map((_, i) => { const y = .62 - 1.24 * (i / (NST - 1)), ang = i * 2.399963, q = Math.sqrt(1 - y * y); return V(Math.cos(ang) * q, y, Math.sin(ang) * q).normalize(); });
-  const markers = DIR.map((d, i) => {
-    const m = new THREE.Group(); m.position.copy(d).multiplyScalar(R * 1.01); m.lookAt(d.clone().multiplyScalar(R * 2)); G.add(m);
-    const disc = new THREE.Mesh(new THREE.CircleGeometry(.5, 32), new THREE.MeshBasicMaterial({map:dotTexture('rgba(233,251,255,.95)', 'rgba(63,212,255,.5)'), transparent:true, blending:ADD, depthWrite:false})); m.add(disc);
-    const ring = new THREE.Mesh(new THREE.RingGeometry(.62, .68, 48), new THREE.MeshBasicMaterial({color:0x9feaff, transparent:true, opacity:.8, blending:ADD, depthWrite:false, side:THREE.DoubleSide})); m.add(ring);
-    const wave = new THREE.Mesh(new THREE.RingGeometry(.62, .66, 48), new THREE.MeshBasicMaterial({color:0x3fd4ff, transparent:true, opacity:0, blending:ADD, depthWrite:false, side:THREE.DoubleSide})); m.add(wave);
-    return {m, ring, wave};
-  });
-  // fili luminosi che collegano le aree
-  DIR.forEach((d, i) => { const e = DIR[(i + 1) % NST], pts = []; for (let k = 0; k <= 40; k++) pts.push(d.clone().lerp(e, k / 40).normalize().multiplyScalar(R * 1.012));
-    G.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color:0x3fd4ff, transparent:true, opacity:.3, blending:ADD, depthWrite:false}))); });
-  // scie del viaggio
+  G.add(new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(RS * .99, SMALL ? 3 : 4)), new THREE.LineBasicMaterial({color:0x3fd4ff, transparent:true, opacity:.12, blending:ADD, depthWrite:false})));
+  G.add(new THREE.Points(new THREE.IcosahedronGeometry(RS * .985, SMALL ? 5 : 6), new THREE.PointsMaterial({size:.22, map:dotTexture('#e9fbff', 'rgba(63,212,255,.5)'), transparent:true, opacity:.8, blending:ADD, depthWrite:false})));
+  // anelli orizzontali e pavimento a cerchi
+  [-.32, .32].forEach(y => { const rr = RS * Math.sqrt(1 - y * y) * .985, m = new THREE.Mesh(new THREE.TorusGeometry(rr, .05, 6, 200), new THREE.MeshBasicMaterial({color:0x3fd4ff, transparent:true, opacity:.5, blending:ADD, depthWrite:false})); m.rotation.x = Math.PI / 2; m.position.y = RS * y; sc.add(m); });
+  const floor = new THREE.PolarGridHelper(RS * .9, 24, 10, 96, 0x1677ff, 0x0d3070); floor.position.y = -RS * .42; floor.material.transparent = true; floor.material.opacity = .45; sc.add(floor);
+  // polvere luminosa dentro la sfera
+  const ND = SMALL ? 220 : 600, dp = new Float32Array(ND * 3);
+  for (let i = 0; i < ND; i++){ const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, q = Math.sqrt(1 - u * u), d = 6 + Math.random() * 20; dp.set([q * Math.cos(th) * d, u * d * .6, q * Math.sin(th) * d], i * 3); }
+  const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+  const dust = new THREE.Points(dg, new THREE.PointsMaterial({size:.25, map:dotTexture('#fff', 'rgba(63,212,255,.5)'), transparent:true, opacity:.7, blending:ADD, depthWrite:false})); sc.add(dust);
+  // scie del viaggio: legate alla camera, scorrono verso chi guarda
   const NW = SMALL ? 140 : 320, wb = new Float32Array(NW * 3), wp = new Float32Array(NW * 6);
-  for (let i = 0; i < NW; i++){ const a = Math.random() * Math.PI * 2, rr = 2 + Math.random() * 16; wb.set([Math.cos(a) * rr, Math.sin(a) * rr, -Math.random() * 60], i * 3); }
+  for (let i = 0; i < NW; i++){ const a = Math.random() * Math.PI * 2, rr = 1.5 + Math.random() * 12; wb.set([Math.cos(a) * rr, Math.sin(a) * rr, Math.random()], i * 3); }
   const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.BufferAttribute(wp, 3));
-  const warp = new THREE.LineSegments(wg, new THREE.LineBasicMaterial({color:0xbff3ff, transparent:true, opacity:0, blending:ADD, depthWrite:false})); sc.add(warp);
+  const warp = new THREE.LineSegments(wg, new THREE.LineBasicMaterial({color:0xbff3ff, transparent:true, opacity:0, blending:ADD, depthWrite:false})); cam.add(warp);
 
   // stato della camera: valori che si animano dolcemente
-  const S = {z:90, fov:50, roll:0, warp:0, flash:0, scan:0, vig:.35, ox:0, oy:0, spin:0};
-  let W = 1, H = 1, D = 14, tweens = [];
+  const S = {z:150, fov:50, roll:0, fwd:0, warp:0};
+  let tweens = [];
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-  function tween(to, dur, opts = {}){ const from = {}; for (const k in to) from[k] = S[k]; tweens = tweens.filter(t => !Object.keys(to).some(k => k in t.to)); tweens.push({from, to, t0:performance.now() + (opts.delay || 0), dur:RM ? 1 : dur, bump:opts.bump || {}, done:opts.done}); }
-  function size(){ W = innerWidth; H = innerHeight; r.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
-    const tv = Math.tan(25 * Math.PI / 180); D = Math.max(R * 1.75 / tv, R * 1.4 / (tv * cam.aspect));
-    if (stage !== 'intro' && stage !== 'entering' && openIdx < 0) S.z = D;
-    if (!glOK) placeFlat(); }
+  function tween(to, dur, opts = {}){ const from = {}; for (const k in to) from[k] = S[k]; const keys = Object.keys(to);
+    if (keys.length) tweens = tweens.filter(t => !keys.some(k => k in t.to));
+    tweens.push({from, to, t0:performance.now() + (opts.delay || 0), dur:RM ? 1 : dur, bump:opts.bump || {}, done:opts.done}); }
+  function size(){ r.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
   addEventListener('resize', size); size();
 
-  // rotazione: trascinamento con inerzia e giro lento automatico
-  const q = new THREE.Quaternion(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), AX = V(1, 0, 0), AY = V(0, 1, 0);
-  let vx = 0, vy = 0, drag = null, lastMove = 0, faceTo = null;
-  G.quaternion.setFromEuler(new THREE.Euler(.25, -.6, 0));
-  const rotBy = (dx, dy) => { qa.setFromAxisAngle(AY, dx); qb.setFromAxisAngle(AX, dy); G.quaternion.premultiply(qa).premultiply(qb); };
-  const surface = $('#sfera');
-  surface.addEventListener('pointerdown', e => { if (stage !== 'sphere' || openIdx >= 0) return; drag = {x:e.clientX, y:e.clientY, id:e.pointerId}; spinMoved = false; faceTo = null; });
-  addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
-    if (Math.abs(dx) + Math.abs(dy) > 2){ spinMoved = true; hint.classList.add('gone'); }
-    const k = 3.2 / Math.min(W, H); vx = dx * k; vy = dy * k; rotBy(vx, vy); lastMove = performance.now(); });
-  addEventListener('pointerup', () => { if (drag){ drag = null; setTimeout(() => spinMoved = false, 50); } });
-  // orientamento che porta l'area i davanti a chi guarda
-  function faceQ(i){ const d = DIR[i], a = Math.atan2(-d.x, d.z), zz = Math.hypot(d.x, d.z), b = Math.atan2(d.y, zz);
-    return new THREE.Quaternion().setFromAxisAngle(AX, b).multiply(new THREE.Quaternion().setFromAxisAngle(AY, a)); }
-
-  // un viaggio diverso per ogni area
+  // un tuffo diverso per ogni scheda
   const FLOW = [
     {roll:0,    fov:38, flash:.25},           // tuffo dritto
-    {roll:.7,   fov:44, flash:.2},            // tuffo in virata
+    {roll:.5,   fov:44, flash:.2},            // tuffo in virata
     {roll:0,    fov:96, warp:1},              // salto nell'iperspazio
-    {roll:-1.2, fov:46, spin:1},              // spirale
+    {roll:-1.1, fov:46, spin:1},              // spirale
     {roll:0,    fov:40, flash:.55},           // lampo di luce
-    {roll:0,    fov:30, pull:1},              // prima si allontana, poi entra
-    {roll:.35,  fov:52, scan:.9},             // linee di scansione
-    {roll:-.6,  fov:70, warp:.6, flash:.3}    // volo radente
+    {roll:0,    fov:30, pull:1},              // prima indietro, poi dentro
+    {roll:.3,   fov:52, scan:.9},             // linee di scansione
+    {roll:-.5,  fov:70, warp:.6, flash:.3}    // volo radente
   ];
-  W3 = {
-    enter(){ tween({z:D, vig:.25}, 2300, {bump:{fov:30, warp:1}}); tween({spin:1}, 2300); },
-    toIntro(){ tween({z:90, vig:.35, spin:0}, 1800, {bump:{fov:20, warp:.7}}); },
-    face(i){ faceTo = faceQ(i); },
-    focus(i){ const f = FLOW[i % FLOW.length]; faceTo = faceQ(i); const T = 1500;
-      if (f.pull) tween({z:D * 1.5}, 600, {done:() => tween({z:R + 1.1, fov:f.fov}, 1000)});
-      else tween({z:R + 1.1, roll:f.roll, fov:f.fov}, T, {delay:300, bump:{warp:f.warp || 0, flash:f.flash || 0, scan:f.scan || 0}});
-      if (f.spin) tween({ox:0}, T, {bump:{oy:1.6}});
-      return f.pull ? 1300 : 1150; },
-    unfocus(){ faceTo = null; tween({z:D, roll:0, fov:50}, 1300, {bump:{warp:.35}}); }
-  };
+  Object.assign(W3, {
+    enter(){ tween({z:0}, 2300, {bump:{fov:28, warp:1}}); tween({}, 700, {delay:1200, bump:{flash:.6}}); },
+    toIntro(){ tween({z:150, fwd:0, roll:0, fov:50}, 1900, {bump:{fov:20, warp:.7}}); },
+    focus(i){ const f = FLOW[i % FLOW.length];
+      if (f.pull) tween({fwd:-6}, 500, {done:() => tween({fwd:16, fov:f.fov}, 900)});
+      else tween({fwd:16, roll:f.roll, fov:f.fov}, 1300, {bump:{warp:f.warp || 0, flash:f.flash || 0, scan:f.scan || 0, spin:f.spin || 0}});
+      return f.pull ? 1100 : 950; },
+    unfocus(){ tween({fwd:0, roll:0, fov:50}, 1200, {bump:{warp:.35}}); }
+  });
 
-  const proj = V(0, 0, 0), wpos = V(0, 0, 0), wn = V(0, 0, 0), toCam = V(0, 0, 0), fw = V(0, 0, 0);
-  let raf = 0, last = performance.now(), tick = 0;
+  const fw = V(0, 0, 0);
+  let raf = 0, last = performance.now(), tick = 0, lastYaw = 0;
   function frame(now){
     raf = requestAnimationFrame(frame);
     const dt = Math.min(.05, (now - last) / 1000); last = now; const t = now / 1000;
-    const busy = tweens.length || drag || faceTo;
+    const busy = tweens.length || drag || Math.abs(W3.yaw - lastYaw) > 1e-4;
     // sui cellulari, quando nulla si muove, disegno a metà ritmo; con una scheda aperta ancora meno
-    tick++; if (SMALL && !busy && (openIdx >= 0 ? tick % 3 : tick % 2)) return;
-    if (!SMALL && openIdx >= 0 && !busy && tick % 2) return;
-    // animazioni in corso
+    tick++; if (!busy && (SMALL ? (openIdx >= 0 ? tick % 3 : tick % 2) : (openIdx >= 0 ? tick % 2 : 0))) return;
     tweens = tweens.filter(tw => { const k = Math.min(1, Math.max(0, (now - tw.t0) / tw.dur)), e = ease(k), b = Math.sin(Math.PI * k);
       for (const p in tw.to) S[p] = tw.from[p] + (tw.to[p] - tw.from[p]) * e;
       for (const p in tw.bump) S['_' + p] = tw.bump[p] * b;
       if (k >= 1){ for (const p in tw.bump) S['_' + p] = 0; if (tw.done) tw.done(); return false; } return true; });
-    // rotazione
-    if (faceTo){ G.quaternion.slerp(faceTo, 1 - Math.exp(-dt * 3.5)); }
-    else if (!drag){ vx *= .94; vy *= .94; if (Math.abs(vx) + Math.abs(vy) > 1e-4) rotBy(vx, vy);
-      if (stage !== 'intro' && now - lastMove > 1800 && openIdx < 0) rotBy(dt * .07, 0); }
-    if (stage === 'intro' || stage === 'entering') rotBy(dt * (.05 + S.spin * .4 * (1 - S.spin) * 4), 0);
-    orb.forEach((o, i) => o.rotation.z += dt * (.08 + i * .05));
-    // camera
-    const fov = S.fov + (S._fov || 0), roll = S.roll + (S._oy || 0) * Math.sin(t * 2);
-    cam.position.set(S.ox, S.oy, S.z); cam.up.set(Math.sin(roll), Math.cos(roll), 0); cam.lookAt(0, 0, 0);
-    if (Math.abs(cam.fov - fov) > .01){ cam.fov = fov; cam.updateProjectionMatrix(); }
-    halo.material.opacity = Math.min(1, 14 / S.z);
-    // aree: pulsazione, e i pulsanti HTML seguono la sfera
-    markers.forEach((mk, i) => { const w = (t * .5 + i * .37) % 1; mk.wave.scale.setScalar(1 + w * 1.4); mk.wave.material.opacity = (1 - w) * .6; mk.ring.rotation.z = t * .4; });
-    if (stage !== 'intro'){
-      for (let i = 0; i < NST; i++){ markers[i].m.getWorldPosition(wpos); wn.copy(wpos).normalize(); toCam.copy(cam.position).sub(wpos).normalize();
-        const facing = wn.dot(toCam), o = Math.min(1, Math.max(0, (facing - .05) / .35)); proj.copy(wpos).project(cam);
-        const b = HS[i]; b.style.transform = `translate(${(proj.x * .5 + .5) * W}px,${(-proj.y * .5 + .5) * H}px)`; b.style.opacity = o.toFixed(2); b.classList.toggle('back', o < .3); }
-    }
+    // camera: dentro la sfera gira insieme all'anello di schede
+    const yaw = W3.yaw; lastYaw = yaw;
+    cam.rotation.set(0, -yaw, S.roll + (S._spin || 0) * Math.sin(t * 2.2) * .8);
+    cam.getWorldDirection(fw);
+    cam.position.set(fw.x * S.fwd, 0, S.z + fw.z * S.fwd);
+    const fov = S.fov + (S._fov || 0); if (Math.abs(cam.fov - fov) > .01){ cam.fov = fov; cam.updateProjectionMatrix(); }
+    G.rotation.y = t * .01; dust.rotation.y = -t * .02;
     // scie
     const wv = Math.max(S.warp, S._warp || 0); warp.visible = wv > .01;
-    if (warp.visible){ const wl = 1 + wv * 14; cam.getWorldDirection(fw);
-      for (let i = 0; i < NW; i++){ const x = cam.position.x + wb[i * 3], y = cam.position.y + wb[i * 3 + 1], z = cam.position.z + wb[i * 3 + 2]; wp.set([x, y, z, x - fw.x * wl, y - fw.y * wl, z - fw.z * wl], i * 6); }
+    if (warp.visible){ const wl = 1 + wv * 12;
+      for (let i = 0; i < NW; i++){ const x = wb[i * 3], y = wb[i * 3 + 1], z = -2 - ((wb[i * 3 + 2] + t * 1.5) % 1) * 50; wp.set([x, y, z, x, y, z - wl], i * 6); }
       wg.attributes.position.needsUpdate = true; warp.material.opacity = Math.min(.8, wv * .8); }
-    FX.style.setProperty('--flash', (S._flash || 0).toFixed(3)); FX.style.setProperty('--vig', S.vig.toFixed(3)); FX.style.setProperty('--scan', (S._scan || 0).toFixed(3));
+    FX.style.setProperty('--flash', (S._flash || 0).toFixed(3)); FX.style.setProperty('--scan', (S._scan || 0).toFixed(3)); FX.style.setProperty('--vig', '.3');
     r.render(sc, cam);
   }
   document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden){ last = performance.now(); raf = requestAnimationFrame(frame); } });
   glOK = true;
   raf = requestAnimationFrame(frame);
 })(); } catch (e) { console.error(e); glOK = false; document.documentElement.classList.add('no-gl'); } })();
-if (!glOK){ document.documentElement.classList.add('flat'); placeFlat(); addEventListener('resize', placeFlat); }
 
 /* --- La stessa giornata: carte 3D --- */
 (function day(){

@@ -292,7 +292,7 @@ img{display:block;max-width:100%;height:auto}
 
 /* ===== v9: PRIMA PAGINA + SFERA =====
    IDEA: la foto di Jessica e Michele dentro l'anello del logo; scorrendo, l'anello si allarga e si viaggia fino a una sfera di luce.
-   Sulla sfera ci sono le aree: ognuna apre la sua scheda con un viaggio diverso. La pagina non scorre mai oltre la sfera. */
+   Dentro la sfera le schede sono in fila sulla parete: si scorrono a destra e sinistra, ognuna si apre con un viaggio diverso. La pagina non scorre mai oltre la sfera. */
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
 .no-gl #scene{background:radial-gradient(60% 60% at 50% 50%,#0b2a66,var(--night) 70%)}
@@ -338,27 +338,47 @@ body.has-cursor.at-start:not(.go) .cursor{opacity:1}
 .cursor span{position:absolute;left:46px;top:-11px;white-space:nowrap;font:600 15px var(--f-d);color:#fff;text-shadow:0 0 14px rgba(63,212,255,.8)}
 @keyframes breathe{50%{transform:scale(1.12)}}
 
-/* la sfera */
-.sphere{position:fixed;inset:0;z-index:3;touch-action:none;cursor:grab;opacity:0;pointer-events:none;transition:opacity 1s ease}
+/* dentro la sfera: le schede in fila sulla parete interna */
+.sphere{position:fixed;inset:0;z-index:3;touch-action:pan-y;cursor:grab;opacity:0;pointer-events:none;transition:opacity 1.2s ease}
 .sphere:active{cursor:grabbing}
 body.in-sphere .sphere{opacity:1;pointer-events:auto}
-.hot{position:absolute;inset:0;transition:opacity .6s}
-body.panel-open .hot,body.panel-open .hint{opacity:0;pointer-events:none}
-.hs{all:unset;position:absolute;left:0;top:0;width:0;height:0;cursor:pointer;will-change:transform,opacity}
-.hs i{position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;transition:box-shadow .3s,background .3s}
-.hs span{position:absolute;left:0;top:30px;transform:translateX(-50%);white-space:nowrap;padding:6px 12px;border-radius:999px;background:rgba(2,8,23,.72);border:1px solid var(--line2);font:600 13px var(--f-d);color:#fff;transition:border-color .3s,background .3s,transform .3s}
-.hs:hover i,.hs:focus-visible i{box-shadow:0 0 0 2px var(--cyan),0 0 30px rgba(63,212,255,.8);background:rgba(63,212,255,.15)}
-.hs:hover span,.hs:focus-visible span{border-color:var(--cyan);background:rgba(7,22,53,.95);transform:translateX(-50%) scale(1.06)}
-.hs:focus-visible{outline:none}
-.hs.back{pointer-events:none}
-.hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);margin:0;padding:8px 16px;border-radius:999px;background:rgba(2,8,23,.6);color:var(--mute);font-size:14px;white-space:nowrap;transition:opacity .8s}
+body.panel-open .sphere{pointer-events:none}
+.inside{position:absolute;inset:0;overflow:hidden;perspective-origin:50% 50%}
+.ring3d{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.tile{all:unset;box-sizing:border-box;position:absolute;left:calc(var(--tw) / -2);top:calc(var(--th) / -2);width:var(--tw);height:var(--th);cursor:pointer;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tile-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:26px 24px;border-radius:26px;background:linear-gradient(170deg,rgba(14,42,99,.78),rgba(3,11,30,.9) 70%);border:1px solid var(--line2);box-shadow:0 30px 70px -30px rgba(0,0,0,.9),0 0 50px -25px rgba(63,212,255,.7);overflow:hidden;transition:border-color .5s,box-shadow .5s,transform .9s cubic-bezier(.6,0,.2,1),opacity .7s}
+body.in-sphere .tile-in{animation:tileIn 1.3s cubic-bezier(.16,.84,.24,1) both;animation-delay:calc(.15s + var(--k) * .09s)}
+@keyframes tileIn{from{opacity:0;transform:translateZ(-400px) scale(.7)}}
+.tile .orb{position:absolute;left:50%;top:22%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(63,212,255,.55);box-shadow:0 0 40px rgba(63,212,255,.35),inset 0 0 30px rgba(22,119,255,.45);background:radial-gradient(circle,rgba(63,212,255,.25),transparent 70%);transition:transform .9s cubic-bezier(.16,.84,.24,1),border-color .5s}
+.tile .orb::after{content:"";position:absolute;inset:22%;border-radius:50%;border:1px dashed rgba(159,234,255,.45);animation:turn 14s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.tile b{font:600 clamp(20px,1.8vw,26px)/1.12 var(--f-d);color:#fff;letter-spacing:-.02em}
+.tile-in>span{color:var(--mute);font-size:15px;line-height:1.45}
+.tile em{font-style:normal;align-self:flex-start;margin-top:6px;padding:8px 16px;border-radius:999px;border:1px solid var(--line2);color:var(--cyan);font-weight:600;font-size:14px;transition:background .4s,color .4s,border-color .4s}
+.tile.cur .tile-in{border-color:var(--cyan);box-shadow:0 30px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(63,212,255,.35),0 0 70px -10px rgba(63,212,255,.65)}
+.tile.cur .orb{transform:translate(-50%,-50%) scale(1.08);border-color:var(--cyan)}
+.tile.cur em{background:var(--cta);border-color:transparent;color:#fff}
+.tile:hover .tile-in,.tile:focus-visible .tile-in{border-color:var(--cyan)}
+.tile:focus-visible{outline:none}
+.tile:focus-visible .tile-in{outline:3px solid var(--cyan);outline-offset:4px}
+.tile.going .tile-in{transform:translateZ(260px) scale(1.15);opacity:0}
+body.panel-open .tile:not(.going) .tile-in{opacity:.15}
+.nav{position:absolute;top:50%;z-index:4;width:54px;height:54px;margin-top:-27px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--cyan);background:rgba(2,8,23,.75);color:var(--cyan);cursor:pointer;box-shadow:0 0 24px -6px var(--cyan);transition:opacity .4s,transform .3s}
+.nav:hover{transform:scale(1.08)}
+.nav:disabled{opacity:.25;cursor:default;transform:none}
+.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.prev{left:max(3vw,14px)}.next{right:max(3vw,14px)}
+.dots{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);display:flex;gap:8px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line2);transition:background .4s,width .4s}
+.dots i.on{width:22px;border-radius:5px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);margin:0;padding:8px 16px;border-radius:999px;background:rgba(2,8,23,.6);color:var(--mute);font-size:14px;white-space:nowrap;transition:opacity .8s}
 .hint.gone{opacity:0}
-.flat .hs.back{pointer-events:auto}
-.back{position:fixed;z-index:45;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 12px;border-radius:999px;border:1px solid var(--cyan);background:rgba(2,8,23,.85);color:#fff;font:600 14px var(--f-t);cursor:pointer;box-shadow:0 0 24px -6px var(--cyan);animation:fadeIn .5s .4s both}
+body.panel-open .nav,body.panel-open .dots,body.panel-open .hint{opacity:0;pointer-events:none}
+.back{position:fixed;z-index:45;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;min-height:44px;padding:0 20px 0 12px;border-radius:999px;border:1px solid var(--cyan);background:rgba(2,8,23,.85);color:#fff;font:600 15px var(--f-t);cursor:pointer;box-shadow:0 0 24px -6px var(--cyan);animation:fadeIn .5s .4s both}
 @keyframes fadeIn{from{opacity:0}}
-.back svg{width:22px;height:22px;fill:none;stroke:var(--cyan);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.back svg{width:22px;height:22px;fill:none;stroke:var(--cyan);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
-/* le schede: si aprono sopra la sfera */
+/* le schede: si aprono dentro la sfera */
 .st{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:76px max(4vw,16px) 28px;background:radial-gradient(ellipse at center,rgba(2,8,23,.25),rgba(2,8,23,.7));opacity:0;transition:opacity .8s ease}
 .st.show{display:flex}
 .st.on{opacity:1}
@@ -463,8 +483,12 @@ body.panel-open .hot,body.panel-open .hint{opacity:0;pointer-events:none}
   .st{padding:66px 8px 12px}
   body.panel-open .top .btn-sm{display:none}
   .back{top:12px}
-  .hs span{font-size:11px;padding:5px 10px;top:26px}
-  .hint{font-size:13px;bottom:84px}
+  .hint{font-size:13px;bottom:80px;white-space:normal;width:max-content;max-width:86vw;text-align:center}
+  .dots{bottom:126px}
+  .nav{top:auto;bottom:18px;margin:0;width:48px;height:48px}
+  .prev{left:calc(50% - 64px)}.next{right:calc(50% - 64px)}
+  .tile-in{padding:22px 20px}
+  body.in-sphere .sound{bottom:18px}
   .card{max-height:calc(100svh - 84px);border-radius:22px;padding:20px 16px;backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(160deg,rgba(9,26,64,.93),rgba(3,11,30,.93))}
   .top.solid,.sound,.kit-pill{backdrop-filter:none;-webkit-backdrop-filter:none}
   .intro h1{top:96px}
