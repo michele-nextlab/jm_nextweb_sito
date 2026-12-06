@@ -94,6 +94,34 @@ if (FINE && !RM){
   (function loop(){ cx += (tx - cx) * .18; cy += (ty - cy) * .18; cursor.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
 }
 
+// prima pagina: gli strati si spostano col mouse (o piano da soli sul telefono) e la polvere di luce galleggia
+(function(){
+  const intro = $('#inizio'), cv = $('#dust'), g = cv.getContext('2d');
+  let px = 0, py = 0, tx = 0, ty = 0, W = 0, H = 0, dpr = 1, parts = [];
+  function size(){ dpr = Math.min(devicePixelRatio || 1, 1.5); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
+    const n = Math.round(Math.min(160, W * H / 12000));
+    parts = Array.from({length:n}, () => ({x:Math.random(), y:Math.random(), z:.2 + Math.random() * .8, s:Math.random() * Math.PI * 2})); }
+  addEventListener('resize', size); size();
+  if (FINE) addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, {passive:true});
+  (function loop(now){
+    requestAnimationFrame(loop);
+    if (stage !== 'intro' && stage !== 'entering') return;
+    const t = now / 1000;
+    if (!FINE){ tx = Math.sin(t * .25) * .5; ty = Math.cos(t * .2) * .3; }
+    px += (tx - px) * .06; py += (ty - py) * .06;
+    if (!RM){ intro.style.setProperty('--px', px.toFixed(4)); intro.style.setProperty('--py', py.toFixed(4)); }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    for (const p of parts){
+      if (!RM){ p.y -= .00018 * p.z; if (p.y < -.02) p.y = 1.02; }
+      const x = p.x * W - px * 40 * p.z + Math.sin(t * .4 + p.s) * 8 * p.z, y = p.y * H - py * 24 * p.z, r = .6 + p.z * 1.8;
+      const a = (.25 + .55 * p.z) * (.6 + .4 * Math.sin(t * 1.3 + p.s));
+      g.fillStyle = `rgba(${p.z > .8 ? '220,248,255' : '120,215,255'},${a.toFixed(3)})`;
+      g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill();
+      if (p.z > .85){ g.fillStyle = `rgba(63,212,255,${(a * .15).toFixed(3)})`; g.beginPath(); g.arc(x, y, r * 5, 0, 6.283); g.fill(); }
+    }
+  })(performance.now());
+})();
+
 /* --- Il giro delle icone: si scorre a destra e a sinistra --- */
 let STEP = .5, HFOV = 1.2, yaw = 0, yawT = 0, vel = 0, drag = null, moved = false, ringI = 0;
 const prevB = $('#prev'), nextB = $('#next');

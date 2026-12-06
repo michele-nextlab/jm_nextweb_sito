@@ -32,14 +32,34 @@
 
 <main id="main">
 
-<!-- PRIMA PAGINA -->
+<!-- PRIMA PAGINA: lo studio di Jessica e Michele, una scena a strati che si muove con il mouse -->
 <section class="intro" id="inizio" aria-labelledby="h1">
-  <h1 id="h1">Il tuo valore, la nostra missione</h1>
+  <div class="scene-i" id="sceneI" aria-hidden="true">
+    <div class="l-sky"></div>
+    <div class="l-beam"></div>
+    <div class="l-floor"><i></i></div>
+    <canvas class="l-dust" id="dust"></canvas>
+    <div class="l-portal"><div class="ring"></div></div>
+  </div>
   <figure class="founders">
-    <div class="ring" aria-hidden="true"></div>
     <img src="assets/foto/fondatori-cut.webp" alt="Jessica e Michele, fondatori di JM NextWeb" width="1086" height="1073" fetchpriority="high" decoding="async">
+    <i class="glow" aria-hidden="true"></i>
   </figure>
-  <button class="enter" id="enter" type="button"><span class="mouse" aria-hidden="true"><i></i></span>Scorri ed entra</button>
+  <div class="holo" aria-hidden="true">
+    <div class="hc hc-book"><i class="ok">✓</i><span><b>Nuova prenotazione</b>Giulia, sabato 10:30</span></div>
+    <div class="hc hc-ai"><span class="av">AI</span><span><b>Assistente, ore 21:47</b>Domani alle 11:00 c'è posto. Te lo fisso?</span></div>
+    <div class="hc hc-site"><span class="mini"><i></i><i></i><i></i></span><span><b>Il tuo sito è online</b>Su Google e su Maps</span></div>
+  </div>
+  <div class="i-copy">
+    <p class="eyebrow"><span></span>Jessica e Michele · JM NextWeb</p>
+    <h1 id="h1">Il tuo valore, la nostra missione</h1>
+    <p class="i-lead">Siti su misura, prenotazioni online, automazioni e assistenti AI per piccole imprese e professionisti. Tu pensi al tuo lavoro, al resto pensiamo noi.</p>
+    <div class="i-cta">
+      <a class="btn" href="#contatto">Consulenza gratuita</a>
+      <button class="enter" id="enter" type="button"><span class="mouse" aria-hidden="true"><i></i></span>Entra nel nostro mondo</button>
+    </div>
+  </div>
+  <div class="i-fog" aria-hidden="true"></div>
 </section>
 
 <!-- DENTRO LA SFERA -->
