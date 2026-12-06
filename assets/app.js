@@ -80,7 +80,7 @@ STS.forEach(st => { st.setAttribute('aria-label', st.dataset.name); $$(':scope >
 // sopra ogni icona 3D c'è un pulsante vero (trasparente) con l'etichetta: funziona anche da tastiera
 const TL = STS.map((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ic3'; b.dataset.i = i;
   b.setAttribute('aria-label', `${s.dataset.name}: ${s.dataset.desc || ''}`);
-  b.innerHTML = `<span class="lb" aria-hidden="true">${s.dataset.name}<small>Tocca per aprire</small></span>`; ring.appendChild(b); return b; });
+  b.innerHTML = `<img src="assets/icone/${s.id}.webp" alt="" loading="lazy" decoding="async"><span class="lb" aria-hidden="true">${s.dataset.name}<small>Tocca per aprire</small></span>`; ring.appendChild(b); return b; });
 dotsEl.innerHTML = STS.map(() => '<i></i>').join('');
 const DOTS = $$('i', dotsEl);
 // motore 3D (se manca, le icone diventano pulsanti piatti in fila)
@@ -258,44 +258,20 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
   const key = new THREE.PointLight(0xbff3ff, 1.6, 60); key.position.set(0, 6, 0); world.add(key);
   const fill = new THREE.DirectionalLight(0x3fd4ff, .6); fill.position.set(-5, 3, 4); world.add(fill);
 
-  /* --- le icone 3D: una per ogni contenuto --- */
-  const RR = 12, ICON_Y = .4, SCALE = SMALL ? 1 : 1.05;
-  const body3 = () => new THREE.MeshStandardMaterial({color:0x0d2a66, emissive:0x1677ff, emissiveIntensity:.5, metalness:.65, roughness:.28});
-  const lit = new THREE.MeshBasicMaterial({color:0xbff3ff});
-  const lineM = new THREE.LineBasicMaterial({color:0x8fecff, transparent:true, opacity:.85});
-  function add(g, geo, glow, at, rot){ const m = new THREE.Mesh(geo, glow ? lit : body3()); if (at) m.position.set(...at); if (rot) m.rotation.set(...rot); g.add(m);
-    if (!glow){ const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), lineM); e.position.copy(m.position); e.rotation.copy(m.rotation); e.scale.copy(m.scale); g.add(e); } return m; }
-  const MAKE = {
-    giornata(g){ add(g, new THREE.CylinderGeometry(1.25, 1.25, .28, 48), false, [0, 0, 0], [Math.PI / 2, 0, 0]);
-      add(g, new THREE.TorusGeometry(1.3, .08, 10, 64), true);
-      add(g, new THREE.BoxGeometry(.1, .75, .08), true, [0, .3, .2]); add(g, new THREE.BoxGeometry(.55, .1, .08), true, [.24, 0, .2]);
-      for (let k = 0; k < 12; k++){ const a = k / 12 * Math.PI * 2; add(g, new THREE.BoxGeometry(k % 3 ? .05 : .09, k % 3 ? .14 : .24, .06), true, [Math.sin(a) * 1.02, Math.cos(a) * 1.02, .17], [0, 0, -a]); }
-      add(g, new THREE.SphereGeometry(.28, 20, 12), false, [-.85, 1.15, 0]); add(g, new THREE.SphereGeometry(.28, 20, 12), false, [.85, 1.15, 0]); },
-    metodo(g){ [-.62, 0, .62].forEach((y, k) => { const m = add(g, new THREE.BoxGeometry(2.1, .16, 1.5), k === 2, [0, y, 0], [.5, .5, 0]); if (k === 2){ m.material = new THREE.MeshBasicMaterial({color:0x3fd4ff, transparent:true, opacity:.85}); } }); },
-    strumenti(g){ add(g, new THREE.IcosahedronGeometry(.62, 1), false);
-      const orb = new THREE.Mesh(new THREE.TorusGeometry(1.3, .03, 8, 96), lit); orb.rotation.x = 1.2; g.add(orb);
-      [0, 2.1, 4.2].forEach((a, k) => add(g, k === 1 ? new THREE.OctahedronGeometry(.3) : new THREE.BoxGeometry(.42, .42, .42), k === 1, [Math.cos(a) * 1.3, Math.sin(a) * 1.3 * Math.cos(1.2), Math.sin(a) * 1.3 * Math.sin(1.2)], [a, a, 0])); },
-    ai(g){ const b = add(g, new THREE.SphereGeometry(1, 32, 20), false); b.scale.set(1.3, .92, .6); g.children[g.children.length - 1].scale.set(1.3, .92, .6);
-      add(g, new THREE.ConeGeometry(.3, .7, 16), false, [-.75, -.85, 0], [0, 0, -.6]);
-      const s1 = add(g, new THREE.OctahedronGeometry(.36), true, [0, 0, .62]); s1.scale.set(.8, 1.4, .5);
-      const s2 = add(g, new THREE.OctahedronGeometry(.16), true, [.62, .36, .5]); s2.scale.set(.8, 1.4, .5); },
-    calcolo(g){ add(g, new THREE.ConeGeometry(.85, 1.05, 32), false, [0, .53, 0], [Math.PI, 0, 0]); add(g, new THREE.ConeGeometry(.85, 1.05, 32), false, [0, -.53, 0]);
-      add(g, new THREE.CylinderGeometry(1.05, 1.05, .14, 32), true, [0, 1.12, 0]); add(g, new THREE.CylinderGeometry(1.05, 1.05, .14, 32), true, [0, -1.12, 0]);
-      add(g, new THREE.ConeGeometry(.42, .38, 24), true, [0, -.84, 0]); },
-    noi(g){ add(g, new THREE.SphereGeometry(.36, 24, 16), false, [-.5, .62, 0]); add(g, new THREE.SphereGeometry(.55, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), false, [-.5, -.5, 0]);
-      add(g, new THREE.SphereGeometry(.33, 24, 16), true, [.55, .7, -.35]); add(g, new THREE.SphereGeometry(.5, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), false, [.55, -.38, -.35]);
-      add(g, new THREE.TorusGeometry(1.25, .03, 8, 80), true, [0, -.5, -.15], [Math.PI / 2, 0, 0]); },
-    domande(g){ add(g, new THREE.TorusGeometry(.6, .17, 16, 48, Math.PI * 1.35), false, [0, .45, 0], [0, 0, -.6]);
-      add(g, new THREE.CylinderGeometry(.17, .17, .5, 16), false, [0, -.35, 0]); add(g, new THREE.SphereGeometry(.21, 20, 14), true, [0, -.95, 0]); },
-    contatto(g){ const p = add(g, new THREE.ConeGeometry(.95, 2.6, 3), false, [0, 0, 0], [0, 0, -Math.PI / 2 + .35]); p.scale.z = .35; g.children[g.children.length - 1].scale.z = .35;
-      const tr = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, 1.6, 6), lit); tr.position.set(-1.6, -.62, 0); tr.rotation.z = Math.PI / 2 + .35; g.add(tr); }
-  };
+  /* --- le icone 3D: immagini realistiche lontane nella sfera --- */
+  const RR = 21, ICON_Y = .2, SCALE = SMALL ? 1.05 : 1.35, IW = 4.4 * SCALE;
+  const loader = new THREE.TextureLoader(), maxAn = r.capabilities.getMaxAnisotropy();
+  const planeGeo = new THREE.PlaneGeometry(IW, IW);
   const icons = STS.map((s, i) => {
     const holder = new THREE.Group(), a = i * STEP; holder.position.set(Math.sin(a) * RR, ICON_Y, -Math.cos(a) * RR); holder.rotation.set(0, -a, 0); world.add(holder);
-    const model = new THREE.Group(); (MAKE[s.id] || MAKE.domande)(model); model.scale.setScalar(SCALE); holder.add(model);
-    const halo = new THREE.Sprite(new THREE.SpriteMaterial({map:dotTexture('rgba(63,212,255,.45)', 'rgba(22,119,255,.12)'), blending:ADD, transparent:true, depthWrite:false})); halo.scale.setScalar(6 * SCALE); halo.position.z = -1; holder.add(halo);
-    const base = new THREE.Mesh(new THREE.TorusGeometry(1.5 * SCALE, .025, 8, 96), new THREE.MeshBasicMaterial({color:0x3fd4ff, transparent:true, opacity:.5, blending:ADD, depthWrite:false})); base.rotation.x = Math.PI / 2; base.position.y = -1.75 * SCALE; holder.add(base);
-    return {holder, model, halo, base, s:1};
+    const tex = loader.load(`assets/icone/${s.id}.webp`); tex.anisotropy = Math.min(4, maxAn);
+    const mat = new THREE.MeshBasicMaterial({map:tex, transparent:true, depthWrite:false});
+    const model = new THREE.Mesh(planeGeo, mat); holder.add(model);
+    // riflesso tenue sul pavimento
+    const refl = new THREE.Mesh(planeGeo, new THREE.MeshBasicMaterial({map:tex, transparent:true, opacity:.12, depthWrite:false})); refl.scale.y = -.5; refl.position.y = -IW * .74; holder.add(refl);
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({map:dotTexture('rgba(63,212,255,.4)', 'rgba(22,119,255,.1)'), blending:ADD, transparent:true, depthWrite:false})); halo.scale.setScalar(IW * 1.5); halo.position.z = -.5; holder.add(halo);
+    const base = new THREE.Mesh(new THREE.TorusGeometry(IW * .34, .035, 8, 96), new THREE.MeshBasicMaterial({color:0x3fd4ff, transparent:true, opacity:.5, blending:ADD, depthWrite:false})); base.rotation.x = Math.PI / 2; base.position.y = -IW * .36; holder.add(base);
+    return {holder, model, refl, halo, base, s:1, lift:0};
   });
   function placeIcons(){ icons.forEach((ic, i) => { const a = i * STEP; ic.holder.position.set(Math.sin(a) * RR, ICON_Y, -Math.cos(a) * RR); ic.holder.rotation.set(0, -a, 0); }); }
 
@@ -305,7 +281,7 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
   const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.BufferAttribute(wp, 3));
   const warp = new THREE.LineSegments(wg, new THREE.LineBasicMaterial({color:0xbff3ff, transparent:true, opacity:0, blending:ADD, depthWrite:false})); cam.add(warp);
 
-  const S = {z:150, fov:50, roll:0, fwd:0, warp:0, sc:0};
+  const S = {z:150, fov:50, roll:0, fwd:0, warp:0, sc:0}; STS.forEach((s, i) => S['f' + i] = 0);
   let tweens = [];
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   function tween(to, dur, opts = {}){ const from = {}; for (const k in to) from[k] = S[k]; const keys = Object.keys(to);
@@ -329,10 +305,9 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
     enter(){ tween({sc:1}, 1000); tween({z:0}, 2200, {delay:250, bump:{fov:28, warp:1}}); tween({}, 700, {delay:1350, bump:{flash:.6}}); },
     toIntro(){ tween({z:150, fwd:0, roll:0, fov:50}, 1900, {bump:{fov:20, warp:.7}}); tween({sc:0}, 900, {delay:1100}); },
     focus(i){ const f = FLOW[i % FLOW.length];
-      if (f.pull) tween({fwd:-5}, 500, {done:() => tween({fwd:RR - 2, fov:f.fov}, 900)});
-      else tween({fwd:RR - 2, roll:f.roll, fov:f.fov}, 1300, {bump:{warp:f.warp || 0, flash:f.flash || 0, scan:f.scan || 0, spin:f.spin || 0}});
-      return f.pull ? 1100 : 950; },
-    unfocus(){ tween({fwd:0, roll:0, fov:50}, 1200, {bump:{warp:.35}}); }
+      tween({['f' + i]:1}, 1100, {bump:{warp:(f.warp || 0) * .6, flash:f.flash || 0, scan:f.scan || 0, spin:(f.spin || 0) * .25, fov:(f.fov - 50) * .25}});
+      return 900; },
+    unfocus(i){ if (i >= 0) tween({['f' + i]:0}, 900); }
   });
 
   const fw = V(0, 0, 0), pv = V(0, 0, 0), pe = V(0, 0, 0), right = V(0, 0, 0);
@@ -340,7 +315,7 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
   function frame(now){
     raf = requestAnimationFrame(frame);
     const dt = Math.min(.05, (now - last) / 1000); last = now; const t = now / 1000;
-    const busy = tweens.length || drag || Math.abs(W3.yaw - lastYaw) > 1e-4;
+    const busy = tweens.length || drag || Math.abs(W3.yaw - lastYaw) > 1e-4 || icons.some(ic => Math.abs(ic.lift - (FINE ? (icons.indexOf(ic) === W3.hover ? 1 : 0) : (icons.indexOf(ic) === W3.cur && openIdx < 0 ? 1 : 0))) > .01);
     // sui cellulari: con un contenuto aperto la scena si ferma; in prima pagina disegna a ritmo ridotto
     tick++; if (!busy && SMALL && openIdx >= 0 && stage === 'sphere') return;
     if (!busy && (SMALL ? (stage === 'intro' ? tick % 4 : 0) : (openIdx >= 0 ? tick % 2 : 0))) return;
@@ -356,14 +331,22 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
     world.scale.setScalar(Math.max(.0001, S.sc)); world.visible = S.sc > .001;
     G.rotation.y = t * .01; dust.rotation.y = -t * .02;
     // icone: quella davanti si accende e si avvicina un poco, tutte ondeggiano piano
-    icons.forEach((ic, i) => { const on = i === W3.cur, hv = i === W3.hover, k = (on ? 1.12 : .92) * (hv ? 1.06 : 1);
-      ic.s += (k - ic.s) * .1; ic.holder.scale.setScalar(ic.s);
-      ic.model.rotation.y = Math.sin(t * .7 + i) * .45; ic.model.position.y = Math.sin(t * 1.1 + i * .8) * .12;
-      ic.halo.material.opacity = on ? .95 : .45; ic.base.material.opacity = on ? .9 : .35; ic.base.rotation.z = t * .3; });
+    // al passaggio del puntatore (sul telefono: l'icona al centro) l'icona si alza; col clic vola verso lo schermo
+    icons.forEach((ic, i) => { const on = i === W3.cur, hv = FINE ? i === W3.hover : (on && openIdx < 0), k = on ? 1.08 : .9;
+      ic.s += (k - ic.s) * .1; ic.lift += ((hv ? 1 : 0) - ic.lift) * .12;
+      const f = S['f' + i], a = i * STEP, L = ic.lift * IW * .28;
+      pv.set(Math.sin(a) * RR, ICON_Y + L + Math.sin(t * 1.1 + i * .8) * .15, -Math.cos(a) * RR);
+      if (f > 0){ pe.copy(cam.position).addScaledVector(fw, 3.4 + IW * .1); pv.lerp(pe, f); }
+      ic.holder.position.copy(pv); ic.holder.scale.setScalar(ic.s * (1 + ic.lift * .12));
+      ic.model.rotation.y = Math.sin(t * .6 + i) * .14 * (1 - f); ic.model.rotation.z = Math.sin(t * .8 + i * 1.7) * .03 * (1 - f);
+      ic.model.material.opacity = f > .7 ? Math.max(0, 1 - (f - .7) / .3) : 1;
+      ic.refl.position.y = -IW * .74 - L / Math.max(.2, ic.s); ic.refl.material.opacity = .12 * (1 - ic.lift * .6) * (1 - f);
+      ic.base.position.y = -IW * .36; ic.base.scale.setScalar(1 + ic.lift * .25);
+      ic.halo.material.opacity = (on || hv ? .9 : .35) * (1 - f); ic.base.material.opacity = (hv ? 1 : on ? .7 : .3) * (1 - f); ic.base.rotation.z = t * .3; });
     // i pulsanti trasparenti seguono le icone sullo schermo
     if (stage !== 'intro'){ right.set(1, 0, 0).applyQuaternion(cam.quaternion);
       TL.forEach((b, i) => { const ic = icons[i]; ic.holder.getWorldPosition(pv); const facing = pv.clone().sub(cam.position).normalize().dot(fw);
-        pe.copy(pv).addScaledVector(right, 1.7 * SCALE * ic.s); pv.project(cam); pe.project(cam);
+        pe.copy(pv).addScaledVector(right, IW * .42 * ic.s); pv.project(cam); pe.project(cam);
         const x = (pv.x * .5 + .5) * innerWidth, y = (-pv.y * .5 + .5) * innerHeight, rad = Math.max(30, Math.abs(pe.x - pv.x) * .5 * innerWidth);
         const vis = facing > .5 && pv.z < 1 && x > -rad && x < innerWidth + rad;
         b.style.visibility = vis ? 'visible' : 'hidden'; b.style.opacity = vis ? Math.min(1, (facing - .5) * 4).toFixed(2) : 0;

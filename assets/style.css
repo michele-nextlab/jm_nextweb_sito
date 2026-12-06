@@ -533,3 +533,6 @@ body:has(#contatto.on) .kit-pill{opacity:0;pointer-events:none}
 }
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.ic3 img{display:none}
+.no-gl .ic3 img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(63,212,255,.35));transition:transform .4s}
+.no-gl .ic3.hov img,.no-gl .ic3.cur img{transform:translateY(-10%)}
