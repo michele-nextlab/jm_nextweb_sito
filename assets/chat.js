@@ -31,7 +31,7 @@ const FAQ = [
   {k:'tech', q:'Non sono pratica di tecnologia', w:/pratic|tecnolog|difficil|non so usare|computer/i,
    a:'Nessun problema: ti spieghiamo tutto con parole semplici e ti lasciamo strumenti facili da usare anche dal telefono. E restiamo il tuo referente anche dopo.'}
 ];
-const NEEDS = ['Sito nuovo o da rifare', 'Prenotazioni online', 'Risposte automatiche (WhatsApp, sito)', 'Farmi trovare su Google', 'Social e grafiche', 'Non lo so ancora'];
+const NEEDS = ['Sito nuovo o da rifare', 'Prenotazioni online', 'Risposte automatiche (WhatsApp, sito)', 'Farmi trovare su Google', 'Non lo so ancora'];
 const SECTORS = ['Centro estetico', 'Parrucchiere o barbiere', 'Solarium', 'Altra attività'];
 
 /* --- Interfaccia --- */
