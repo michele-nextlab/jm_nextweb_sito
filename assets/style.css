@@ -312,7 +312,7 @@ body.at-start .top,body.at-start .kit-pill{opacity:0;pointer-events:none;transfo
 /* prima pagina: lo studio di Jessica e Michele
    strati a profondità diverse (cielo, fascio di luce, pavimento, polvere, portale, foto, schede in vetro, testo)
    che si spostano con il mouse (--px, --py da -1 a 1, impostate da app.js) */
-.intro{--px:0;--py:0;--fh:min(92vh,92svh);--fw:calc(var(--fh) * 1.012);--fl:calc(99vw - var(--fw));position:fixed;inset:0;z-index:5;overflow:hidden;background:var(--night);transition:visibility 0s 1.8s,background 1.2s ease .5s}
+.intro{--px:0;--py:0;--fh:min(92vh,92svh);--fw:calc(var(--fh) * .951);--fl:calc(99vw - var(--fw));position:fixed;inset:0;z-index:5;overflow:hidden;background:var(--night);transition:visibility 0s 1.8s,background 1.2s ease .5s}
 body.has-cursor.at-start .intro,body.has-cursor.at-start .intro *{cursor:none}
 body.has-cursor.at-start .intro :is(a,button){cursor:pointer}
 .scene-i{position:absolute;inset:-40px;transition:opacity 1.6s ease .4s}
@@ -336,7 +336,7 @@ body.has-cursor.at-start .intro :is(a,button){cursor:pointer}
 .l-portal .ring::before{inset:-1px;background:conic-gradient(from 0deg,transparent 0 55%,rgba(63,212,255,.15) 70%,rgba(63,212,255,.95) 92%,#fff 95%,transparent 96%);filter:drop-shadow(0 0 10px rgba(63,212,255,.9));animation:turn 7s linear infinite}
 .l-portal .ring::after{inset:-22px;background:conic-gradient(from 180deg,transparent 0 70%,rgba(159,234,255,.5) 90%,transparent 92%);opacity:.7;animation:turn 13s linear infinite reverse}
 /* la foto */
-.founders{position:absolute;z-index:2;margin:0;right:1vw;bottom:0;height:var(--fh);aspect-ratio:1086/1073;transform:translate3d(calc(var(--px) * -34px),calc(var(--py) * -12px),0);transform-origin:50% 100%}
+.founders{position:absolute;z-index:2;margin:0;right:1vw;bottom:0;height:var(--fh);aspect-ratio:1134/1192;transform:translate3d(calc(var(--px) * -34px),calc(var(--py) * -12px),0);transform-origin:50% 100%}
 .founders img{position:relative;z-index:2;display:block;width:100%;height:100%;-webkit-mask:linear-gradient(180deg,#000 70%,transparent 97%);mask:linear-gradient(180deg,#000 70%,transparent 97%);transition:opacity 1.1s ease,transform 1.8s cubic-bezier(.6,0,.2,1),filter 1.2s;animation:openIn 2.2s cubic-bezier(.16,.84,.24,1) .45s both}
 .founders .glow{position:absolute;z-index:1;left:6%;right:6%;bottom:-6%;height:30%;border-radius:50%;background:radial-gradient(closest-side,rgba(63,212,255,.45),rgba(22,119,255,.18) 55%,transparent);filter:blur(20px)}
 /* schede in vetro che fluttuano davanti alla scena */
@@ -600,3 +600,37 @@ body:has(#contatto.on) .kit-pill{opacity:0;pointer-events:none}
 
 /* Versione computer (richiesta di Jessica, 7/12/2026): niente frase sotto al motto e niente notifiche fluttuanti sopra le foto */
 @media (min-width:1001px){ .i-lead,.holo{display:none} }
+
+/* Entrata nel sito più rapida (7/12/2026) */
+body.go .intro{transition:visibility 0s 1s,background .6s ease .2s}
+body.go .scene-i,body.go .i-fog{transition:opacity .7s ease .1s}
+body.go .i-copy{transition:opacity .5s ease,filter .5s,translate .8s cubic-bezier(.6,0,.2,1)}
+body.go .founders img{transition:opacity .6s ease,transform 1s cubic-bezier(.6,0,.2,1),filter .6s}
+body.go .l-portal .ring{transition:transform 1.1s cubic-bezier(.7,0,.2,1),opacity .7s ease .3s}
+.sphere{transition:opacity .6s ease}
+/* Versione computer: testo della prima schermata un po' più in alto */
+@media (min-width:1001px){ .i-copy{top:40%} }
+
+/* Come lavoriamo: telefono verticale da subito, uno schermo chiaro per ogni passo (7/12/2026) */
+.explode-box{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;height:auto;padding-bottom:34px}
+#explode.phone{zoom:.6;margin:0}
+.phone .scr>div{transition:opacity .45s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.phone:not([data-stage="2"]) .s-wire{transform:translateX(30px)}
+.phone[data-stage="1"] .s-site,.phone[data-stage="2"] .s-site{transform:translateX(30px)}
+.phone[data-stage="4"] .s-book{opacity:0;transform:translateY(100%)}
+.phone[data-stage="4"] .s-site{filter:brightness(.55) blur(1px)}
+.s-wire .quote{margin-top:6px;padding:10px 12px;border-radius:12px;background:#fff;border:1.5px solid #1fd19a;box-shadow:0 8px 20px -10px rgba(10,20,50,.35);font-size:11px;color:#475569}
+.s-wire .quote b{display:block;color:#0ea372;font-size:12px;margin-bottom:2px}
+.pbar{display:flex;gap:6px;width:200px}
+.pbar i{flex:1;position:relative;height:4px;border-radius:4px;background:rgba(255,255,255,.14);transition:background .4s}
+.pbar i.done,.pbar i.on{background:var(--cyan)}
+.pbar i.on{box-shadow:0 0 12px rgba(63,212,255,.8)}
+.pbar b{position:absolute;left:50%;top:8px;translate:-50% 0;font:600 11px var(--f-d);color:var(--mute)}
+.pbar i.on b{color:var(--cyan)}
+.pbar{margin-bottom:16px}
+@media (max-width:700px){
+  .explode-box{height:auto;padding-bottom:30px}
+  #explode.phone{zoom:.4}
+  .pbar{margin-bottom:12px}
+}
+.explode-box .stage-cap{position:static;max-width:280px;line-height:1.35}

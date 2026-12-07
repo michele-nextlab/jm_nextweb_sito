@@ -32,7 +32,11 @@ const BIZ = {
     pings:[['Consulenza prenotata','Elena, giovedì 15:00'],['Documenti ricevuti','730 di 3 clienti'],['Scadenza ricordata','a 18 clienti via email']],
     chat:{posto:'Domani ho uno spazio alle 11:00 o alle 16:00, anche in videochiamata. Le fisso la prima consulenza gratuita?', costo:'La prima consulenza di 30 minuti è gratuita. Il 730 parte da 60 €, l\'apertura della partita IVA da 150 €.', sposta:'Certo. Posso proporle giovedì alle 10:00 o venerdì alle 15:00.', ok:'Consulenza fissata domani alle 16:00. Le invio il link e l\'elenco dei documenti da portare.'}}
 };
-const bizKey = 'parrucchiere';
+BIZ.generico = {label:'Attività su appuntamento', name:'Studio Nova', tag:'Il tuo servizio, su appuntamento', acc:'#3fd4ff', acc2:'#1677ff', who:'Nova',
+  svc:[['Primo appuntamento','40 €'],['Pacchetto 5 incontri','160 €'],['Consulenza','Gratuita']], cta:'Prenota ora',
+  pings:[['Nuova prenotazione','Giulia, sabato 10:30'],['Promemoria inviato','a 6 clienti di domani'],['Nuova recensione','★★★★★ "Servizio impeccabile!"']],
+  chat:{posto:'Sì! Domani c\'è posto alle 11:00 e alle 16:30. Vuoi che ti fissi l\'appuntamento alle 11:00?', costo:'Il primo appuntamento costa 40 €, il pacchetto da 5 incontri 160 €. La consulenza iniziale è gratuita.', sposta:'Certo. Giovedì posso spostarti alle 15:00 o venerdì alle 10:00. Quale preferisci?', ok:'Fatto! Ti ho prenotato domani alle 11:00. Ti arriva un promemoria la mattina.'}};
+const bizKey = 'generico';
 
 /* --- Telefono a strati --- */
 const P = {
@@ -42,7 +46,7 @@ const P = {
       <p>E i clienti nuovi come ti trovano?</p>
       <p class="me">Passaparola. Su Google quasi niente.</p>
       <p>Perfetto, partiamo da qui.</p></div>`,
-  wire: () => `<div class="s-wire"><i></i><i class="h"></i><em>Foto e messaggio principale</em><div><i class="s"></i> <i class="s"></i></div><em>Servizi e prezzi</em><i></i><i></i><em>Pulsante prenota</em></div>`,
+  wire: () => `<div class="s-wire"><i></i><i class="h"></i><em>Foto e messaggio principale</em><div><i class="s"></i> <i class="s"></i></div><em>Servizi e prezzi</em><i></i><i></i><em>Pulsante prenota</em><div class="quote"><b>✓ Preventivo pronto</b>Tempi e costi scritti prima di iniziare</div></div>`,
   site: b => `<div class="s-site"><div class="sh"><b>${esc(b.name)}</b><span></span></div>
       <div class="shero"><b>${esc(b.name)}</b><small>${esc(b.tag)}</small><span class="sbtn">${esc(b.cta)}</span></div>
       <div class="svc">${b.svc.map(s=>`<div>${esc(s[0])}<span>${esc(s[1])}</span></div>`).join('')}</div>
@@ -194,7 +198,7 @@ function enter(then){
   if (stage !== 'intro') return;
   stage = 'entering'; body.classList.add('go');
   W3.enter();
-  setTimeout(() => { stage = 'sphere'; body.classList.remove('at-start'); body.classList.add('in-sphere'); if (then) then(); }, RM ? 0 : 2300);
+  setTimeout(() => { stage = 'sphere'; body.classList.remove('at-start'); body.classList.add('in-sphere'); if (then) then(); }, RM ? 0 : 1200);
 }
 function toIntro(){
   if (stage === 'intro' || stage === 'entering') return;
@@ -330,7 +334,7 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
     {roll:-.5,  fov:70, warp:.6, flash:.3}
   ];
   Object.assign(W3, {
-    enter(){ tween({sc:1}, 1000); tween({z:0}, 2200, {delay:250, bump:{fov:28, warp:1}}); tween({}, 700, {delay:1350, bump:{flash:.6}}); },
+    enter(){ tween({sc:1}, 600); tween({z:0}, 1200, {delay:100, bump:{fov:28, warp:1}}); tween({}, 450, {delay:700, bump:{flash:.6}}); },
     toIntro(){ tween({z:150, fwd:0, roll:0, fov:50}, 1900, {bump:{fov:20, warp:.7}}); tween({sc:0}, 900, {delay:1100}); },
     focus(i){ const f = FLOW[i % FLOW.length];
       tween({['f' + i]:1}, 1100, {bump:{warp:(f.warp || 0) * .6, flash:f.flash || 0, scan:f.scan || 0, spin:(f.spin || 0) * .25, fov:(f.fov - 50) * .25}});
@@ -414,14 +418,16 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
 /* --- Come lavoriamo: passi da toccare, il telefono si apre a strati --- */
 const ex = $('#explode');
 ex.style.setProperty('--acc', BIZ[bizKey].acc); ex.style.setProperty('--acc2', BIZ[bizKey].acc2);
-ex.innerHTML = explodeHTML(BIZ[bizKey]);
+ex.innerHTML = `<div class="scr">${P.listen()}${P.wire()}${P.site(BIZ[bizKey])}${P.book(BIZ[bizKey])}${P.notif(BIZ[bizKey])}</div>`;
 function playNotifs(root){ const nts = $$('.nt', root); nts.forEach(n => n.classList.remove('in')); nts.forEach((n, i) => setTimeout(() => { n.classList.add('in'); }, RM ? 0 : 700 + i * 900)); }
 const stepBtns = $$('#steps button'), cap = $('#stageCap');
-const CAPS = ['Passo 1: ascoltiamo te e la tua attività', 'Passo 2: disegniamo la struttura', 'Passo 3: design, prenotazioni e automazioni', 'Passo 4: online, con i promemoria ai clienti'];
+const CAPS = ['Passo 1 · Ascoltiamo: la consulenza gratuita', 'Passo 2 · Disegniamo: struttura e preventivo', 'Passo 3 · Costruiamo: il tuo sito prende forma', 'Passo 4 · Lanciamo: i clienti prenotano da soli'];
+const pbar = $$('#pbar i');
 let autoStep = null;
 function setStep(n, user){
   stepBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.step === String(n)));
   cap.textContent = CAPS[n - 1];
+  pbar.forEach((el, i) => { el.classList.toggle('on', i === n - 1); el.classList.toggle('done', i < n - 1); });
   if (ex.dataset.stage !== String(n)){ ex.dataset.stage = n; if (n === 4) playNotifs(ex); }
   if (user){ clearInterval(autoStep); autoStep = null; }
 }
@@ -443,12 +449,12 @@ const IC = {
   dati:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
 };
 const TOOLS = [
-  {k:'sito', t:'Sito su misura', what:'La tua vetrina online, aperta 24 ore su 24.', li:['Design creato da zero sulla tua immagine','Perfetto da telefono, veloce da caricare','Testi chiari che spiegano cosa fai e quanto costa'], ex:b=>`Chi cerca “${b.label.toLowerCase()}” trova <b>${b.name}</b>, capisce in 5 secondi cosa offri e prenota.`, link:['pren','goo','ai']},
-  {k:'pren', t:'Prenotazioni online', what:'I clienti scelgono giorno e ora da soli, senza telefonarti.', li:['Calendario sempre aggiornato, anche con più collaboratori','Conferma immediata al cliente','Funziona anche sul sito che hai già'], ex:b=>`Alle 23:10 un cliente apre il sito, sceglie <b>${b.svc[0][0].toLowerCase()}</b> e prenota. Tu lo scopri al mattino.`, link:['sito','auto','dati']},
+  {k:'sito', t:'Sito su misura', what:'La tua vetrina online, aperta 24 ore su 24.', li:['Design creato da zero sulla tua immagine','Perfetto da telefono, veloce da caricare','Testi chiari che spiegano cosa fai e quanto costa'], ex:()=>'Un cliente ti cerca su Google dal telefono: in pochi secondi capisce cosa offri, quanto costa e dove sei, e ti contatta.', link:['pren','goo','ai']},
+  {k:'pren', t:'Prenotazioni online', what:'I clienti scelgono giorno e ora da soli, senza telefonarti.', li:['Calendario sempre aggiornato, anche con più collaboratori','Conferma immediata al cliente','Funziona anche sul sito che hai già'], ex:()=>'Alle 23:10 un cliente apre il sito, sceglie <b>un servizio</b>, il giorno e l\'ora, e prenota. Tu lo scopri al mattino.', link:['sito','auto','dati']},
   {k:'auto', t:'Promemoria e automazioni', what:'I messaggi ripetitivi partono da soli, al momento giusto.', li:['Promemoria via WhatsApp o email il giorno prima','Richiamo dei clienti che non tornano da tempo','Disdette che liberano il posto e avvisano chi aspetta'], ex:()=>'Meno appuntamenti saltati e nessun messaggio da scrivere a mano la sera.', link:['pren','rec','ai']},
-  {k:'ai', t:'Assistente AI 24/7', what:'Risponde ai clienti con le tue informazioni, anche quando sei chiuso.', li:['Conosce orari, prezzi e servizi della tua attività','Prenota direttamente nel calendario','Ti passa la conversazione quando serve una persona'], ex:b=>`Lo trovi in azione più sotto: è l'assistente di <b>${b.name}</b>.`, link:['sito','auto','soc']},
+  {k:'ai', t:'Assistente AI 24/7', what:'Risponde ai clienti con le tue informazioni, anche quando sei chiuso.', li:['Conosce orari, prezzi e servizi della tua attività','Prenota direttamente nel calendario','Ti passa la conversazione quando serve una persona'], ex:()=>'Lo trovi in azione nella scheda Assistente AI: prova a scrivergli come farebbe un tuo cliente.', link:['sito','auto','soc']},
   {k:'rec', t:'Recensioni Google', what:'Più stelle, senza doverle chiedere una a una.', li:['Richiesta automatica dopo ogni appuntamento','Link diretto alla tua scheda Google','Avviso se arriva una recensione da gestire'], ex:()=>'Più recensioni recenti significa più fiducia per chi ti scopre oggi.', link:['auto','goo']},
-  {k:'goo', t:'Farsi trovare', what:'Su Google, su Maps e negli assistenti AI come ChatGPT.', li:['Scheda Google curata e coerente con il sito','Pagine scritte per le ricerche della tua zona','Informazioni chiare che gli assistenti AI possono citare'], ex:b=>`“${b.label.split(' ')[0]} vicino a me”: l'obiettivo è che la risposta sia tu.`, link:['sito','rec','soc']},
+  {k:'goo', t:'Farsi trovare', what:'Su Google, su Maps e negli assistenti AI come ChatGPT.', li:['Scheda Google curata e coerente con il sito','Pagine scritte per le ricerche della tua zona','Informazioni chiare che gli assistenti AI possono citare'], ex:()=>'“Il tuo servizio + la tua città”: l\'obiettivo è che la risposta sia tu.', link:['sito','rec','soc']},
   {k:'soc', t:'Social e contenuti', what:'Post e grafiche coerenti, senza perderci le serate.', li:['Calendario dei post pianificato','Grafiche con la tua immagine','Collegamento diretto a prenotazioni e WhatsApp'], ex:()=>'Chi ti vede su Instagram arriva a prenotare in due tocchi.', link:['ai','goo']},
   {k:'dati', t:'Pannello risultati', what:'Vedi in un colpo d\'occhio cosa funziona.', li:['Prenotazioni, richieste e recensioni del mese','Da dove arrivano i clienti nuovi','Un riepilogo semplice ogni settimana'], ex:()=>'Decidi con i numeri davanti, non a sensazione.', link:['pren','sito']}
 ];
@@ -464,7 +470,6 @@ function showTool(k, fromUser){
   pBtns.forEach(el => { el.setAttribute('aria-pressed', el.dataset.k === k); el.classList.toggle('inkit', kit.includes(el.dataset.k)); });
   panel.innerHTML = `<h3>${t.t}</h3><p class="what">${t.what}</p><ul>${t.li.map(x=>`<li>${x}</li>`).join('')}</ul>
     <p class="ex">${t.ex(b)}</p>
-    <p class="fine">Lavora insieme a: ${t.link.map(x => TOOLS.find(y => y.k === x).t).join(', ')}.</p>
     <div class="kit-acts"><button type="button" class="btn${kit.length ? ' btn-ghost' : ''}" id="kitBtn" aria-pressed="${inK}">${inK ? 'Nel tuo kit: togli' : 'Aggiungi al mio kit'}</button>${kit.length ? `<a class="btn btn-kit" href="#contatto">Clicca qui per il tuo kit <span>${kit.length}</span></a>` : ''}</div>`;
   solar3d.select(k, fromUser); solar3d.sync();
 }
