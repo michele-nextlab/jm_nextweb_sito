@@ -725,3 +725,6 @@ body.go .l-portal .ring{transition:transform 1.35s cubic-bezier(.7,0,.2,1),opaci
 .pack .btn{margin-top:auto;min-height:46px;font-size:15px}
 .badge{position:absolute;top:-11px;right:16px;padding:3px 10px;border-radius:999px;background:var(--cta);color:#fff;font:600 12px var(--f-t)}
 @media (max-width:1000px){ .pack-grid{grid-template-columns:minmax(0,1fr)} }
+/* il fumetto della chat non copre la fine delle schede sul telefono; il campo Attività mostra tutto l'esempio */
+@media (max-width:700px){ .st .card,.st .card-wide{padding-bottom:calc(84px + env(safe-area-inset-bottom))} }
+@media (min-width:701px){ .ct-grid .row2{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)} }
