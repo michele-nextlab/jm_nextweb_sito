@@ -38,7 +38,7 @@ const SECTORS = ['Centro estetico', 'Parrucchiere o barbiere', 'Solarium', 'Altr
 const root = document.createElement('div');
 root.className = 'jmc';
 root.innerHTML = `
-<button class="jmc-open" type="button" aria-expanded="false" aria-controls="jmcBox"><span class="jmc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="jmc-lbl">Scrivici, risposta entro 24 ore</span></button>
+<button class="jmc-open" type="button" aria-expanded="false" aria-controls="jmcBox"><span class="jmc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="jmc-lbl">Scrivici, rispondiamo sempre</span></button>
 <section class="jmc-box" id="jmcBox" role="dialog" aria-modal="false" aria-labelledby="jmcTitle" hidden>
   <header class="jmc-head">
     <span class="jmc-av" aria-hidden="true">JM</span>
