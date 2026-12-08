@@ -11,12 +11,13 @@
 <meta property="og:description" content="Siti, prenotazioni, automazioni e AI su misura per piccole imprese e professionisti.">
 <meta property="og:image" content="assets/foto/jessica-michele-blu.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/unbounded.woff2" crossorigin>
-<link rel="preload" as="image" href="assets/foto/fondatori-cut.webp?v=20261207b" fetchpriority="high">
-<link rel="stylesheet" href="assets/style.css?v=20261207b">
-<link rel="stylesheet" href="assets/chat.css?v=20261207b">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-sans.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/foto/fondatori-cut.webp?v=20261208a" fetchpriority="high">
+<link rel="stylesheet" href="assets/style.css?v=20261208a">
+<link rel="stylesheet" href="assets/chat.css?v=20261208a">
 </head>
 <body class="at-start">
-<a class="skip" href="#hot">Vai alle schede</a>
+<a class="skip" href="#sfera">Vai alle schede</a>
 
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="fx" id="fx" aria-hidden="true"><i class="flash"></i><i class="vig"></i><i class="scan"></i></div>
@@ -42,7 +43,7 @@
     <div class="l-portal"><div class="ring"></div></div>
   </div>
   <figure class="founders">
-    <img src="assets/foto/fondatori-cut.webp?v=20261207b" alt="Jessica e Michele, fondatori di JM NextWeb" width="1134" height="1192" fetchpriority="high" decoding="async">
+    <img src="assets/foto/fondatori-cut.webp?v=20261208a" alt="Jessica e Michele, fondatori di JM NextWeb" width="1134" height="1192" fetchpriority="high" decoding="async">
     <i class="glow" aria-hidden="true"></i>
   </figure>
   <div class="holo" aria-hidden="true">
@@ -53,11 +54,16 @@
   <div class="i-copy">
     <p class="eyebrow"><span></span>Jessica e Michele · JM NextWeb</p>
     <h1 id="h1">Il tuo valore, la nostra missione</h1>
-    <p class="i-lead">Siti su misura, prenotazioni online, automazioni e assistenti AI per piccole imprese e professionisti. Tu pensi al tuo lavoro, al resto pensiamo noi.</p>
+    <p class="i-lead">Siti su misura, prenotazioni online, automazioni e assistenti AI che ti portano clienti.</p>
     <div class="i-cta">
       <a class="btn" href="#contatto">Consulenza gratuita</a>
-      <button class="enter" id="enter" type="button"><span class="mouse" aria-hidden="true"><i></i></span>Entra nel nostro mondo</button>
+      <button class="enter" id="enter" type="button"><span class="mouse" aria-hidden="true"><i></i></span>Scopri come lavoriamo</button>
     </div>
+    <ul class="trust" aria-label="Le nostre garanzie">
+      <li>Risposta entro 24 ore</li>
+      <li>Preventivo scritto prima di iniziare</li>
+      <li>Nessuna commissione sulle prenotazioni</li>
+    </ul>
   </div>
   <div class="i-fog" aria-hidden="true"></div>
 </section>
@@ -83,6 +89,7 @@
       <button type="button" data-side="1" aria-pressed="false">Con JM NextWeb</button>
     </div>
     <ol class="cards" id="cards"></ol>
+    <p class="night-line">Mentre tu riposi, i tuoi clienti continuano a prenotare.</p>
   </article>
 </section>
 
@@ -115,6 +122,34 @@
         <div class="planets" id="planets"></div>
       </div>
       <div class="tool-panel" id="toolPanel" aria-live="polite"></div>
+    </div>
+    <div class="packs" aria-labelledby="h-packs">
+      <p class="draft-tag">Bozza: contenuti e prezzi da confermare</p>
+      <h3 id="h-packs">Oppure parti da un pacchetto</h3>
+      <div class="pack-grid">
+        <section class="pack">
+          <h4>Presenza</h4>
+          <p class="for">Per chi non ha un sito o ne ha uno vecchio</p>
+          <p class="price">da <b>[X] €</b><small>+ [Y] € al mese</small></p>
+          <ul><li>Sito su misura fino a 5 pagine</li><li>Scheda Google curata</li><li>Modulo contatti e WhatsApp</li><li>Hosting e piccole modifiche inclusi</li></ul>
+          <a class="btn btn-ghost" href="#contatto">Chiedi informazioni</a>
+        </section>
+        <section class="pack hot">
+          <span class="badge">Il più scelto</span>
+          <h4>Agenda piena</h4>
+          <p class="for">Per attività su appuntamento</p>
+          <p class="price">da <b>290 €</b><small>+ 39 € al mese</small></p>
+          <ul><li>Prenotazioni online, senza commissioni</li><li>Promemoria automatici</li><li>Richiamo dei clienti che non tornano</li><li>Richiesta di recensioni Google</li></ul>
+          <a class="btn" href="#contatto">Chiedi informazioni</a>
+        </section>
+        <section class="pack">
+          <h4>Tutto incluso</h4>
+          <p class="for">Sito e strumenti insieme</p>
+          <p class="price">da <b>[Z] €</b><small>+ 69 € al mese</small></p>
+          <ul><li>Tutto di Presenza</li><li>Tutto di Agenda piena</li><li>Assistente AI che risponde ai clienti</li></ul>
+          <a class="btn btn-ghost" href="#contatto">Chiedi informazioni</a>
+        </section>
+      </div>
     </div>
   </article>
 </section>
@@ -171,7 +206,7 @@
   <article class="card" aria-labelledby="h-noi">
     <h2 id="h-noi">Dietro ogni schermo: Jessica e Michele.</h2>
     <p>Abbiamo visto da vicino quanto lavoro c'è dietro una piccola attività, e quanto spesso la tecnologia sembri pensata solo per le grandi aziende. JM NextWeb nasce per cambiare questo: strumenti digitali semplici, su misura e accessibili, con un rapporto diretto da persona a persona.</p>
-    <p class="mission">Alzare il valore delle attività attraverso il nostro lavoro.</p>
+    <p class="mission">Il tuo valore, la nostra missione.</p>
     <ul class="vals">
       <li><b>Concretezza</b> Solo strumenti che portano un risultato che vedi.</li>
       <li><b>Vicinanza</b> Ci parli direttamente, senza linguaggio tecnico.</li>
@@ -200,7 +235,7 @@
     <div class="ct-grid">
       <div>
         <h2 id="h-ct">Parliamo della tua attività.</h2>
-        <p class="lead">La prima consulenza è gratuita e senza impegno. La richiesta è già pronta con il kit che hai scelto: controlla e inviala come preferisci.</p>
+        <p class="lead">Raccontaci la tua attività in due righe. Ti ricontattiamo entro 24 ore lavorative per fissare la consulenza gratuita: in 30 minuti capiamo cosa ti fa perdere tempo e clienti.</p>
         <ul class="direct">
           <li><a href="mailto:info.jmnextweb@gmail.com">info.jmnextweb@gmail.com</a></li>
           <li><a href="tel:+393384424011">+39 338 442 4011</a> Michele</li>
@@ -210,11 +245,12 @@
       <form class="form" id="form" novalidate>
         <div class="row2">
           <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
-          <label>Attività<input name="attivita" id="fAtt" required placeholder="Es. parrucchiere a Torino"></label>
+          <label>Attività<input name="attivita" id="fAtt" required placeholder="Es. parrucchiere a Brescia"></label>
         </div>
         <label>Telefono<input name="tel" type="tel" autocomplete="tel"></label>
         <div class="kit-field"><span>Il tuo kit</span><div class="kit-list" id="kitList"></div></div>
         <label>Messaggio<textarea name="msg" rows="2" placeholder="Cosa vorresti migliorare?"></textarea></label>
+        <p class="privacy-note">Usiamo i tuoi dati solo per risponderti. <a href="privacy.html" target="_blank" rel="noopener">Leggi l'informativa privacy</a>.</p>
         <p class="err" id="err" role="alert"></p>
         <div class="send">
           <a class="btn" id="waLink" href="https://wa.me/393384424011" target="_blank" rel="noopener">Invia su WhatsApp</a>
@@ -222,15 +258,17 @@
         </div>
       </form>
     </div>
-    <p class="foot">JM NextWeb. Il tuo valore, la nostra missione. © 2026</p>
+    <p class="foot">JM NextWeb · <em>Il tuo valore, la nostra missione.</em> · © 2026 · <a href="privacy.html" target="_blank" rel="noopener">Privacy e cookie</a></p>
   </article>
 </section>
 
 </main>
 
 <script src="assets/vendor/three.min.js" defer></script>
-<script src="assets/app.js?v=20261207b" defer></script>
+<script src="assets/app.js?v=20261208a" defer></script>
 <!-- Chat automatica: data-endpoint = indirizzo dello script Google (script nel foglio "Contatti e trattative"); data-whatsapp = numero unico quando ci sarà -->
-<script src="assets/chat.js?v=20261207b" defer data-endpoint="" data-whatsapp="393384424011" data-email="info.jmnextweb@gmail.com"></script>
+<script src="assets/chat.js?v=20261208a" defer data-endpoint="" data-whatsapp="393384424011" data-email="info.jmnextweb@gmail.com"></script>
+<!-- Statistiche delle visite: Vercel Web Analytics, senza cookie; i numeri li vedete solo voi nel pannello Vercel -->
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -145,8 +145,10 @@ const sphereEl = $('#sfera');
 // quale icona c'è sotto il dito o il mouse (dalla posizione sullo schermo)
 function tileAt(x, y){
   let best = -1, bd = 1e9;
-  TL.forEach((b, i) => { if (b.style.visibility === 'hidden' || +b.style.opacity < .3) return; const r = b.getBoundingClientRect();
-    if (x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 40){ const d = Math.abs(i * STEP - yaw); if (d < bd){ bd = d; best = i; } } });
+  TL.forEach((b, i) => { if (b.style.visibility === 'hidden' || +b.style.opacity < .3) return; const r = b.getBoundingClientRect(), l = b.querySelector('.lb').getBoundingClientRect();
+    const inIcon = x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 40;
+    const inLabel = x >= l.left - 14 && x <= l.right + 14 && y >= l.top - 10 && y <= l.bottom + 14;
+    if (inIcon || inLabel){ const d = Math.abs(i * STEP - yaw); if (d < bd){ bd = d; best = i; } } });
   return best;
 }
 let hov = -1;
@@ -194,11 +196,12 @@ let lastT = performance.now();
 })(lastT);
 
 /* --- Ingresso, apertura e chiusura dei contenuti --- */
-function enter(then){
+const ENTER_MS = 1500;
+function enter(then, early){
   if (stage !== 'intro') return;
   stage = 'entering'; body.classList.add('go');
   W3.enter();
-  setTimeout(() => { stage = 'sphere'; body.classList.remove('at-start'); body.classList.add('in-sphere'); if (then) then(); }, RM ? 0 : 1200);
+  setTimeout(() => { stage = 'sphere'; body.classList.remove('at-start'); body.classList.add('in-sphere'); if (then) then(); }, RM ? 0 : (early || ENTER_MS));
 }
 function toIntro(){
   if (stage === 'intro' || stage === 'entering') return;
@@ -206,7 +209,8 @@ function toIntro(){
   stage = 'intro'; body.classList.remove('in-sphere', 'go'); body.classList.add('at-start'); W3.toIntro(); go(0);
 }
 function openPanel(i){
-  if (stage === 'intro'){ enter(() => openPanel(i)); return; }
+  // dalla prima pagina: l'icona giusta è già davanti e la scheda parte prima della fine dell'ingresso (in tutto circa 2 secondi)
+  if (stage === 'intro'){ go(i); yaw = yawT; enter(() => openPanel(i), 1100); return; }
   if (stage !== 'sphere') return;
   if (openIdx === i) return;
   if (openIdx >= 0){ closePanel(true); setTimeout(() => openPanel(i), RM ? 0 : 700); return; }
@@ -260,7 +264,7 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
   if (!HAS3D) return;
   const cv = $('#scene');
   const r = new THREE.WebGLRenderer({canvas:cv, antialias:!SMALL, powerPreference:SMALL ? 'low-power' : 'high-performance'});
-  r.setPixelRatio(Math.min(devicePixelRatio || 1, SMALL ? 1.75 : 2)); r.setClearColor(0x020817, 1);
+  r.setPixelRatio(Math.min(devicePixelRatio || 1, SMALL ? 2.5 : 2)); r.setClearColor(0x020817, 1);
   const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 1, .1, 600); cam.rotation.order = 'YXZ'; sc.add(cam);
   const ADD = THREE.AdditiveBlending, V = (x, y, z) => new THREE.Vector3(x, y, z);
   const RS = 30;
@@ -296,7 +300,7 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
   const planeGeo = new THREE.PlaneGeometry(IW, IW);
   const icons = STS.map((s, i) => {
     const holder = new THREE.Group(), a = i * STEP; holder.position.set(Math.sin(a) * RR, ICON_Y, -Math.cos(a) * RR); holder.rotation.set(0, -a, 0); world.add(holder);
-    const tex = loader.load(`assets/icone/${s.id}.webp`); tex.anisotropy = Math.min(4, maxAn);
+    const tex = loader.load(`assets/icone/${s.id}.webp`); tex.anisotropy = Math.min(8, maxAn);
     const mat = new THREE.MeshBasicMaterial({map:tex, transparent:true, depthWrite:false});
     const model = new THREE.Mesh(planeGeo, mat); holder.add(model);
     // riflesso tenue sul pavimento
@@ -334,7 +338,7 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
     {roll:-.5,  fov:70, warp:.6, flash:.3}
   ];
   Object.assign(W3, {
-    enter(){ tween({sc:1}, 600); tween({z:0}, 1200, {delay:100, bump:{fov:28, warp:1}}); tween({}, 450, {delay:700, bump:{flash:.6}}); },
+    enter(){ tween({sc:1}, 750); tween({z:0}, 1450, {delay:100, bump:{fov:28, warp:1}}); tween({}, 500, {delay:880, bump:{flash:.6}}); },
     toIntro(){ tween({z:150, fwd:0, roll:0, fov:50}, 1900, {bump:{fov:20, warp:.7}}); tween({sc:0}, 900, {delay:1100}); },
     focus(i){ const f = FLOW[i % FLOW.length];
       tween({['f' + i]:1}, 1100, {bump:{warp:(f.warp || 0) * .6, flash:f.flash || 0, scan:f.scan || 0, spin:(f.spin || 0) * .25, fov:(f.fov - 50) * .25}});
@@ -402,7 +406,7 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
     ['08:30','Il telefono squilla mentre servi un cliente. Non puoi rispondere.','Il cliente prenota da solo dal sito mentre tu lavori tranquillo.'],
     ['13:00','La pausa pranzo passa a rispondere ai messaggi per gli appuntamenti.','Conferme e promemoria partono in automatico. La pausa è tua.'],
     ['16:00','Un cliente non si presenta: se n\'era dimenticato.','Ha ricevuto il promemoria il giorno prima. È puntuale.'],
-    ['21:30','Chi ti cerca la sera trova solo un numero di telefono, e sceglie un altro.','Prenota alle 21:30 e domattina trovi l\'agenda già aggiornata.']
+    ['21:30','Chi ti cerca la sera trova solo un numero di telefono, e sceglie qualcun altro.','Prenota alle 21:30 e domattina trovi l\'agenda già aggiornata.']
   ];
   const ol = $('#cards'), sw = $('.switch');
   ol.innerHTML = D.map(d => `<li class="dcard"><button type="button" aria-label="Ore ${d[0]}: gira la carta"><div class="card-in">
@@ -632,7 +636,19 @@ form.addEventListener('submit', e => e.preventDefault());
   const {nome, att} = buildMsg(), err = $('#err');
   if (!nome || !att){ e.preventDefault(); err.textContent = 'Scrivi il tuo nome e la tua attività, così sappiamo chi richiamare.'; (nome ? form.attivita : form.nome).focus(); return; }
   err.textContent = '';
+  saveLead(id === '#waLink' ? 'WhatsApp' : 'Email');
 }));
+// copia della richiesta nel foglio "Contatti e trattative" (stesso indirizzo della chat), così non si perde
+// anche se il cliente apre WhatsApp e poi non preme invio
+let savedSig = '';
+function saveLead(via){
+  const tag = document.querySelector('script[data-endpoint]'), url = tag && tag.dataset.endpoint.trim();
+  if (!url) return;
+  const fd = new FormData(form), d = {nome:(fd.get('nome')||'').trim(), attivita:(fd.get('attivita')||'').trim(), telefono:(fd.get('tel')||'').trim(),
+    messaggio:(fd.get('msg')||'').trim(), esigenza:kit.map(k => TOOLS.find(t => t.k === k).t).join(', '), preferenza:via, canale:'Modulo contatti del sito', pagina:location.href, ora:new Date().toISOString()};
+  const sig = JSON.stringify([d.nome, d.attivita, d.telefono, d.messaggio, d.esigenza]); if (sig === savedSig) return; savedSig = sig;
+  try { fetch(url, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(d)}); } catch (e) {}
+}
 
 /* --- Avvio --- */
 resetChat();

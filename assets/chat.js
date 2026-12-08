@@ -38,7 +38,7 @@ const SECTORS = ['Centro estetico', 'Parrucchiere o barbiere', 'Solarium', 'Altr
 const root = document.createElement('div');
 root.className = 'jmc';
 root.innerHTML = `
-<button class="jmc-open" type="button" aria-expanded="false" aria-controls="jmcBox"><span class="jmc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="jmc-lbl">Scrivici, rispondiamo sempre</span></button>
+<button class="jmc-open" type="button" aria-expanded="false" aria-controls="jmcBox"><span class="jmc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="jmc-lbl">Scrivici, risposta entro 24 ore</span></button>
 <section class="jmc-box" id="jmcBox" role="dialog" aria-modal="false" aria-labelledby="jmcTitle" hidden>
   <header class="jmc-head">
     <span class="jmc-av" aria-hidden="true">JM</span>
@@ -172,7 +172,7 @@ async function summary(){
   expect = null; input.placeholder = 'Controlla e invia';
   const r = [['Nome', lead.nome], ['Attività', `${lead.attivita} (${lead.settore}), ${lead.citta}`], ['Ti interessa', lead.esigenza], ['Messaggio', lead.messaggio], ['Contatto', `${lead.preferenza}: ${lead.telefono || lead.email}`]].filter(x => x[1]);
   await say('Ecco la tua richiesta:<dl>' + r.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('') + '</dl>');
-  await say('<small>Usiamo questi dati solo per ricontattarti su questa richiesta, mai per altro.</small>', 200);
+  await say('<small>Usiamo questi dati solo per ricontattarti su questa richiesta, mai per altro. <a href="privacy.html" target="_blank" rel="noopener">Informativa privacy</a></small>', 200);
   choices([['Invia la richiesta', send, 'go'], ['Ricomincia', () => { me('Ricomincia'); for (const k in lead) delete lead[k]; startLead(); }]]);
 }
 
