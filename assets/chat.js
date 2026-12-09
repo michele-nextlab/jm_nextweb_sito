@@ -21,7 +21,7 @@ const FAQ = [
   {k:'fate', q:'Cosa fate?', w:/cosa fate|di cosa vi occupate|servizi|cosa offrite|che lavoro/i,
    a:'Siamo Jessica e Michele. Creiamo siti su misura, prenotazioni online, risposte automatiche su WhatsApp e sito, e ti aiutiamo a farti trovare su Google. Lavoriamo soprattutto con centri estetici, parrucchieri e solarium.'},
   {k:'costo', q:'Quanto costa?', w:/cost|prezz|quanto vien|tariff|preventiv|budget|€|euro/i,
-   a:'Dipende da cosa serve alla tua attività, quindi niente pacchetti uguali per tutti. Dopo la consulenza gratuita ricevi un preventivo scritto, con tempi e costi chiari prima di iniziare.'},
+   a:'Dipende da cosa serve alla tua attività: i pacchetti sul sito sono solo punti di partenza. Dopo la consulenza gratuita ricevi un preventivo scritto, con tempi e costi chiari prima di iniziare.'},
   {k:'pren', q:'Prenotazioni online', w:/prenot|appuntament|agenda|calendar/i,
    a:'Le tue clienti prenotano da sole dal telefono, a qualsiasi ora, e ricevono il promemoria. Di solito lo aggiungiamo al sito che hai già, senza rifarlo.'},
   {k:'tempi', q:'In quanto tempo?', w:/quanto tempo|tempi|quando|settiman|giorni/i,
