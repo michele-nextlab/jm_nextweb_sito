@@ -196,7 +196,7 @@ let lastT = performance.now();
 })(lastT);
 
 /* --- Ingresso, apertura e chiusura dei contenuti --- */
-const ENTER_MS = 1500;
+const ENTER_MS = 1950;   // ingresso nella sfera: +30% (prima 1500)
 function enter(then, early){
   if (stage !== 'intro') return;
   stage = 'entering'; body.classList.add('go');
@@ -210,7 +210,7 @@ function toIntro(){
 }
 function openPanel(i){
   // dalla prima pagina: l'icona giusta è già davanti e la scheda parte prima della fine dell'ingresso (in tutto circa 2 secondi)
-  if (stage === 'intro'){ go(i); yaw = yawT; enter(() => openPanel(i), 1100); return; }
+  if (stage === 'intro'){ go(i); yaw = yawT; enter(() => openPanel(i), 1430); return; }
   if (stage !== 'sphere') return;
   if (openIdx === i) return;
   if (openIdx >= 0){ closePanel(true); setTimeout(() => openPanel(i), RM ? 0 : 700); return; }
@@ -338,7 +338,7 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
     {roll:-.5,  fov:70, warp:.6, flash:.3}
   ];
   Object.assign(W3, {
-    enter(){ tween({sc:1}, 750); tween({z:0}, 1450, {delay:100, bump:{fov:28, warp:1}}); tween({}, 500, {delay:880, bump:{flash:.6}}); },
+    enter(){ tween({sc:1}, 975); tween({z:0}, 1885, {delay:130, bump:{fov:28, warp:1}}); tween({}, 650, {delay:1145, bump:{flash:.6}}); },
     toIntro(){ tween({z:150, fwd:0, roll:0, fov:50}, 1900, {bump:{fov:20, warp:.7}}); tween({sc:0}, 900, {delay:1100}); },
     focus(i){ const f = FLOW[i % FLOW.length];
       tween({['f' + i]:1}, 1100, {bump:{warp:(f.warp || 0) * .6, flash:f.flash || 0, scan:f.scan || 0, spin:(f.spin || 0) * .25, fov:(f.fov - 50) * .25}});
