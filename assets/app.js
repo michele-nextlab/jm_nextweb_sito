@@ -247,6 +247,7 @@ addEventListener('keydown', e => {
   if (e.key === 'Escape' && openIdx >= 0) closePanel();
 });
 $('#enter').addEventListener('click', () => enter());
+const swipeBtn = document.getElementById('swipe'); if (swipeBtn) swipeBtn.addEventListener('click', () => enter());
 $('#inizio').addEventListener('click', e => { if (!e.target.closest('a,button')) enter(); });
 back.addEventListener('click', () => closePanel());
 // i link interni (#contatto, #inizio...) aprono il contenuto giusto
