@@ -247,6 +247,7 @@ addEventListener('keydown', e => {
   if (e.key === 'Escape' && openIdx >= 0) closePanel();
 });
 $('#enter').addEventListener('click', () => enter());
+const swipeBtn = document.getElementById('swipe'); if (swipeBtn) swipeBtn.addEventListener('click', () => enter());
 $('#inizio').addEventListener('click', e => { if (!e.target.closest('a,button')) enter(); });
 back.addEventListener('click', () => closePanel());
 // i link interni (#contatto, #inizio...) aprono il contenuto giusto
@@ -655,4 +656,23 @@ resetChat();
 showTool('pren');
 renderKit(false);
 buildMsg();
+})();
+/* Telefono: la foto dei fondatori occupa lo spazio libero sotto i testi,
+   così tra le garanzie e le teste resta sempre lo stesso respiro */
+(function () {
+  var copy = document.querySelector('.i-copy');
+  var fig = document.querySelector('.founders');
+  if (!copy || !fig) return;
+  function fit() {
+    if (innerWidth > 700) { fig.style.height = ''; return; }
+    var bottom = copy.offsetTop + copy.offsetHeight;
+    var gap = innerHeight < 700 ? 18 : 26;
+    var h = (innerHeight - bottom - gap) / 0.95;   // il 5% in alto della foto è aria sopra le teste
+    h = Math.max(innerHeight * 0.3, Math.min(h, innerWidth * 1.12));
+    fig.style.height = Math.round(h) + 'px';
+  }
+  addEventListener('resize', fit);
+  addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
 })();
