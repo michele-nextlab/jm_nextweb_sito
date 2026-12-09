@@ -733,3 +733,13 @@ body.go .l-portal .ring{transition:transform 1.35s cubic-bezier(.7,0,.2,1),opaci
 /* il fumetto della chat non copre la fine delle schede sul telefono; il campo Attività mostra tutto l'esempio */
 @media (max-width:700px){ .st .card,.st .card-wide{padding-bottom:calc(84px + env(safe-area-inset-bottom))} }
 @media (min-width:701px){ .ct-grid .row2{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)} }
+@media (max-width:700px) and (max-height:620px){
+  /* telefoni molto bassi (es. iPhone SE con le barre del browser) */
+  .i-copy{top:52px}
+  .eyebrow{margin-bottom:8px}
+  .intro h1{font-size:clamp(26px,7.4vw,32px)}
+  .i-lead{margin-top:8px;font-size:14px}
+  .i-cta{margin-top:12px;gap:8px}
+  .i-cta .btn,.enter{min-height:42px;font-size:14px}
+  .trust{margin-top:10px;font-size:12.5px}
+}
