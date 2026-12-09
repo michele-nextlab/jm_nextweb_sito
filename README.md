@@ -8,4 +8,4 @@ Sito statico a pagina unica (HTML, CSS e JavaScript), pronto per Vercel.
 - `assets/foto/` foto dei fondatori (`fondatori-cut.webp`: scontornata e illuminata per la scena della prima pagina)
 - `vercel.json` reindirizza le vecchie pagine alle sezioni della pagina unica
 
-La richiesta di consulenza parte già compilata su WhatsApp o per email: non serve un servizio di invio.
+Chat e modulo salvano le richieste nel foglio "Contatti e trattative" con uno script Google (indirizzo in `data-endpoint` di `index.html`); poi il cliente invia il messaggio su WhatsApp o per email. `robots.txt` e `sitemap.xml` servono a Google (Search Console).
