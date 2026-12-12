@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prova gli strumenti | JM NextWeb</title>
+<meta name="description" content="Prova dal vivo gli strumenti che JM NextWeb costruisce per le attività su appuntamento: prenotazione online con promemoria, richiamo dei clienti, tessera digitale dei pacchetti e buoni regalo.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<meta name="theme-color" content="#020817">
+<link rel="canonical" href="https://jmnextweb.it/demo/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="JM NextWeb">
+<meta property="og:title" content="Prova gli strumenti di JM NextWeb">
+<meta property="og:description" content="Prenotazioni, promemoria, richiamo clienti, tessere e buoni regalo: provali dal telefono, senza registrarti.">
+<meta property="og:url" content="https://jmnextweb.it/demo/">
+<meta property="og:image" content="https://jmnextweb.it/assets/foto/jessica-michele-fondatori.jpg">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/demo.css?v=20261211a">
+</head>
+<body>
+<a class="skip" href="#trova">Vai al quiz</a>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="JM NextWeb, torna al sito"><img src="/assets/logo.webp" alt="" width="40" height="40"><span>JM NextWeb</span></a>
+  <a class="btn btn-sm" href="/#contatto">Consulenza gratuita</a>
+</header>
+
+<main>
+<section class="hero wrap" aria-labelledby="h1">
+  <p class="eyebrow"><span></span>Laboratorio JM NextWeb</p>
+  <h1 id="h1">Prova gli strumenti che costruiamo.</h1>
+  <p class="lead">Non ti raccontiamo cosa facciamo: te lo facciamo provare. Qui sotto trovi versioni dimostrative, su un salone di esempio, degli strumenti che creiamo su misura per ogni attività.</p>
+  <p class="note">Dati di esempio: niente di quello che scrivi viene salvato o inviato.</p>
+</section>
+
+<!-- QUIZ -->
+<section class="wrap block" id="trova" aria-labelledby="h-trova">
+  <div class="panel quiz">
+    <h2 id="h-trova">Trova la soluzione per te</h2>
+    <p class="sub">Due tocchi e ti diciamo da quale strumento partire.</p>
+    <fieldset>
+      <legend><b>1</b> Che attività hai?</legend>
+      <div class="chips" id="qBiz">
+        <button type="button" data-v="parrucchiere">Parrucchiere</button>
+        <button type="button" data-v="estetica">Centro estetico</button>
+        <button type="button" data-v="solarium">Solarium</button>
+        <button type="button" data-v="appuntamento">Altra attività su appuntamento</button>
+        <button type="button" data-v="negozio">Negozio o ristorante</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><b>2</b> Cosa ti fa perdere più tempo o clienti?</legend>
+      <div class="chips" id="qPb">
+        <button type="button" data-v="telefono">Passo la giornata al telefono per fissare appuntamenti</button>
+        <button type="button" data-v="noshow">Clienti che non si presentano</button>
+        <button type="button" data-v="tornano">Clienti che spariscono e non tornano</button>
+        <button type="button" data-v="carta">Tessere e pacchetti su carta</button>
+        <button type="button" data-v="regali">Vorrei vendere buoni regalo</button>
+      </div>
+    </fieldset>
+    <div class="answer" id="qAns" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="wrap block" aria-labelledby="h-demo">
+  <h2 id="h-demo">Le demo</h2>
+  <div class="tabs" role="tablist" aria-label="Scegli la demo">
+    <button type="button" role="tab" id="t-pren" aria-controls="d-pren" aria-selected="true">Prenotazione e promemoria</button>
+    <button type="button" role="tab" id="t-rich" aria-controls="d-rich" aria-selected="false" tabindex="-1">Richiamo clienti</button>
+    <button type="button" role="tab" id="t-tess" aria-controls="d-tess" aria-selected="false" tabindex="-1">Tessera pacchetti</button>
+    <button type="button" role="tab" id="t-buono" aria-controls="d-buono" aria-selected="false" tabindex="-1">Buono regalo</button>
+  </div>
+
+  <!-- 1 PRENOTAZIONE -->
+  <article class="demo" role="tabpanel" id="d-pren" aria-labelledby="t-pren">
+    <div class="why">
+      <h3>Prenotazione online con promemoria</h3>
+      <dl>
+        <dt>Il problema</dt><dd>Il telefono squilla mentre lavori, i messaggi arrivano alle 23 e qualcuno non si presenta.</dd>
+        <dt>Cosa fa</dt><dd>Il cliente prenota da solo dal tuo sito o da Google. Il giorno prima riceve un promemoria su WhatsApp con un tasto per disdire, così il posto si libera in tempo.</dd>
+        <dt>Cosa ottieni</dt><dd>Agenda piena senza telefonate e nessuna commissione sui clienti, a differenza dei portali di prenotazione.</dd>
+      </dl>
+      <a class="btn btn-ghost want" href="/#contatto" data-kit="pren">Lo voglio per la mia attività</a>
+    </div>
+    <div class="stage">
+      <div class="seg" role="group" aria-label="Cambia vista">
+        <button type="button" data-view="cli" aria-pressed="true">Vista cliente</button>
+        <button type="button" data-view="tit" aria-pressed="false">Vista titolare</button>
+      </div>
+      <div class="device" id="pDev">
+        <div class="app-bar"><b>Salone Aurora</b><small>salone di esempio</small></div>
+        <div class="view" id="pCli">
+          <p class="lbl">Servizio</p>
+          <div class="opts" id="pSvc"></div>
+          <p class="lbl">Giorno</p>
+          <div class="opts days" id="pDay"></div>
+          <p class="lbl">Ora</p>
+          <div class="opts slots" id="pSlot"></div>
+          <label class="lbl" for="pName">Il tuo nome</label>
+          <input id="pName" class="inp" placeholder="Es. Giulia" maxlength="24" autocomplete="off">
+          <button type="button" class="btn full" id="pGo" disabled>Prenota</button>
+          <p class="err" id="pErr" role="alert"></p>
+        </div>
+        <div class="view" id="pOk" hidden>
+          <div class="okmark" aria-hidden="true">✓</div>
+          <p class="ok-t" id="pOkT"></p>
+          <p class="lbl">Il giorno prima riceverai:</p>
+          <div class="wa"><p id="pWa"></p><span class="wa-btns"><i>Confermo</i><i>Devo disdire</i></span></div>
+          <button type="button" class="btn btn-ghost full" id="pAgain">Prova un'altra prenotazione</button>
+        </div>
+        <div class="view" id="pTit" hidden>
+          <p class="lbl" id="pAgT">Agenda di oggi</p>
+          <ol class="agenda" id="pAg"></ol>
+          <p class="hint">Le prenotazioni nuove compaiono qui da sole, con il promemoria già programmato.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2 RICHIAMO -->
+  <article class="demo" role="tabpanel" id="d-rich" aria-labelledby="t-rich" hidden>
+    <div class="why">
+      <h3>Richiamo automatico “è ora di tornare”</h3>
+      <dl>
+        <dt>Il problema</dt><dd>Una cliente fa la tinta ogni 6 settimane. Se nessuno la cerca alla settimana 7, spesso prova un altro salone.</dd>
+        <dt>Cosa fa</dt><dd>Lo strumento conosce il ritmo di ogni servizio e ti mostra chi è da richiamare oggi, con il messaggio già scritto e il link per prenotare.</dd>
+        <dt>Cosa ottieni</dt><dd>Clienti che tornano con regolarità, senza dover ricordare tutto a memoria.</dd>
+      </dl>
+      <a class="btn btn-ghost want" href="/#contatto" data-kit="auto">Lo voglio per la mia attività</a>
+    </div>
+    <div class="stage">
+      <div class="device wide">
+        <div class="app-bar"><b>Da richiamare oggi</b><small id="rCount"></small></div>
+        <ul class="rlist" id="rList"></ul>
+        <div class="wa" id="rMsg" hidden><p id="rTxt"></p><span class="wa-btns"><i>Invia su WhatsApp</i></span></div>
+        <p class="tally" id="rTally" aria-live="polite"></p>
+      </div>
+    </div>
+  </article>
+
+  <!-- 3 TESSERA -->
+  <article class="demo" role="tabpanel" id="d-tess" aria-labelledby="t-tess" hidden>
+    <div class="why">
+      <h3>Tessera digitale per pacchetti e abbonamenti</h3>
+      <dl>
+        <dt>Il problema</dt><dd>Tessere da 10 lampade o pacchetti di trattamenti su cartoncino: si perdono, si rovinano e nascono discussioni sul conto.</dd>
+        <dt>Cosa fa</dt><dd>La tessera vive nel telefono del cliente. Tu inquadri il codice e segni la seduta: il cliente vede subito quante gliene restano e, alla fine, riceve l'invito a rinnovare.</dd>
+        <dt>Cosa ottieni</dt><dd>Pacchetti venduti in anticipo, conti sempre chiari e un motivo in più per tornare.</dd>
+      </dl>
+      <a class="btn btn-ghost want" href="/#contatto">Lo voglio per la mia attività</a>
+    </div>
+    <div class="stage">
+      <div class="device">
+        <div class="app-bar"><b>La mia tessera</b><small>Salone Aurora</small></div>
+        <div class="card10">
+          <div class="c-top"><span><b>Pacchetto 10 pieghe</b><small>Intestata a: Sara B.</small></span><svg class="qr" id="tQr" viewBox="0 0 21 21" role="img" aria-label="Codice di esempio da inquadrare"></svg></div>
+          <ol class="dots10" id="tDots" aria-label="Sedute del pacchetto"></ol>
+          <p class="left" id="tLeft" aria-live="polite"></p>
+        </div>
+        <button type="button" class="btn full" id="tUse">Segna una seduta <small>(lo fa il salone)</small></button>
+        <button type="button" class="btn btn-ghost full" id="tReset" hidden>Rinnova il pacchetto</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- 4 BUONO -->
+  <article class="demo" role="tabpanel" id="d-buono" aria-labelledby="t-buono" hidden>
+    <div class="why">
+      <h3>Buoni regalo digitali</h3>
+      <dl>
+        <dt>Il problema</dt><dd>A Natale, a San Valentino e per la festa della mamma i clienti vorrebbero regalarti, ma il buono si compra solo passando in negozio.</dd>
+        <dt>Cosa fa</dt><dd>Il cliente sceglie il regalo dal tuo sito, scrive la dedica e il buono arriva via WhatsApp o email con un codice unico, che segni come usato al momento del trattamento.</dd>
+        <dt>Cosa ottieni</dt><dd>Vendite anche quando sei chiuso e clienti nuovi che arrivano già con il regalo in mano.</dd>
+      </dl>
+      <a class="btn btn-ghost want" href="/#contatto">Lo voglio per la mia attività</a>
+    </div>
+    <div class="stage">
+      <div class="gift-form">
+        <p class="lbl">Cosa regali</p>
+        <div class="opts" id="gWhat"></div>
+        <div class="row2">
+          <label class="lbl">Da<input id="gFrom" class="inp" placeholder="Marco" maxlength="20" autocomplete="off"></label>
+          <label class="lbl">Per<input id="gTo" class="inp" placeholder="Laura" maxlength="20" autocomplete="off"></label>
+        </div>
+        <label class="lbl">Dedica<input id="gMsg" class="inp" placeholder="Buon Natale, coccolati un po'!" maxlength="60" autocomplete="off"></label>
+        <p class="lbl">Stile</p>
+        <div class="opts" id="gTheme">
+          <button type="button" data-t="natale" aria-pressed="true">Natale</button>
+          <button type="button" data-t="elegante" aria-pressed="false">Elegante</button>
+          <button type="button" data-t="compleanno" aria-pressed="false">Compleanno</button>
+        </div>
+      </div>
+      <div class="voucher natale" id="gCard" aria-live="polite">
+        <span class="v-brand">Salone Aurora · buono regalo</span>
+        <b class="v-what" id="gW"></b>
+        <p class="v-msg" id="gM"></p>
+        <p class="v-who" id="gWho"></p>
+        <span class="v-code">Codice <b id="gCode"></b></span>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="wrap block end" aria-labelledby="h-end">
+  <div class="panel">
+    <h2 id="h-end">Lo costruiamo sulla tua attività.</h2>
+    <p class="sub">Ogni strumento si adatta a nome, colori, servizi e orari della tua attività, e funziona anche sul sito che hai già. In 30 minuti di consulenza gratuita capiamo da quale partire.</p>
+    <a class="btn" href="/#contatto">Prenota la consulenza gratuita</a>
+  </div>
+  <p class="foot">JM NextWeb · Web agency per le province di Brescia e Bergamo · <em>Il tuo valore, la nostra missione.</em> · <a href="/privacy.html">Privacy e cookie</a></p>
+</section>
+</main>
+
+<script src="/assets/demo.js?v=20261211a" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

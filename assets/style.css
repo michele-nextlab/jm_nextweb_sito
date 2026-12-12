@@ -760,3 +760,4 @@ body.go .trust{transition:opacity .52s}
 @keyframes swipeUp{0%,100%{translate:0 4px;opacity:.6}50%{translate:0 -3px;opacity:1}}
 /* tra 421 e 700 px il pulsante della chat mostra la scritta: l'invito va a destra per non sovrapporsi */
 @media (min-width:421px) and (max-width:700px){ .swipe{bottom:calc(74px + env(safe-area-inset-bottom))} }
+.demo-link{margin-top:10px;font-size:16px}

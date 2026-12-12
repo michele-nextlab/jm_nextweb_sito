@@ -258,6 +258,8 @@ document.addEventListener('click', e => {
   const i = STS.findIndex(s => s.id === id); if (i < 0) return;
   e.preventDefault(); openPanel(i);
 });
+// arrivo da un'altra pagina (es. /demo/) con #contatto, #strumenti...: si apre la scheda giusta
+addEventListener('load', () => { const i = STS.findIndex(s => '#' + s.id === location.hash); if (i >= 0) setTimeout(() => openPanel(i), 300); });
 // tocco fuori dal contenuto: si torna nella sfera
 STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) closePanel(); }));
 
