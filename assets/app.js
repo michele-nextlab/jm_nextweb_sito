@@ -101,7 +101,7 @@ if (FINE && !RM){
 // prima pagina: gli strati si spostano col mouse (o piano da soli sul telefono) e la polvere di luce galleggia
 (function(){
   const intro = $('#inizio'), cv = $('#dust'), g = cv.getContext('2d');
-  let px = 0, py = 0, tx = 0, ty = 0, W = 0, H = 0, dpr = 1, parts = [];
+  let px = 0, py = 0, tx = 0, ty = 0, W = 0, H = 0, dpr = 1, parts = [], sparks = [], nextSpark = 2, last = 0;
   function size(){ dpr = Math.min(devicePixelRatio || 1, 1.5); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
     const n = Math.round(Math.min(160, W * H / 12000));
     parts = Array.from({length:n}, () => ({x:Math.random(), y:Math.random(), z:.2 + Math.random() * .8, s:Math.random() * Math.PI * 2})); }
@@ -122,6 +122,24 @@ if (FINE && !RM){
       g.fillStyle = `rgba(${p.z > .8 ? '220,248,255' : '120,215,255'},${a.toFixed(3)})`;
       g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill();
       if (p.z > .85){ g.fillStyle = `rgba(63,212,255,${(a * .15).toFixed(3)})`; g.beginPath(); g.arc(x, y, r * 5, 0, 6.283); g.fill(); }
+    }
+    // scintille azzurre: ogni tanto una attraversa lo sfondo in diagonale, come lungo la X
+    if (!RM){
+      const dt = Math.min(.05, last ? t - last : 0); last = t;
+      if (t > nextSpark && sparks.length < 2){
+        nextSpark = t + 3 + Math.random() * 4;
+        const sx = Math.random() < .5 ? -1 : 1, sy = Math.random() < .5 ? -1 : 1, v = .16 + Math.random() * .1;
+        sparks.push({x:.25 + Math.random() * .6, y:.15 + Math.random() * .6, vx:sx * v, vy:sy * v * W / H * .62, b:t, l:1.6 + Math.random() * .8});
+      }
+      sparks = sparks.filter(k => t - k.b < k.l);
+      for (const k of sparks){
+        k.x += k.vx * dt; k.y += k.vy * dt;
+        const a = Math.sin((t - k.b) / k.l * Math.PI), hx = k.x * W, hy = k.y * H, ex = hx - k.vx * W * .35, ey = hy - k.vy * H * .35;
+        const gr = g.createLinearGradient(ex, ey, hx, hy); gr.addColorStop(0, 'rgba(63,212,255,0)'); gr.addColorStop(1, `rgba(200,244,255,${(.9 * a).toFixed(3)})`);
+        g.strokeStyle = gr; g.lineWidth = 1.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(ex, ey); g.lineTo(hx, hy); g.stroke();
+        g.fillStyle = `rgba(63,212,255,${(.25 * a).toFixed(3)})`; g.beginPath(); g.arc(hx, hy, 7, 0, 6.283); g.fill();
+        g.fillStyle = `rgba(235,251,255,${a.toFixed(3)})`; g.beginPath(); g.arc(hx, hy, 1.8, 0, 6.283); g.fill();
+      }
     }
   })(performance.now());
 })();
@@ -667,7 +685,8 @@ buildMsg();
     if (innerWidth > 700) { fig.style.height = ''; return; }
     var bottom = copy.offsetTop + copy.offsetHeight;
     var gap = innerHeight < 700 ? 18 : 26;
-    var h = (innerHeight - bottom - gap) / 0.95;   // il 5% in alto della foto è aria sopra le teste
+    var lift = parseFloat(getComputedStyle(fig).bottom) || 0;   // spazio sotto la foto per il logo
+    var h = (innerHeight - bottom - gap - lift) / 0.95;   // il 5% in alto della foto è aria sopra le teste
     h = Math.max(innerHeight * 0.3, Math.min(h, innerWidth * 1.12));
     fig.style.height = Math.round(h) + 'px';
   }
