@@ -1,0 +1,23 @@
+---
+// Header con menu: sulla home i link #noi/#contatto aprono le schede; nelle altre pagine portano alla home
+const { home = false } = Astro.props;
+const h = home ? '' : '/';
+const links = [
+  { href: '/servizi/', label: 'Servizi' },
+  { href: '/settori/', label: 'Settori' },
+  { href: '/lavori/', label: 'Lavori' },
+  { href: `${h}#metodo`, label: 'Come lavoriamo' },
+  { href: `${h}#noi`, label: 'Chi siamo' },
+  { href: `${h}#contatto`, label: 'Contatti' }
+];
+---
+<header class="top" id="top">
+  <a class="brand" href={home ? '#inizio' : '/'} aria-label="JM NextWeb, torna alla prima pagina"><img src="/assets/logo.webp" alt="" width="40" height="40"><span>JM NextWeb</span></a>
+  <nav class="menu" id="menu" aria-label="Menu principale">
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuList"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    <ul id="menuList">
+      {links.map(l => <li><a href={l.href} aria-current={Astro.url.pathname === l.href ? 'page' : undefined}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+  <a class="btn btn-sm" href={`${h}#contatto`}>Consulenza gratuita</a>
+</header>

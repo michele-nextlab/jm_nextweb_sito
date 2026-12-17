@@ -696,6 +696,8 @@ if (HAS3D){
   EV.forEach(n => addEventListener(n, boot, {passive:true}));
   addEventListener('load', () => setTimeout(boot, 3500));
 }
+// arrivo da un'altra pagina con /#noi, /#contatto...: si apre la scheda giusta
+{ const hi = STS.findIndex(st => st.id === location.hash.slice(1)); if (hi >= 0) setTimeout(() => openPanel(hi), RM ? 0 : 500); }
 resetChat();
 showTool('pren');
 renderKit(false);

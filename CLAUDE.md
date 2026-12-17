@@ -13,28 +13,31 @@ Il sito ha un solo obiettivo commerciale: portare richieste di **consulenza grat
 
 ## Stack
 
-- HTML statico a pagina unica + CSS + JavaScript, senza build e senza npm.
-- three.js r128 in `assets/vendor/three.min.js` (licenza MIT) per la sfera 3D e il sistema solare degli strumenti.
+- Astro (sito statico, `npm run build` crea `dist/`). La home è `src/pages/index.astro`: è l'HTML di prima, con la sfera 3D gestita da `public/assets/app.js`.
+- Pagine interne (servizi, settori, città, lavori) leggere, senza 3D, generate dai testi in `src/data/pages.ts`.
+- three.js r128 in `public/assets/vendor/three.min.js` (licenza MIT), scaricato da app.js solo al primo gesto.
 - Hosting Vercel, progetto `jm_nextweb_sito` (team jm-nextweb), deploy automatico da GitHub.
 - Statistiche: Vercel Web Analytics (senza cookie).
 - Richieste (chat e modulo) salvate nel foglio Google "Contatti e trattative" tramite uno script Google (indirizzo in `data-endpoint` dello script chat in `index.html`).
 
-Nota: lo standard dell'agenzia prevede Astro per i siti con effetti speciali. Il passaggio ad Astro è in roadmap; finché non è approvato si resta su HTML statico.
 
 ## File
 
 ```
-index.html            tutto il sito: intro, sfera, 8 schede, schema.org, meta
-privacy.html          informativa privacy e cookie (noindex)
-assets/style.css      stile del sito (colori in :root)
-assets/app.js         sfera 3D, schede, giornata a carte, metodo, kit strumenti, chat demo, calcolatore, modulo
-assets/chat.js/.css   chat automatica che raccoglie le richieste
-assets/fonts/         Unbounded (titoli) e Instrument Sans (testi), woff2 in locale
-assets/foto/          foto dei fondatori (fondatori-cut.webp = hero; jessica-michele-chi-siamo*.webp = Chi siamo)
-assets/icone/         icone 3D delle schede (nome file = id della scheda)
-assets/vendor/        three.js
-vercel.json           redirect delle vecchie pagine e cache degli asset
-robots.txt, sitemap.xml, googlede435a484b4b81b7.html (verifica Search Console)
+src/pages/index.astro        home: intro, sfera, 8 schede, schema.org, meta
+src/pages/servizi/, settori/, [city].astro, lavori/   pagine interne
+src/pages/sitemap.xml.ts     sitemap generata a ogni build (aggiungi lì le pagine nuove fuori da pages.ts)
+src/data/business.ts         dati dell'agenzia (telefoni, email, WhatsApp, P.IVA): un solo posto
+src/data/pages.ts            testi di servizi, settori e città
+src/data/schema.ts           schema.org delle pagine interne
+src/layouts/Page.astro       layout pagine interne; src/components/ Header, Footer, Content, Hub
+public/assets/style.css      stile della home; public/assets/pages.css stile pagine interne
+public/assets/app.js         sfera 3D, schede, demo, calcolatore, modulo (home)
+public/assets/chat.js/.css   chat che raccoglie le richieste (tutte le pagine)
+public/assets/menu.js        menu delle pagine interne
+public/assets/lavori/        immagini delle demo (attività di esempio, non clienti)
+public/llms.txt, robots.txt, privacy.html
+vercel.json                  build Astro, intestazioni di sicurezza (CSP), cache, redirect
 ```
 
 ## Architettura
@@ -58,9 +61,11 @@ robots.txt, sitemap.xml, googlede435a484b4b81b7.html (verifica Search Console)
 - Segui le skill `agency-code-standards` (codice) e `local-seo-launch-checklist` (prima di pubblicare).
 - Testi visibili in italiano; nomi di file e classi brevi, come quelli esistenti.
 - Immagini: WebP qualità 80-85, `width`/`height` sempre, `alt` in italiano, `loading="lazy"` fuori dalla prima schermata, `srcset` per le foto importanti. Foto solo dagli originali.
-- Dopo ogni modifica a CSS o JS aggiorna il `?v=` del file in `index.html` (es. `style.css?v=20261216a`), altrimenti la cache di 7 giorni mostra la versione vecchia.
+- Dopo ogni modifica a CSS o JS aggiorna il `?v=` del file in `src/pages/index.astro` o `src/layouts/Page.astro` (es. `style.css?v=20261216a`), altrimenti la cache di 7 giorni mostra la versione vecchia.
 - Quando aggiungi o cambi contenuti aggiorna `lastmod` in `sitemap.xml`.
-- Dati dell'agenzia (telefoni, email, WhatsApp) oggi sono ripetuti in index.html, app.js e chat.js: se cambiano, cambiali ovunque (`grep` sul numero).
+- Dati dell'agenzia: in `src/data/business.ts`; per la home sono ancora anche in index.astro, app.js e chat.js (`grep` sul numero).
+- Content-Security-Policy in vercel.json: un servizio esterno nuovo (script, font, API) va aggiunto lì, altrimenti viene bloccato.
+- Niente clienti, recensioni, numeri o prezzi inventati: le demo vanno sempre dichiarate come demo.
 - Testi inseriti dagli utenti: sempre attraverso `esc()` o `textContent`, mai direttamente in `innerHTML`.
 - Rispetta `prefers-reduced-motion` (costante `RM` in JS).
 - Nessuna chiave o password nel codice.
@@ -76,7 +81,7 @@ robots.txt, sitemap.xml, googlede435a484b4b81b7.html (verifica Search Console)
 
 ## Verifica e pubblicazione
 
-1. Prova in locale: `python3 -m http.server` nella cartella e Playwright (Chromium già installato) su computer 1440 px e telefono 390 px. Controlla console senza errori, intro, ingresso nella sfera, apertura di ogni scheda, modulo e chat.
+1. Prova in locale: `npm install`, `npm run build`, poi `python3 -m http.server` dentro `dist/` e Playwright (Chromium già installato) su computer 1440 px e telefono 390 px. Controlla console senza errori, intro, ingresso nella sfera, apertura di ogni scheda, modulo e chat.
 2. Lighthouse (`npx lighthouse`) mobile e desktop: obiettivo 90+ (in locale i numeri sono indicativi).
 3. Push del ramo: Vercel crea un'anteprima. Controllala (dal container usa il connettore Vercel `web_fetch_vercel_url`, il dominio non è raggiungibile direttamente).
 4. Controllo finale con la skill `agency-controllo-qualita`.

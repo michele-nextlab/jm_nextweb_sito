@@ -1,0 +1,12 @@
+---
+import Page from '../layouts/Page.astro';
+import Content from '../components/Content.astro';
+import { CITTA } from '../data/pages';
+import { pageSchema } from '../data/schema';
+export function getStaticPaths(){ return CITTA.map(page => ({ params: { city: page.slug }, props: { page } })); }
+const { page } = Astro.props;
+const path = `/${page.slug}/`;
+---
+<Page title={page.title} description={page.description} schema={pageSchema(page, path)} crumbs={[{ name: page.kicker, href: path }]}>
+  <Content page={page} />
+</Page>

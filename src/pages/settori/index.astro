@@ -1,0 +1,11 @@
+---
+import Page from '../../layouts/Page.astro';
+import Hub from '../../components/Hub.astro';
+import { SETTORI, HUB_SETTORI } from '../../data/pages';
+const items = SETTORI.map(s => ({ href: `/settori/${s.slug}/`, label: HUB_SETTORI.find(h => h.href === `/settori/${s.slug}/`).label, text: s.lead }));
+const t = 'Settori: parrucchieri, centri estetici e professionisti | JM NextWeb';
+const d = 'Soluzioni digitali pensate per parrucchieri, barbieri, centri estetici, beauty salon e professionisti delle province di Bergamo e Brescia.';
+---
+<Page title={t} description={d} schema={[{ '@type': 'CollectionPage', name: t, description: d, url: 'https://jmnextweb.it/settori/' }]} crumbs={[{ name: 'Settori', href: '/settori/' }]}>
+  <Hub kicker="Settori" h1="Pensato per il tuo lavoro" lead="Ogni attività ha giornate diverse. Partiamo da come lavori tu e scegliamo solo gli strumenti che ti servono." items={items} />
+</Page>

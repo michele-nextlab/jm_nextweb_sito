@@ -1,0 +1,19 @@
+---
+// Pagina indice (Servizi o Settori): schede che portano alle pagine
+const { kicker, h1, lead, items } = Astro.props;
+---
+<article class="pg">
+  <header class="pg-hero">
+    <p class="kicker">{kicker}</p>
+    <h1>{h1}</h1>
+    <p class="lead">{lead}</p>
+  </header>
+  <ul class="hub">
+    {items.map(i => <li><a href={i.href}><b>{i.label}</b><span>{i.text}</span><em>Scopri di più</em></a></li>)}
+  </ul>
+  <section class="pg-cta">
+    <h2>Non sai da dove partire?</h2>
+    <p>Nella consulenza gratuita di 30 minuti capiamo insieme cosa ti fa perdere tempo e clienti, e da cosa conviene iniziare.</p>
+    <div class="cta-row"><a class="btn" href="/#contatto">Prenota la consulenza gratuita</a></div>
+  </section>
+</article>

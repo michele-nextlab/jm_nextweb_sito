@@ -1,0 +1,39 @@
+---
+// Corpo di una pagina servizio, settore o città, dai testi in src/data/pages.ts
+import { BIZ, waLink } from '../data/business';
+const { page } = Astro.props;
+---
+<article class="pg">
+  <header class="pg-hero">
+    <p class="kicker">{page.kicker}</p>
+    <h1>{page.h1}</h1>
+    <p class="lead">{page.lead}</p>
+    <div class="cta-row">
+      <a class="btn" href={waLink(page.wa)} target="_blank" rel="noopener">Consulenza gratuita su WhatsApp</a>
+      <a class="btn btn-ghost" href={`tel:${BIZ.phones[0].tel}`}>Chiama {BIZ.phones[0].show}</a>
+    </div>
+  </header>
+  {page.sections.map(s => (
+    <section class="pg-sec">
+      <h2>{s.h2}</h2>
+      {s.p && s.p.map(t => <p>{t}</p>)}
+      {s.list && <ul class="ticks">{s.list.map(t => <li>{t}</li>)}</ul>}
+    </section>
+  ))}
+  <section class="pg-sec">
+    <h2>Domande frequenti</h2>
+    <div class="faq-list">{page.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </section>
+  <section class="pg-cta">
+    <h2>Parliamo della tua attività</h2>
+    <p>Consulenza gratuita di 30 minuti, senza impegno. Ti ricontattiamo entro 24 ore lavorative.</p>
+    <div class="cta-row">
+      <a class="btn" href={waLink(page.wa)} target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+      <a class="btn btn-ghost" href="/#contatto">Compila il modulo</a>
+    </div>
+  </section>
+  <nav class="pg-rel" aria-label="Pagine collegate">
+    <h2>Potrebbe interessarti</h2>
+    <ul>{page.related.map(r => <li><a href={r.href}>{r.label}</a></li>)}</ul>
+  </nav>
+</article>

@@ -1,19 +1,23 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "cleanUrls": false,
   "redirects": [
     {
       "source": "/prenotazioni-online.html",
-      "destination": "/#strumenti",
+      "destination": "/servizi/prenotazioni-online/",
       "permanent": true
     },
     {
       "source": "/automazioni.html",
-      "destination": "/#strumenti",
+      "destination": "/servizi/assistenti-ai/",
       "permanent": true
     },
     {
       "source": "/siti-vetrina.html",
-      "destination": "/#attivita",
+      "destination": "/servizi/siti-web/",
       "permanent": true
     },
     {
@@ -28,7 +32,7 @@
     },
     {
       "source": "/demo.html",
-      "destination": "/#attivita",
+      "destination": "/lavori/",
       "permanent": true
     },
     {

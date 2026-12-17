@@ -1,0 +1,11 @@
+---
+import Page from '../../layouts/Page.astro';
+import Hub from '../../components/Hub.astro';
+import { SERVIZI } from '../../data/pages';
+const items = SERVIZI.map(s => ({ href: `/servizi/${s.slug}/`, label: s.service, text: s.lead }));
+const t = 'Servizi: siti web, e-commerce, prenotazioni online e AI | JM NextWeb';
+const d = 'Tutti i servizi di JM NextWeb per piccole imprese di Bergamo e Brescia: siti web su misura, e-commerce, prenotazioni online, assistenti AI e automazioni.';
+---
+<Page title={t} description={d} schema={[{ '@type': 'CollectionPage', name: t, description: d, url: 'https://jmnextweb.it/servizi/' }]} crumbs={[{ name: 'Servizi', href: '/servizi/' }]}>
+  <Hub kicker="Servizi" h1="Cosa facciamo per la tua attività" lead="Strumenti digitali semplici, costruiti su misura, per farti trovare, far prenotare i clienti da soli e risparmiare tempo ogni giorno." items={items} />
+</Page>

@@ -1,0 +1,23 @@
+# JM NextWeb
+
+> Agenzia digitale di Jessica Castellano e Michele Peroni. Realizza siti web su misura, e-commerce, prenotazioni online, assistenti AI e automazioni per parrucchieri, centri estetici, professionisti e piccole imprese nelle province di Bergamo e Brescia (Lombardia, Italia). Primo passo: consulenza gratuita di 30 minuti.
+
+## Servizi
+- [Siti web su misura](https://jmnextweb.it/servizi/siti-web/): siti veloci da telefono, pensati per Google e per le ricerche locali
+- [E-commerce](https://jmnextweb.it/servizi/e-commerce/): negozi online, pacchetti e buoni regalo
+- [Prenotazioni online](https://jmnextweb.it/servizi/prenotazioni-online/): senza commissioni, con promemoria automatici
+- [Assistenti AI e automazioni](https://jmnextweb.it/servizi/assistenti-ai/): risposte ai clienti anche fuori orario
+
+## Settori
+- [Parrucchieri e barbieri](https://jmnextweb.it/settori/parrucchieri/)
+- [Centri estetici e beauty salon](https://jmnextweb.it/settori/centri-estetici/)
+- [Professionisti e studi](https://jmnextweb.it/settori/professionisti/)
+
+## Zone
+- [Bergamo e provincia](https://jmnextweb.it/web-agency-bergamo/)
+- [Brescia e provincia](https://jmnextweb.it/web-agency-brescia/)
+
+## Contatti
+- Email: info.jmnextweb@gmail.com
+- Telefono: +39 338 442 4011 (Michele), +39 393 089 7204 (Jessica)
+- WhatsApp: https://wa.me/393384424011

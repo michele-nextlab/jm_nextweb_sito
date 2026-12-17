@@ -1,0 +1,20 @@
+---
+import { BIZ } from '../data/business';
+import { HUB_SERVIZI, HUB_SETTORI } from '../data/pages';
+---
+<footer class="pfoot">
+  <div class="pfoot-in">
+    <div>
+      <a class="brand" href="/" aria-label="JM NextWeb, vai alla home"><img src="/assets/logo.webp" alt="" width="40" height="40" loading="lazy"><span>JM NextWeb</span></a>
+      <p>Web agency per le {BIZ.areas}.<br><em>{BIZ.slogan}</em></p>
+      <ul class="pfoot-ct">
+        <li><a href={`mailto:${BIZ.email}`}>{BIZ.email}</a></li>
+        {BIZ.phones.map(p => <li><a href={`tel:${p.tel}`}>{p.show}</a> {p.label}</li>)}
+      </ul>
+    </div>
+    <nav aria-label="Servizi"><h2>Servizi</h2><ul>{HUB_SERVIZI.map(l => <li><a href={l.href}>{l.label}</a></li>)}</ul></nav>
+    <nav aria-label="Settori"><h2>Settori</h2><ul>{HUB_SETTORI.map(l => <li><a href={l.href}>{l.label}</a></li>)}</ul></nav>
+    <nav aria-label="Zone"><h2>Zone</h2><ul><li><a href="/web-agency-bergamo/">Bergamo e provincia</a></li><li><a href="/web-agency-brescia/">Brescia e provincia</a></li><li><a href="/lavori/">Lavori</a></li></ul></nav>
+  </div>
+  <p class="pfoot-legal">© 2026 {BIZ.name}{BIZ.piva && ` · P.IVA ${BIZ.piva}`} · <a href="/privacy.html">Privacy e cookie</a></p>
+</footer>

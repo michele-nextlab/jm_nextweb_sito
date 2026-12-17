@@ -1,3 +1,7 @@
+---
+// Home: stessa pagina di prima (sfera 3D), ora dentro Astro. Il codice della sfera resta in public/assets/app.js
+import Header from '../components/Header.astro';
+---
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -5,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>JM NextWeb | Siti web, prenotazioni online e AI a Bergamo e Brescia</title>
 <meta name="description" content="Siti web su misura, e-commerce, prenotazioni online e assistenti AI per parrucchieri, centri estetici e piccole imprese a Bergamo e Brescia. Consulenza gratuita.">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
 <meta name="theme-color" content="#020817">
 <meta property="og:title" content="JM NextWeb | Siti web, prenotazioni online e AI a Bergamo e Brescia">
 <meta property="og:description" content="Siti, e-commerce, prenotazioni online e AI su misura per parrucchieri, centri estetici e piccole imprese a Bergamo e Brescia.">
@@ -19,7 +23,7 @@
 <meta property="og:image:width" content="1254">
 <meta property="og:image:height" content="1254">
 <meta property="og:image:alt" content="Jessica e Michele, fondatori di JM NextWeb">
-<script type="application/ld+json">
+<script type="application/ld+json" is:inline>
 {
  "@context": "https://schema.org",
  "@graph": [
@@ -213,11 +217,11 @@
  ]
 }
 </script>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/unbounded.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-sans.woff2" crossorigin>
-<link rel="preload" as="image" href="assets/foto/fondatori-cut.webp?v=20261209b" fetchpriority="high">
-<link rel="stylesheet" href="assets/style.css?v=20261217a">
-<link rel="stylesheet" href="assets/chat.css?v=20261208b">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans.woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/foto/fondatori-cut.webp?v=20261209b" fetchpriority="high">
+<link rel="stylesheet" href="/assets/style.css?v=20261217a">
+<link rel="stylesheet" href="/assets/chat.css?v=20261208b">
 </head>
 <body class="at-start">
 <a class="skip" href="#sfera">Vai alle schede</a>
@@ -226,20 +230,7 @@
 <div class="fx" id="fx" aria-hidden="true"><i class="flash"></i><i class="vig"></i><i class="scan"></i></div>
 <div class="cursor" id="cursor" aria-hidden="true"><i></i><span>Scorri ed entra</span></div>
 
-<header class="top" id="top">
-  <a class="brand" href="#inizio" aria-label="JM NextWeb, torna alla prima pagina"><img src="assets/logo.webp" alt="" width="40" height="40"><span>JM NextWeb</span></a>
-  <nav class="menu" id="menu" aria-label="Menu principale">
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuList"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
-    <ul id="menuList">
-      <li><a href="#strumenti">Servizi</a></li>
-      <li><a href="#metodo">Come lavoriamo</a></li>
-      <li><a href="#noi">Chi siamo</a></li>
-      <li><a href="#domande">Domande</a></li>
-      <li><a href="#contatto">Contatti</a></li>
-    </ul>
-  </nav>
-  <a class="btn btn-sm" href="#contatto">Consulenza gratuita</a>
-</header>
+<Header home />
 
 
 <a class="kit-pill" id="kitPill" href="#contatto" hidden><span id="kitCount">0</span>Clicca qui per il tuo kit</a>
@@ -255,7 +246,7 @@
     <canvas class="l-dust" id="dust"></canvas>
   </div>
   <figure class="founders">
-    <img src="assets/foto/fondatori-cut.webp?v=20261209b" alt="Jessica e Michele, fondatori di JM NextWeb" width="1156" height="1215" fetchpriority="high" decoding="async">
+    <img src="/assets/foto/fondatori-cut.webp?v=20261209b" alt="Jessica e Michele, fondatori di JM NextWeb" width="1156" height="1215" fetchpriority="high" decoding="async">
     <i class="glow" aria-hidden="true"></i>
   </figure>
   <div class="holo" aria-hidden="true">
@@ -275,7 +266,7 @@
       <button class="enter" id="enter" type="button"><span class="mouse" aria-hidden="true"><i></i></span>Scopri come lavoriamo</button>
     </div>
   </div>
-  <img class="i-logo" src="assets/logo.webp" alt="Logo JM NextWeb" width="440" height="440" decoding="async">
+  <img class="i-logo" src="/assets/logo.webp" alt="Logo JM NextWeb" width="440" height="440" decoding="async">
   <div class="i-fog" aria-hidden="true"></div>
   <button class="swipe" id="swipe" type="button" aria-label="Scorri per scoprire come lavoriamo"><i aria-hidden="true"></i>Scorri per scoprire</button>
 </section>
@@ -416,7 +407,7 @@
 <section class="st" id="noi" data-desc="Jessica e Michele, chi c'è dietro." data-name="Chi siamo" data-fx="zoom">
   <article class="card card-wide noi-card" aria-labelledby="h-noi">
     <figure class="noi-photo">
-      <img src="assets/foto/jessica-michele-chi-siamo.webp" srcset="assets/foto/jessica-michele-chi-siamo-640.webp 640w, assets/foto/jessica-michele-chi-siamo.webp 1121w" sizes="(max-width:860px) 92vw, 340px" alt="Jessica e Michele, fondatori di JM NextWeb, sorridenti a braccia conserte in un ufficio moderno" width="1121" height="1403" loading="lazy" decoding="async">
+      <img src="/assets/foto/jessica-michele-chi-siamo.webp" srcset="/assets/foto/jessica-michele-chi-siamo-640.webp 640w, /assets/foto/jessica-michele-chi-siamo.webp 1121w" sizes="(max-width:860px) 92vw, 340px" alt="Jessica e Michele, fondatori di JM NextWeb, sorridenti a braccia conserte in un ufficio moderno" width="1121" height="1403" loading="lazy" decoding="async">
       <figcaption><b>Jessica e Michele</b>Fondatori di JM NextWeb</figcaption>
     </figure>
     <p class="noi-kicker">Chi siamo</p>
@@ -468,7 +459,7 @@
         <label>Telefono<input name="tel" type="tel" autocomplete="tel"></label>
         <div class="kit-field"><span>Il tuo kit</span><div class="kit-list" id="kitList"></div></div>
         <label>Messaggio<textarea name="msg" rows="2" placeholder="Cosa vorresti migliorare?"></textarea></label>
-        <p class="privacy-note">Usiamo i tuoi dati solo per risponderti. <a href="privacy.html" target="_blank" rel="noopener">Leggi l'informativa privacy</a>.</p>
+        <p class="privacy-note">Usiamo i tuoi dati solo per risponderti. <a href="/privacy.html" target="_blank" rel="noopener">Leggi l'informativa privacy</a>.</p>
         <p class="err" id="err" role="alert"></p>
         <div class="send">
           <a class="btn" id="waLink" href="https://wa.me/393384424011" target="_blank" rel="noopener">Invia su WhatsApp</a>
@@ -476,16 +467,16 @@
         </div>
       </form>
     </div>
-    <p class="foot">JM NextWeb · Web agency per le province di Brescia e Bergamo · <em>Il tuo valore, la nostra missione.</em> · © 2026 · <a href="privacy.html" target="_blank" rel="noopener">Privacy e cookie</a></p>
+    <p class="foot">JM NextWeb · Web agency per le province di Brescia e Bergamo · <em>Il tuo valore, la nostra missione.</em> · © 2026 · <a href="/privacy.html" target="_blank" rel="noopener">Privacy e cookie</a></p>
   </article>
 </section>
 
 </main>
 
-<script src="assets/app.js?v=20261217a" defer></script>
+<script is:inline src="/assets/app.js?v=20261217b" defer></script>
 <!-- Chat automatica: data-endpoint = indirizzo dello script Google (script nel foglio "Contatti e trattative"); data-whatsapp = numero unico quando ci sarà -->
-<script src="assets/chat.js?v=20261217a" defer data-endpoint="https://script.google.com/macros/s/AKfycby6K8YsF63uDiDLA195c1M0ab4DnN16YoHZkd70mWslCdSL7UpCuhc8o0AFIImXS2nbjw/exec" data-whatsapp="393384424011" data-email="info.jmnextweb@gmail.com"></script>
+<script is:inline src="/assets/chat.js?v=20261217a" defer data-endpoint="https://script.google.com/macros/s/AKfycby6K8YsF63uDiDLA195c1M0ab4DnN16YoHZkd70mWslCdSL7UpCuhc8o0AFIImXS2nbjw/exec" data-whatsapp="393384424011" data-email="info.jmnextweb@gmail.com"></script>
 <!-- Statistiche delle visite: Vercel Web Analytics, senza cookie; i numeri li vedete solo voi nel pannello Vercel -->
-<script defer src="/_vercel/insights/script.js"></script>
+<script is:inline defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

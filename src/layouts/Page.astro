@@ -1,0 +1,52 @@
+---
+// Layout delle pagine interne (servizi, settori, città, lavori): niente 3D, leggere e veloci
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { BIZ } from '../data/business';
+const { title, description, schema = [], crumbs = [] } = Astro.props;
+const url = new URL(Astro.url.pathname, BIZ.site).href;
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...schema,
+    { '@type': 'BreadcrumbList', itemListElement: [{ name: 'Home', href: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, BIZ.site).href })) }
+  ]
+};
+---
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<meta name="theme-color" content="#020817">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="JM NextWeb">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content="https://jmnextweb.it/assets/foto/jessica-michele-fondatori.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(graph)}></script>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/unbounded.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/instrument-sans.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/pages.css?v=20261217a">
+<link rel="stylesheet" href="/assets/chat.css?v=20261208b">
+</head>
+<body class="page">
+<a class="skip" href="#main">Vai al contenuto</a>
+<Header />
+<main id="main">
+  {crumbs.length > 0 && <nav class="crumbs" aria-label="Sei qui"><a href="/">Home</a>{crumbs.map((c, i) => i < crumbs.length - 1 ? <><span aria-hidden="true">/</span><a href={c.href}>{c.name}</a></> : <><span aria-hidden="true">/</span><span aria-current="page">{c.name}</span></>)}</nav>}
+  <slot />
+</main>
+<Footer />
+<script is:inline src="/assets/menu.js?v=20261217a" defer></script>
+<script is:inline src="/assets/chat.js?v=20261217a" defer data-endpoint="https://script.google.com/macros/s/AKfycby6K8YsF63uDiDLA195c1M0ab4DnN16YoHZkd70mWslCdSL7UpCuhc8o0AFIImXS2nbjw/exec" data-whatsapp={BIZ.whatsapp} data-email={BIZ.email}></script>
+<script is:inline defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

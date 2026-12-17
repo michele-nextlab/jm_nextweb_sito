@@ -1,0 +1,40 @@
+---
+import Page from '../../layouts/Page.astro';
+const t = 'Lavori ed esempi: siti e prenotazioni per saloni e professionisti | JM NextWeb';
+const d = 'Esempi dimostrativi di siti con prenotazione online preparati da JM NextWeb per parrucchieri, centri estetici e professionisti di Bergamo e Brescia.';
+// Demo realizzate da JM NextWeb: attività di esempio, non clienti reali. I casi reali si aggiungono qui quando i clienti danno il consenso.
+const demos = [
+  { img: 'parrucchiere', name: 'Atelier Capelli Aurora', who: 'Parrucchiere', href: '/settori/parrucchieri/',
+    text: 'Sito da telefono con servizi e prezzi in chiaro e prenotazione in tre tocchi: giorno, ora, conferma. Il promemoria parte da solo il giorno prima.' },
+  { img: 'estetica', name: 'Lumière Beauty Lab', who: 'Centro estetico', href: '/settori/centri-estetici/',
+    text: 'Trattamenti viso e corpo con durata e prezzo, prenotazione del trattamento e conferma immediata alla cliente.' },
+  { img: 'professionista', name: 'Studio Bianchi Consulenze', who: 'Professionista', href: '/settori/professionisti/',
+    text: 'Sito chiaro per uno studio di consulenza: servizi spiegati in modo semplice e prenotazione online del primo appuntamento.' }
+];
+---
+<Page title={t} description={d} schema={[{ '@type': 'CollectionPage', name: t, description: d, url: 'https://jmnextweb.it/lavori/' }]} crumbs={[{ name: 'Lavori', href: '/lavori/' }]}>
+  <article class="pg">
+    <header class="pg-hero">
+      <p class="kicker">Lavori</p>
+      <h1>Come lavoriamo, visto da vicino</h1>
+      <p class="lead">Qui sotto trovi tre esempi che abbiamo preparato per mostrare come funziona un sito con prenotazione online, settore per settore.</p>
+      <p class="note">Sono demo: le attività e i nomi sono di esempio, non clienti reali. I progetti dei nostri clienti arriveranno qui, con il loro permesso.</p>
+    </header>
+    {demos.map(x => (
+      <section class="demo">
+        <img src={`/assets/lavori/demo-${x.img}.webp`} alt={`Demo di ${x.name}: sito da telefono con prenotazione online`} width="600" height="1265" loading="lazy" decoding="async">
+        <div>
+          <span class="tag">Demo · {x.who}</span>
+          <h2>{x.name}</h2>
+          <p>{x.text}</p>
+          <p><a href={x.href}>Cosa facciamo per il settore {x.who.toLowerCase()}</a></p>
+        </div>
+      </section>
+    ))}
+    <section class="pg-cta">
+      <h2>Vuoi vedere come sarebbe per la tua attività?</h2>
+      <p>Nella consulenza gratuita ti mostriamo un esempio costruito sul tuo settore e capiamo insieme cosa ti serve.</p>
+      <div class="cta-row"><a class="btn" href="/#contatto">Prenota la consulenza gratuita</a></div>
+    </section>
+  </article>
+</Page>
