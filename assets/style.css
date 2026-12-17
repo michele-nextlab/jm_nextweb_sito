@@ -801,3 +801,32 @@ body.go .i-logo{opacity:0}
   .noi-photo img{aspect-ratio:5/4;object-position:50% 42%}
   .noi-cta .btn{width:100%}
 }
+
+/* --- Menu semplice sempre visibile (17/12/2026) --- */
+.top .menu{margin-left:auto;position:relative}
+.top .menu ul{display:flex;align-items:center;gap:24px;margin:0;padding:0;list-style:none}
+.top .menu a{display:block;padding:8px 2px;text-decoration:none;color:#c5d2ea;font:500 15px/1.2 var(--f-t);white-space:nowrap}
+.top .menu a:hover,.top .menu a:focus-visible{color:#fff}
+.top .btn-sm{margin-left:0}
+body.at-start .top .btn-sm{display:none}
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(2,8,23,.7);color:#fff;font:600 15px/1 var(--f-t);cursor:pointer}
+.burger{display:grid;gap:4px;width:18px}
+.burger i{display:block;height:2px;border-radius:2px;background:var(--cyan);transition:transform .25s,opacity .25s}
+.menu-btn[aria-expanded="true"] .burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .burger i:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media (min-width:1201px){ .back{left:calc(max(4vw,16px) + 196px);transform:none} }
+@media (max-width:1200px){
+  .menu-btn{display:flex}
+  .top .menu ul{display:none;position:absolute;right:0;top:calc(100% + 10px);flex-direction:column;align-items:stretch;gap:0;min-width:220px;padding:8px;border-radius:18px;border:1px solid var(--line2);background:#071635;box-shadow:0 20px 50px -12px rgba(0,0,0,.7)}
+  .top .menu.open ul{display:flex}
+  .top .menu a{padding:12px 14px;border-radius:12px;font-size:16px}
+  .top .menu a:hover,.top .menu a:focus-visible{background:rgba(63,212,255,.1)}
+}
+@media (max-width:700px){
+  .top .menu + .btn-sm{margin-left:8px}
+  .menu-btn{padding:0 14px 0 12px}
+  body.panel-open .top .menu{margin-left:auto}
+  /* un solo logo nella prima schermata del telefono */
+  .i-logo{display:none}
+}
