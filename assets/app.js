@@ -66,7 +66,14 @@ const explodeHTML = b => `<div class="ly base"><div class="scr">${P.listen()}</d
   <div class="ly book"><div class="scr">${P.book(b)}</div><span class="tag">Prenotazioni</span></div>
   <div class="ly notif"><div class="scr">${P.notif(b)}</div></div>`;
 /* --- 3D: utilità --- */
-const HAS3D = (() => { try { const c = document.createElement('canvas'); return !!(window.THREE && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } })();
+const HAS3D = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
+// three.js si scarica solo quando serve: al primo gesto del visitatore o qualche secondo dopo il caricamento
+let threeP = null;
+function loadThree(){
+  if (!HAS3D) return Promise.reject();
+  if (!threeP) threeP = new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = 'assets/vendor/three.min.js'; sc.onload = ok; sc.onerror = ko; document.head.appendChild(sc); });
+  return threeP;
+}
 if (!HAS3D) document.documentElement.classList.add('no-gl');
 const SMALL = matchMedia('(max-width:700px)').matches;
 function dotTexture(inner, outer){
@@ -239,7 +246,7 @@ function openPanel(i){
     body.classList.add('panel-open');
     const st = STS[i], wait = RM ? 0 : W3.focus(i);
     setTimeout(() => {
-      st.classList.add('show'); void st.offsetWidth; st.classList.add('on');
+      st.classList.add('show'); void st.offsetWidth; st.classList.add('on'); st.setAttribute('role', 'dialog'); st.setAttribute('aria-modal', 'true');
       back.hidden = false; stage = 'sphere';
       st.dispatchEvent(new CustomEvent('arrive'));
       const h = $('h2', st); if (h){ h.tabIndex = -1; h.focus({preventScroll:true}); }
@@ -249,7 +256,7 @@ function openPanel(i){
 function closePanel(quiet){
   if (openIdx < 0) return;
   const st = STS[openIdx], i = openIdx; openIdx = -1;
-  st.classList.remove('on'); body.classList.remove('panel-open'); back.hidden = true;
+  st.classList.remove('on'); st.removeAttribute('role'); st.removeAttribute('aria-modal'); body.classList.remove('panel-open'); back.hidden = true;
   setTimeout(() => { if (!st.classList.contains('on')) st.classList.remove('show'); }, RM ? 0 : 900);
   W3.unfocus(i);
   if (!quiet) TL[i].focus({preventScroll:true});
@@ -276,11 +283,17 @@ document.addEventListener('click', e => {
   const i = STS.findIndex(s => s.id === id); if (i < 0) return;
   e.preventDefault(); openPanel(i);
 });
+// menu semplice: su telefono e schermi medi si apre con il pulsante "Menu"
+const menu = $('#menu'), menuBtn = $('#menuBtn');
+function setMenu(on){ menu.classList.toggle('open', on); menuBtn.setAttribute('aria-expanded', on); }
+menuBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!menu.classList.contains('open')); });
+document.addEventListener('click', e => { if (menu.classList.contains('open') && (!menu.contains(e.target) || e.target.closest('a'))) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')){ setMenu(false); menuBtn.focus(); } });
 // tocco fuori dal contenuto: si torna nella sfera
 STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) closePanel(); }));
 
-(function(){ try { (function world(){
-  if (!HAS3D) return;
+function startWorld(){ try { (function world(){
+  if (!HAS3D || !window.THREE) return;
   const cv = $('#scene');
   const r = new THREE.WebGLRenderer({canvas:cv, antialias:!SMALL, powerPreference:SMALL ? 'low-power' : 'high-performance'});
   r.setPixelRatio(Math.min(devicePixelRatio || 1, SMALL ? 2.5 : 2)); r.setClearColor(0x020817, 1);
@@ -415,9 +428,12 @@ STS.forEach(st => st.addEventListener('click', e => { if (e.target === st) close
     r.render(sc, cam);
   }
   document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden){ last = performance.now(); raf = requestAnimationFrame(frame); } });
+  // se il visitatore è già entrato mentre three.js si scaricava, la sfera parte da dove si trova
+  if (stage === 'entering') W3.enter();
+  else if (stage !== 'intro'){ S.sc = 1; S.z = 0; if (openIdx >= 0) S['f' + openIdx] = 1; }
   glOK = true;
   raf = requestAnimationFrame(frame);
-})(); } catch (e) { console.error(e); glOK = false; document.documentElement.classList.add('no-gl'); } })();
+})(); } catch (e) { console.error(e); glOK = false; document.documentElement.classList.add('no-gl'); } }
 
 /* --- La stessa giornata: carte 3D --- */
 (function day(){
@@ -500,10 +516,10 @@ planetsEl.addEventListener('click', e => { const b = e.target.closest('.tool'); 
 panel.addEventListener('click', e => { if (e.target.id === 'kitBtn') toggleKit(cur); });
 
 /* --- Sistema solare 3D degli strumenti --- */
-(function(){ try { (function solarSystem(){
+function startSolar(){ try { (function solarSystem(){
   const n = TOOLS.length, base = TOOLS.map((t, i) => i * Math.PI * 2 / n);
   const place2D = () => pBtns.forEach((el, i) => { const a = base[i] - Math.PI / 2; el.style.left = (50 + 40 * Math.cos(a)) + '%'; el.style.top = (50 + 40 * Math.sin(a)) + '%'; });
-  if (!HAS3D || SMALL){ $('.solar').classList.add('flat'); place2D(); return; }
+  if (!HAS3D || SMALL || !window.THREE){ $('.solar').classList.add('flat'); place2D(); return; }
   const cv = $('#gl-solar'); let r;
   try { r = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true}); } catch (e) { document.documentElement.classList.add('no-gl'); place2D(); return; }
   r.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
@@ -562,7 +578,7 @@ panel.addEventListener('click', e => { if (e.target.id === 'kitBtn') toggleKit(c
   }
   whenVisible(solar, on => { vis = on; cancelAnimationFrame(raf); if (on){ last = performance.now(); raf = requestAnimationFrame(frame); } });
   requestAnimationFrame(frame);
-})(); } catch (e) { console.error(e); document.documentElement.classList.add('no-gl'); pBtns.forEach((el, i) => { const a = i * Math.PI * 2 / TOOLS.length - Math.PI / 2; el.style.left = (50 + 40 * Math.cos(a)) + '%'; el.style.top = (50 + 40 * Math.sin(a)) + '%'; }); } })();
+})(); } catch (e) { console.error(e); document.documentElement.classList.add('no-gl'); pBtns.forEach((el, i) => { const a = i * Math.PI * 2 / TOOLS.length - Math.PI / 2; el.style.left = (50 + 40 * Math.cos(a)) + '%'; el.style.top = (50 + 40 * Math.sin(a)) + '%'; }); } }
 function toggleKit(k){
   kit = kit.includes(k) ? kit.filter(x => x !== k) : [...kit, k];
   try { localStorage.setItem('jm_kit', JSON.stringify(kit)); } catch (e) {}
@@ -670,6 +686,16 @@ function saveLead(via){
 }
 
 /* --- Avvio --- */
+// 3D: sfera e sistema solare partono quando three.js è arrivato; su telefono il sistema solare è sempre piatto
+if (!HAS3D || SMALL) startSolar();
+if (HAS3D){
+  let booted = false;
+  const EV = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown'];
+  const boot = () => { if (booted) return; booted = true; EV.forEach(n => removeEventListener(n, boot));
+    loadThree().then(() => { startWorld(); if (!SMALL) startSolar(); }, () => { document.documentElement.classList.add('no-gl'); if (!SMALL) startSolar(); }); };
+  EV.forEach(n => addEventListener(n, boot, {passive:true}));
+  addEventListener('load', () => setTimeout(boot, 3500));
+}
 resetChat();
 showTool('pren');
 renderKit(false);
