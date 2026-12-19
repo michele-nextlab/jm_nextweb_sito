@@ -34,6 +34,7 @@ assets/foto/          foto dei fondatori (fondatori-cut.webp = hero; jessica-mic
 assets/icone/         icone 3D delle schede (nome file = id della scheda)
 assets/vendor/        three.js
 vercel.json           redirect delle vecchie pagine e cache degli asset
+.claude/settings.json permessi di Claude Code (comandi liberi, push con conferma, mai push su main)
 robots.txt, sitemap.xml, googlede435a484b4b81b7.html (verifica Search Console)
 ```
 
