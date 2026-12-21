@@ -3,9 +3,10 @@
 <meta property="og:title" content="Femme Parrucchieri: ecco come potrebbe essere il vostro sito">
 <meta property="og:description" content="Anteprima gratuita con prenotazione online, preparata da JM NextWeb.">
 <meta property="og:image" content="https://jmnextweb.it/anteprima/femme-parrucchieri-01deab/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+
+
 <style>
+@font-face {  font-family: 'Bodoni Moda';  font-style: italic;  font-weight: 400;  font-display: swap;  src: url(/anteprima/fonts/BodoniModa-25f68cb7.woff2) format('woff2');  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face {  font-family: 'Bodoni Moda';  font-style: normal;  font-weight: 400;  font-display: swap;  src: url(/anteprima/fonts/BodoniModa-aad168b2.woff2) format('woff2');  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face {  font-family: 'Bodoni Moda';  font-style: normal;  font-weight: 600;  font-display: swap;  src: url(/anteprima/fonts/BodoniModa-aad168b2.woff2) format('woff2');  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face {  font-family: 'Manrope';  font-style: normal;  font-weight: 400;  font-display: swap;  src: url(/anteprima/fonts/Manrope-66cfc065.woff2) format('woff2');  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face {  font-family: 'Manrope';  font-style: normal;  font-weight: 500;  font-display: swap;  src: url(/anteprima/fonts/Manrope-66cfc065.woff2) format('woff2');  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face {  font-family: 'Manrope';  font-style: normal;  font-weight: 700;  font-display: swap;  src: url(/anteprima/fonts/Manrope-66cfc065.woff2) format('woff2');  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 :root{--plum:#2b1020;--wine:#6b1d3f;--gold:#c8a25a;--blush:#f3e4e0;--mist:#fbf7f5;--txt:#3a2a30}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{font:17px/1.6 Manrope,system-ui,sans-serif;color:var(--txt);background:var(--mist)}
@@ -57,6 +58,7 @@ h2{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(38px,5vw,68px
 .jm p{max-width:44em;margin-top:16px;color:#e0c9c1}.jm a.btn{margin-top:26px}
 @media(max-width:860px){.top nav{display:none}.split,.where{grid-template-columns:1fr}.b2{margin:10px 0 0}section{padding:80px 6vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.mapbtn{display:inline-block;margin-top:28px;padding:14px 24px;border-radius:999px;border:1.5px solid currentColor;text-decoration:none;font-weight:600}
 </style></head><body>
 <div class="jmbar">Anteprima di <a href="https://jmnextweb.it">JM NextWeb</a> · <a href="tel:+393384424011">338 442 4011</a></div>
 <header class="hero"><canvas id="hair" aria-hidden="true"></canvas>
@@ -76,33 +78,10 @@ h2{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(38px,5vw,68px
 </ul></div><p class="note">Servizi e durate di esempio: li sostituiamo con quelli veri del salone.</p></section>
 <section id="prenota" class="book"><div class="split"><h2>Prenota</h2><div class="bk" data-book data-services='[["Taglio e piega","45 min"],["Colore","90 min"],["Schiariture e balayage","150 min"],["Trattamenti","30 min"]]'><p class="lede">Scegli servizio, giorno e ora. Gli orari occupati non si possono prendere.</p></div></div></section>
 <section id="dove"><div class="where"><div><h2>Dove siamo</h2><dl><dt>Indirizzo</dt><dd>Via XX Settembre 68/G, 25122 Brescia</dd><dt>Telefono</dt><dd><a href="tel:+393389600250">338 960 0250</a> · <a href="tel:+390303757988">030 375 7988</a></dd><dt>Orari</dt><dd>Li inseriamo con voi</dd></dl></div>
-<iframe title="Mappa del salone" loading="lazy" src="https://www.google.com/maps?q=Via+XX+Settembre+68G+Brescia&output=embed"></iframe></div></section>
+<a class="mapbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Via+XX+Settembre+68G+Brescia" target="_blank" rel="noopener">Apri la mappa e calcola il percorso</a></div></section>
 <footer class="jm"><h3>Vi piace? Il vostro sito può essere online in pochi giorni.</h3>
 <p>Questa è un'anteprima fatta da noi con i dati pubblici del salone: non è il vostro sito ufficiale. Con il sito vero le clienti prenotano da sole, ricevono il promemoria e voi rispondete a meno telefonate.</p>
 <a class="btn b1" href="tel:+393384424011">Chiamateci: 338 442 4011</a><p style="font-size:14px">Jessica e Michele, JM NextWeb, Brescia</p></footer>
 <script src="/assets/vendor/three.min.js"></script>
-<script>
-(function(){
-var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var tones=[['Castano','#5a3424','#a8714c'],['Ramato','#7a2e1a','#d0753f'],['Biondo miele','#9b6a35','#e6c07a'],['Prugna','#4a1430','#a04a78'],['Platino','#8d8a86','#f1ece4']];
-var sw=document.getElementById('sw'),cur=0,target=[new THREE.Color(tones[0][1]),new THREE.Color(tones[0][2])];
-tones.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='sw'+(i?'':' on');b.title=t[0];b.setAttribute('aria-label','Colore '+t[0]);
- b.style.background='linear-gradient(135deg,'+t[1]+','+t[2]+')';b.onclick=function(){sw.querySelectorAll('.sw').forEach(function(x){x.classList.remove('on')});b.classList.add('on');target=[new THREE.Color(t[1]),new THREE.Color(t[2])];if(RM)paint(1)};sw.appendChild(b)});
-var c=document.getElementById('hair'),r;try{r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true,preserveDrawingBuffer:true})}catch(e){return}
-r.setPixelRatio(Math.min(devicePixelRatio,2));var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.set(0,0,12);
-var N=260,M=120,pos=new Float32Array(N*M*3),col=new Float32Array(N*M*3),idx=[];
-for(var i=0;i<N;i++)for(var j=0;j<M-1;j++){idx.push(i*M+j,i*M+j+1)}
-var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setIndex(idx);
-var mat=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.85});var L=new THREE.LineSegments(g,mat);sc.add(L);
-var ca=new THREE.Color(tones[0][1]),cb=new THREE.Color(tones[0][2]),tmp=new THREE.Color(),seed=[];for(i=0;i<N;i++)seed.push(Math.random());
-function paint(k){ca.lerp(target[0],k);cb.lerp(target[1],k);for(var i=0;i<N;i++){tmp.copy(ca).lerp(cb,seed[i]*.8+.1);for(var j=0;j<M;j++){var o=(i*M+j)*3,s=.55+.45*Math.sin(j/M*3.14);col[o]=tmp.r*s;col[o+1]=tmp.g*s;col[o+2]=tmp.b*s}}g.attributes.color.needsUpdate=true}
-var mx=0,my=0,t=0;addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-function shape(){for(var i=0;i<N;i++){var u=i/N,ph=seed[i]*6.28;for(var j=0;j<M;j++){var v=j/(M-1),o=(i*M+j)*3;
- var x=-11+v*22,w=Math.sin(v*5+t+u*2.2)*1.1+Math.sin(v*11-t*1.4+ph)*.18;
- pos[o]=x;pos[o+1]=2.4-u*4.2+w*(.6+v*.6)+my*-1.5*v;pos[o+2]=Math.cos(v*4+t*.8+u*3)*1.6+mx*2*v}}g.attributes.position.needsUpdate=true}
-function size(){var w=c.clientWidth,h=c.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();L.position.y=w<860?1.2:.6}
-size();addEventListener('resize',size);paint(1);
-function loop(){t+=.012;shape();paint(.06);r.render(sc,cam);if(!RM)requestAnimationFrame(loop)}loop();
-})();
-</script><script src="/anteprima/booking.js"></script>
+<script src="/anteprima/femme-parrucchieri-01deab/app.js"></script><script src="/anteprima/booking.js"></script>
 </body></html>
