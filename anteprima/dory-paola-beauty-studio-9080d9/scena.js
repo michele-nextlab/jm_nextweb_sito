@@ -1,0 +1,10 @@
+/* Scena 3D di Dory&Paola Beauty Studio */
+Scena({z:8.6,
+off:[0.35,0,1],
+env:["#ffffff","#d5f3e9","#7a5bb5"],
+init:function(k){
+  const B=(c,x,dir)=>{const h=new k.T.Group();h.position.x=x;k.root.add(h);const m=k.mat(c,{r:.35,cc:.6});k.mesh(k.lathe([[.001,-2.3],[1.05,-2.25],[1.25,-1.7],[1.05,-.7],[.95,.3],[.8,1.05],[.4,1.45],[.001,1.52]],90),m,null,null,h);const d=k.mat('#3a2358',{r:.3,cc:.6}),f=new k.T.Group();h.add(f);[-.3,.3].forEach(q=>k.mesh(new k.T.SphereGeometry(.095,20,16),d,[q,.62,.82],[1,1.2,.5],f));k.mesh(k.curva(u=>{const a=3.5+u*2.4;return [Math.cos(a)*.24,.42+Math.sin(a)*.2,.94]},.035,20,false,10),d,null,null,f);[-.52,.52].forEach(q=>k.mesh(new k.T.SphereGeometry(.13,18,14),k.mat('#ff9fb0',{r:.6}),[q,.4,.76],[1,.65,.35],f));
+   const arm=k.mesh(k.curva(u=>[dir*(.85+u*.62),-.35+Math.sin(u*3.1)*.55+u*.35,.25],.17,30,false,20),m,null,null,h);k.mesh(new k.T.SphereGeometry(.21,24,18),m,[dir*1.47,0,.25],null,h);h.f=f;return h};
+  const A=B('#7a4fd0',-1.35,1),C=B('#ff9d5c',1.35,-1);C.scale.setScalar(.92);C.position.y=-.18;k.mesh(k.curva(u=>{const a=u*6.283;return [-1.35+Math.cos(a)*.42,1.75+Math.sin(a)*.12,Math.sin(a)*.42]},.13,40,true,16),k.mat('#ffd166',{r:.4,cc:.5})).position.y=-.22;const bow=new k.T.Group();C.add(bow);bow.position.set(.35,1.45,.35);[-1,1].forEach(q=>k.mesh(new k.T.SphereGeometry(.2,24,18),k.mat('#e8476e',{r:.4,cc:.5}),[q*.2,0,0],[1,.75,.5],bow));k.mesh(new k.T.SphereGeometry(.09,16,12),k.mat('#ffffff',{r:.4}),[0,0,.08],null,bow);
+  const he=new k.T.Shape();he.moveTo(0,-.42);he.bezierCurveTo(-.6,-.02,-.42,.42,-.18,.4);he.bezierCurveTo(-.06,.4,0,.3,0,.2);he.bezierCurveTo(0,.3,.06,.4,.18,.4);he.bezierCurveTo(.42,.42,.6,-.02,0,-.42);const H=k.mesh(new k.T.ExtrudeGeometry(he,{depth:.12,bevelEnabled:true,bevelSize:.07,bevelThickness:.07,bevelSegments:6}),k.mat('#e8476e',{r:.2,cc:1}),[0,1.55,.2],.8);
+  return (t,p)=>{A.rotation.z=-.05+Math.sin(t*1.2)*.05;C.rotation.z=.05-Math.sin(t*1.2)*.05;A.scale.y=1+Math.sin(t*2.4)*.012;C.scale.y=.92-Math.sin(t*2.4)*.012;A.f.rotation.y=.25+p.x*.6;C.f.rotation.y=-.25+p.x*.6;H.position.y=1.6+Math.sin(t*1.2)*.14;H.rotation.y=Math.sin(t*.8)*.5;k.root.rotation.y=p.x*.25}}});
