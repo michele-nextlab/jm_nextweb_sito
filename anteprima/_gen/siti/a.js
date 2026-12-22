@@ -1,5 +1,5 @@
 module.exports=[
-{slug:'centro-estetico-laguna-blu-c2b7c4',nome:'Laguna Blu',tipo:'Centro estetico',ind:'Via Monte Cornagera 3',citta:'Bergamo',prov:'BG',tel:'035 220625',tel2:'393 936 0713',
+{slug:'centro-estetico-laguna-blu-c2b7c4',amano:true,nome:'Laguna Blu',tipo:'Centro estetico',ind:'Via Monte Cornagera 3',citta:'Bergamo',prov:'BG',tel:'035 220625',tel2:'393 936 0713',
  orari:['Lunedì 13:00-19:30','Martedì-venerdì 9:30-19:30','Sabato 9:30-18:30','Orari da fonti pubbliche, da confermare'],
  hero:'full',font:['Marcellus','Figtree'],col:{bg:'#eef7f6',ink:'#06343f',acc:'#0a6e7c',on:'#ffffff',alt:'#cfe8e6',hbg:'#053341',hin:'#f2fffd'},v:{r:'26px'},css:'.hero .b1{background:#9ff0e2;color:#04303b}.firma{display:none}',
  h1:'Acqua calma, a due passi dal centro',sub:'Viso, corpo, mani e laser a Bergamo. Prenoti da qui, oppure regali un\'ora di laguna a chi ne ha bisogno.',cta2:'Regala un trattamento',navt:'Buoni regalo',

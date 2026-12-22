@@ -53,4 +53,4 @@ ${pre}<link rel="stylesheet" href="/anteprima/kit/base.css?v=${V('kit/base.css')
 `}
 function scena(s){return `/* Scena 3D di ${s.nome} */\nScena(${ser(s.scena)});\n`}
 function ser(o){return '{'+Object.entries(o).map(([k,v])=>k+':'+(typeof v==='function'?v.toString().replace(/^init\(/,'function('):JSON.stringify(v))).join(',\n')+'}'}
-if(require.main===module){const q=process.argv.slice(2);let n=0;siti.forEach(s=>{if(q.length&&!q.some(z=>s.slug.startsWith(z)))return;const d=path.join(A,s.slug);fs.mkdirSync(d,{recursive:true});fs.writeFileSync(d+'/index.html',pagina(s));fs.writeFileSync(d+'/scena.js',scena(s));n++});console.log(n+' siti generati su '+siti.length)}
+if(require.main===module){const q=process.argv.slice(2);let n=0;siti.forEach(s=>{if(s.amano)return;if(q.length&&!q.some(z=>s.slug.startsWith(z)))return;const d=path.join(A,s.slug);fs.mkdirSync(d,{recursive:true});fs.writeFileSync(d+'/index.html',pagina(s));fs.writeFileSync(d+'/scena.js',scena(s));n++});console.log(n+' siti generati su '+siti.length)}
