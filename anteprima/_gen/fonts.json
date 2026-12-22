@@ -1,0 +1,622 @@
+{
+"Marcellus": [
+{
+"w": "400",
+"f": "Marcellus-d8d78c.woff2"
+}
+],
+"Figtree": [
+{
+"w": "300 800",
+"f": "Figtree-202cfb.woff2"
+}
+],
+"Gilda Display": [
+{
+"w": "400",
+"f": "GildaDisplay-ed3d61.woff2"
+}
+],
+"Karla": [
+{
+"w": "300 800",
+"f": "Karla-3006de.woff2"
+}
+],
+"Italiana": [
+{
+"w": "400",
+"f": "Italiana-dca43a.woff2"
+}
+],
+"Mulish": [
+{
+"w": "300 800",
+"f": "Mulish-50220d.woff2"
+}
+],
+"Familjen Grotesk": [
+{
+"w": "400 700",
+"f": "FamiljenGrotesk-7eb7ec.woff2"
+}
+],
+"Fraunces": [
+{
+"w": "300 800",
+"f": "Fraunces-cb0f26.woff2"
+}
+],
+"Albert Sans": [
+{
+"w": "300 800",
+"f": "AlbertSans-d33f7b.woff2"
+}
+],
+"Bagel Fat One": [
+{
+"w": "400",
+"f": "BagelFatOne-cda8e5.woff2"
+}
+],
+"Sora": [
+{
+"w": "300 800",
+"f": "Sora-0d0e5e.woff2"
+}
+],
+"Bellota": [
+{
+"w": "400",
+"f": "Bellota-d0c49d.woff2"
+}
+],
+"Bellota Text": [
+{
+"w": "400",
+"f": "BellotaText-72db1d.woff2"
+}
+],
+"Young Serif": [
+{
+"w": "400",
+"f": "YoungSerif-de140f.woff2"
+}
+],
+"Nunito Sans": [
+{
+"w": "300 800",
+"f": "NunitoSans-e01092.woff2"
+}
+],
+"Bricolage Grotesque": [
+{
+"w": "300 800",
+"f": "BricolageGrotesque-0dd473.woff2"
+}
+],
+"Newsreader": [
+{
+"w": "300 800",
+"f": "Newsreader-175a37.woff2"
+}
+],
+"Hanken Grotesk": [
+{
+"w": "300 800",
+"f": "HankenGrotesk-c501f5.woff2"
+}
+],
+"Cormorant Infant": [
+{
+"w": "400 700",
+"f": "CormorantInfant-092f38.woff2"
+}
+],
+"Work Sans": [
+{
+"w": "300 800",
+"f": "WorkSans-97b335.woff2"
+}
+],
+"Jost": [
+{
+"w": "300 800",
+"f": "Jost-928f42.woff2"
+}
+],
+"Fredoka": [
+{
+"w": "400 700",
+"f": "Fredoka-9591ef.woff2"
+}
+],
+"Nunito": [
+{
+"w": "300 800",
+"f": "Nunito-166202.woff2"
+}
+],
+"Ibarra Real Nova": [
+{
+"w": "400 700",
+"f": "IbarraRealNova-ddeef6.woff2"
+}
+],
+"Red Hat Text": [
+{
+"w": "400 700",
+"f": "RedHatText-b85084.woff2"
+}
+],
+"Forum": [
+{
+"w": "400",
+"f": "Forum-6233a7.woff2"
+}
+],
+"Commissioner": [
+{
+"w": "300 800",
+"f": "Commissioner-8c4dda.woff2"
+}
+],
+"Caprasimo": [
+{
+"w": "400",
+"f": "Caprasimo-c7371a.woff2"
+}
+],
+"Outfit": [
+{
+"w": "300 800",
+"f": "Outfit-fdf9c5.woff2"
+}
+],
+"Archivo Black": [
+{
+"w": "400",
+"f": "ArchivoBlack-4b6914.woff2"
+}
+],
+"Archivo": [
+{
+"w": "300 800",
+"f": "Archivo-cd56e2.woff2"
+}
+],
+"Limelight": [
+{
+"w": "400",
+"f": "Limelight-407b5e.woff2"
+}
+],
+"Josefin Sans": [
+{
+"w": "400 700",
+"f": "JosefinSans-4316a5.woff2"
+}
+],
+"Comfortaa": [
+{
+"w": "400 700",
+"f": "Comfortaa-2d47b8.woff2"
+}
+],
+"Quicksand": [
+{
+"w": "400 700",
+"f": "Quicksand-9d5032.woff2"
+}
+],
+"Rokkitt": [
+{
+"w": "300 800",
+"f": "Rokkitt-8ac065.woff2"
+}
+],
+"Libre Franklin": [
+{
+"w": "300 800",
+"f": "LibreFranklin-bc3482.woff2"
+}
+],
+"Poiret One": [
+{
+"w": "400",
+"f": "PoiretOne-69d294.woff2"
+}
+],
+"Questrial": [
+{
+"w": "400",
+"f": "Questrial-0ba39e.woff2"
+}
+],
+"Righteous": [
+{
+"w": "400",
+"f": "Righteous-a08d53.woff2"
+}
+],
+"Lexend": [
+{
+"w": "300 800",
+"f": "Lexend-2077a5.woff2"
+}
+],
+"Shrikhand": [
+{
+"w": "400",
+"f": "Shrikhand-80a6ee.woff2"
+}
+],
+"Rubik": [
+{
+"w": "300 800",
+"f": "Rubik-b65daa.woff2"
+}
+],
+"Krona One": [
+{
+"w": "400",
+"f": "KronaOne-c4e605.woff2"
+}
+],
+"Inter Tight": [
+{
+"w": "300 800",
+"f": "InterTight-f5af7a.woff2"
+}
+],
+"Gupter": [
+{
+"w": "400",
+"f": "Gupter-b5b945.woff2"
+}
+],
+"Cabin": [
+{
+"w": "400 700",
+"f": "Cabin-446914.woff2"
+}
+],
+"DynaPuff": [
+{
+"w": "400 700",
+"f": "DynaPuff-4a0e84.woff2"
+}
+],
+"Afacad": [
+{
+"w": "400 700",
+"f": "Afacad-fa9ca3.woff2"
+}
+],
+"Tenor Sans": [
+{
+"w": "400",
+"f": "TenorSans-168c97.woff2"
+}
+],
+"Assistant": [
+{
+"w": "300 800",
+"f": "Assistant-90f4c7.woff2"
+}
+],
+"Averia Serif Libre": [
+{
+"w": "400",
+"f": "AveriaSerifLibre-e9366a.woff2"
+}
+],
+"Cabin Condensed": [
+{
+"w": "400",
+"f": "CabinCondensed-ea8065.woff2"
+},
+{
+"w": "600",
+"f": "CabinCondensed-fe31ab.woff2"
+}
+],
+"Philosopher": [
+{
+"w": "400",
+"f": "Philosopher-cb86ba.woff2"
+}
+],
+"Sarabun": [
+{
+"w": "400",
+"f": "Sarabun-651078.woff2"
+},
+{
+"w": "600",
+"f": "Sarabun-5563c6.woff2"
+}
+],
+"Gabarito": [
+{
+"w": "400 700",
+"f": "Gabarito-61a712.woff2"
+}
+],
+"Almendra": [
+{
+"w": "400",
+"f": "Almendra-84abc2.woff2"
+}
+],
+"Alegreya Sans": [
+{
+"w": "400",
+"f": "AlegreyaSans-dec964.woff2"
+}
+],
+"Bellefair": [
+{
+"w": "400",
+"f": "Bellefair-65d798.woff2"
+}
+],
+"Gothic A1": [
+{
+"w": "400",
+"f": "GothicA1-9765c1.woff2"
+},
+{
+"w": "600",
+"f": "GothicA1-c0d09a.woff2"
+}
+],
+"Anybody": [
+{
+"w": "300 800",
+"f": "Anybody-b0fd1a.woff2"
+}
+],
+"Instrument Sans": [
+{
+"w": "400 700",
+"f": "InstrumentSans-fa41c4.woff2"
+}
+],
+"Yeseva One": [
+{
+"w": "400",
+"f": "YesevaOne-63ff0f.woff2"
+}
+],
+"Alice": [
+{
+"w": "400",
+"f": "Alice-e427d1.woff2"
+}
+],
+"Atkinson Hyperlegible": [
+{
+"w": "400",
+"f": "AtkinsonHyperlegible-f1f8a8.woff2"
+}
+],
+"Michroma": [
+{
+"w": "400",
+"f": "Michroma-bdb832.woff2"
+}
+],
+"Mukta": [
+{
+"w": "400",
+"f": "Mukta-5fd54c.woff2"
+},
+{
+"w": "600",
+"f": "Mukta-f1c753.woff2"
+}
+],
+"Mirza": [
+{
+"w": "400",
+"f": "Mirza-783278.woff2"
+},
+{
+"w": "600",
+"f": "Mirza-08cd2f.woff2"
+}
+],
+"Hind": [
+{
+"w": "400",
+"f": "Hind-4c5bc7.woff2"
+},
+{
+"w": "600",
+"f": "Hind-e9224c.woff2"
+}
+],
+"Baloo 2": [
+{
+"w": "400 700",
+"f": "Baloo2-a70aa8.woff2"
+}
+],
+"Varela Round": [
+{
+"w": "400",
+"f": "VarelaRound-43868d.woff2"
+}
+],
+"Oranienbaum": [
+{
+"w": "400",
+"f": "Oranienbaum-22bc59.woff2"
+}
+],
+"Grandstander": [
+{
+"w": "300 800",
+"f": "Grandstander-baa3ee.woff2"
+}
+],
+"Onest": [
+{
+"w": "300 800",
+"f": "Onest-3db826.woff2"
+}
+],
+"Big Shoulders Display": [
+{
+"w": "300 800",
+"f": "BigShouldersDisplay-e1ffd6.woff2"
+}
+],
+"Schibsted Grotesk": [
+{
+"w": "400 700",
+"f": "SchibstedGrotesk-ba4038.woff2"
+}
+],
+"Sniglet": [
+{
+"w": "400",
+"f": "Sniglet-b1aa42.woff2"
+}
+],
+"Lexend Deca": [
+{
+"w": "300 800",
+"f": "LexendDeca-4f40f9.woff2"
+}
+],
+"Cinzel": [
+{
+"w": "400 700",
+"f": "Cinzel-e7ed1a.woff2"
+}
+],
+"Chewy": [
+{
+"w": "400",
+"f": "Chewy-754c4d.woff2"
+}
+],
+"Rethink Sans": [
+{
+"w": "400 700",
+"f": "RethinkSans-458055.woff2"
+}
+],
+"Rozha One": [
+{
+"w": "400",
+"f": "RozhaOne-bb35a7.woff2"
+}
+],
+"Cormorant Garamond": [
+{
+"w": "400 700",
+"f": "CormorantGaramond-c47ff1.woff2"
+}
+],
+"Manrope": [
+{
+"w": "300 800",
+"f": "Manrope-756049.woff2"
+}
+],
+"Caudex": [
+{
+"w": "400",
+"f": "Caudex-58f8dd.woff2"
+}
+],
+"Grenze Gotisch": [
+{
+"w": "300 800",
+"f": "GrenzeGotisch-c5bce5.woff2"
+}
+],
+"Spectral": [
+{
+"w": "400",
+"f": "Spectral-6ec190.woff2"
+},
+{
+"w": "600",
+"f": "Spectral-ccd396.woff2"
+}
+],
+"Yatra One": [
+{
+"w": "400",
+"f": "YatraOne-d919fe.woff2"
+}
+],
+"Belleza": [
+{
+"w": "400",
+"f": "Belleza-b420f1.woff2"
+}
+],
+"Syncopate": [
+{
+"w": "400",
+"f": "Syncopate-db4110.woff2"
+}
+],
+"Kumbh Sans": [
+{
+"w": "300 800",
+"f": "KumbhSans-62fc60.woff2"
+}
+],
+"Abril Fatface": [
+{
+"w": "400",
+"f": "AbrilFatface-87dbd6.woff2"
+}
+],
+"Poppins": [
+{
+"w": "400",
+"f": "Poppins-9212f6.woff2"
+},
+{
+"w": "600",
+"f": "Poppins-72993d.woff2"
+}
+],
+"Modak": [
+{
+"w": "400",
+"f": "Modak-0ed4ae.woff2"
+}
+],
+"Urbanist": [
+{
+"w": "300 800",
+"f": "Urbanist-aa575f.woff2"
+}
+],
+"Rubik Mono One": [
+{
+"w": "400",
+"f": "RubikMonoOne-a66f58.woff2"
+}
+],
+"Vollkorn": [
+{
+"w": "400 700",
+"f": "Vollkorn-2b391a.woff2"
+}
+],
+"Epilogue": [
+{
+"w": "300 800",
+"f": "Epilogue-43d9a5.woff2"
+}
+]
+}
