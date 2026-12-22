@@ -35,7 +35,7 @@ const BIZ = {
 BIZ.generico = {label:'Attività su appuntamento', name:'Studio Nova', tag:'Il tuo servizio, su appuntamento', acc:'#3fd4ff', acc2:'#1677ff', who:'Nova',
   svc:[['Primo appuntamento','40 €'],['Pacchetto 5 incontri','160 €'],['Consulenza','Gratuita']], cta:'Prenota ora',
   pings:[['Nuova prenotazione','Giulia, sabato 10:30'],['Promemoria inviato','a 6 clienti di domani'],['Nuova recensione','★★★★★ "Servizio impeccabile!"']],
-  chat:{posto:'Sì! Domani c\'è posto alle 11:00 e alle 16:30. Vuoi che ti fissi l\'appuntamento alle 11:00?', costo:'Il primo appuntamento costa 40 €, il pacchetto da 5 incontri 160 €. La consulenza iniziale è gratuita.', sposta:'Certo. Giovedì posso spostarti alle 15:00 o venerdì alle 10:00. Quale preferisci?', ok:'Fatto! Ti ho prenotato domani alle 11:00. Ti arriva un promemoria la mattina.'}};
+  chat:{posto:'Sì! Domani c\'è posto alle 11:00 e alle 16:30. Vuoi che ti fissi l\'appuntamento alle 11:00?', costo:'Il primo appuntamento costa 40 €, il pacchetto da 5 incontri 160 €. La consulenza iniziale è gratuita.', sposta:'Certo. Posso spostarlo a venerdì alle 10:00. Ti va bene?', ok:'Fatto! Ti ho prenotato domani alle 11:00. Ti arriva un promemoria il giorno prima.', okSposta:'Fatto! Ho spostato il tuo appuntamento a venerdì alle 10:00. Ti arriva un promemoria il giorno prima.'}};
 const bizKey = 'generico';
 
 /* --- Telefono a strati --- */
@@ -597,11 +597,11 @@ $('#kitList').addEventListener('click', e => { const b = e.target.closest('butto
 
 /* --- Assistente demo --- */
 const log = $('#chatLog'), ask = $('#chatAsk');
-const QS = [['posto','Avete posto domani?'],['costo','Quanto costa?'],['sposta','Posso spostare l\'appuntamento di giovedì?'],['ok','Va bene, prenota!']];
-let busy = false, asked = new Set();
+const QS = [['posto','Avete posto domani?'],['costo','Quanto costa?'],['sposta','Posso spostare l\'appuntamento di giovedì?'],['ok','Va bene, confermo!']];
+let busy = false, asked = new Set(), last = '';
 function addMsg(cls, html){ const m = document.createElement('div'); m.className = 'msg ' + cls; m.innerHTML = html; log.appendChild(m); log.scrollTop = log.scrollHeight; return m; }
 function resetChat(){
-  log.innerHTML = ''; asked = new Set(); busy = false;
+  log.innerHTML = ''; asked = new Set(); busy = false; last = '';
   addMsg('a', `Buonasera! Sono l'assistente di ${esc(BIZ[bizKey].name)}. Come posso aiutarti?`);
   renderAsk();
 }
@@ -617,10 +617,13 @@ ask.addEventListener('click', e => {
   addMsg('u', esc(b.textContent));
   $$('button', ask).forEach(x => x.disabled = true);
   const t = addMsg('a', '<span class="typing"><i></i><i></i><i></i></span>');
+  // "Va bene" conferma l'ultima proposta: se ha chiesto di spostare, conferma lo spostamento
+  const moved = q === 'ok' && last === 'sposta' && BIZ[bizKey].chat.okSposta;
+  last = q;
   setTimeout(() => {
-    t.innerHTML = esc(BIZ[bizKey].chat[q]);
+    t.innerHTML = esc(BIZ[bizKey].chat[moved ? 'okSposta' : q]);
     if (q === 'ok') setTimeout(() => {
-      const m = addMsg('sum', `<b>Riepilogo per te, domattina:</b> 1 nuova prenotazione, 0 messaggi da scrivere. Risposta inviata in 2 secondi, mentre eri a cena.
+      const m = addMsg('sum', `<b>Riepilogo per te, domattina:</b> ${moved ? '1 appuntamento spostato' : '1 nuova prenotazione'}, 0 messaggi da scrivere. Risposta inviata in 2 secondi, mentre eri a cena.
         <ul class="auto">${['Orario bloccato nel calendario','Conferma inviata al cliente','Promemoria programmato per il giorno prima','Notifica a te sul telefono'].map(x => `<li><i>✓</i>${x}</li>`).join('')}</ul>`);
       $$('.auto li', m).forEach((li, i) => setTimeout(() => { li.classList.add('done'); log.scrollTop = log.scrollHeight; }, RM ? 0 : 500 + i * 550));
     }, RM ? 0 : 700);
