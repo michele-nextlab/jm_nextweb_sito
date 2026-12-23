@@ -1,0 +1,739 @@
+=== gold-sun
+fonte: Indirizzo e telefono da elenchi pubblici. Nessun sito ufficiale trovato: servizi, prezzi e orari da confermare.
+R ft: "sabbia"
+F Il valore della tessera lo fissate voi, noi lo incidiamo qui.|Oro al minuto|Tagli disponibili|Scegli e conferma. Per la prima tessera|Domande d’oro|Via Giovanni XXIII 69, brilla|Un raggio, a nome tuo|Entra nella miniera|Quando passi all’oro?|Quattro pepite|il tuo oro|Oro a parte
+S Il procedimento|Dalla vena al gioiello|Passo per passo, senza forzare
+? Dove trovo la tessera? :: Nel telefono. Niente cartoncino, niente timbri persi in borsa.
+? Quante sedute alla settimana? :: Al massimo una o due, con almeno due giorni in mezzo. Non è un consiglio, è la regola.
+? Regalate minuti? :: No. I minuti in più non sono un regalo per la pelle.
+--- centro
+[frase] L’oro vero non ha fretta di luccicare.
+[griglia] Come lo riconosci
+- È uniforme :: Senza segni bianchi né macchie.
+- È leggero :: Un tono sopra il tuo, non quattro.
+- Dura :: Perché la pelle è idratata.
+--- testo
+# 0
+& Trascina: i primi minuti valgono più degli ultimi.
+> Saggio :: Si controlla il fototipo.
+> Fusione :: Pochi minuti, occhialini sugli occhi.
+> Raffreddare :: Quarantotto ore, senza eccezioni.
+! Gioielli in cassaforte :: Collane e orologi lasciano il segno. Toglili prima.
+* Ingresso singolo
+* Con tessera
+# 1
+& La luce scende dall’alto, come in miniera.
+> Spogliatoio :: Due minuti.
+> Doccia :: Meno di quanto duri una canzone.
+> Crema :: Prima di rivestirti.
+! Cambia posizione :: Un piede avanti, poi l’altro. Il colore arriva anche dietro le ginocchia.
+* Ingresso singolo
+* Con tessera
+# 2
+& Un riflesso solo, sugli zigomi.
+> Pulito :: Niente trucco né creme profumate.
+> Coperto :: Occhi e labbra protetti.
+> Breve :: Il viso prende colore prima del corpo.
+! Il collo fa parte del viso :: Se lo dimentichi, si nota subito lo stacco.
+* Solo viso
+* Viso e décolleté
+# 3
+~ Quanto oro resta nel flacone :: Sposta i giorni e fai il conto.
+> Lucidare :: Uno scrub ogni dieci giorni.
+> Nutrire :: Crema densa, sera e mattina.
+> Custodire :: Protezione solare quando esci.
+! Le creme aprono e scadono :: Guarda il simbolo del vasetto: dodici mesi, di solito.
+* Preparatore
+* Doposole
+* Idratante
+@ La prima tessera | dono | nav | Come si attiva, cosa contiene
+Una tessera con dentro il calendario
+Non conta solo gli ingressi. Conta i giorni tra uno e l’altro, e se è presto te lo dice.
+[tappe] In tre mosse
+- Attivi :: In centro, con il controllo della pelle.
+- Usi :: Ogni ingresso segna la data.
+- Aspetti :: Fino al giorno verde.
+@ Oro finto | giallo | | Autoabbronzanti e creme colorate
+Brillare senza lampada
+Se la tua pelle non va d’accordo con il sole, il colore si può prendere in prestito.
+[griglia] Perché funzioni
+- Scrub il giorno prima :: Altrimenti viene a chiazze.
+- Poco prodotto :: Meglio due mani leggere.
+- Mani lavate :: Subito. Anche tra le dita.
+@ Novembre a colori | luce | | Vestiti, trucco, pelle dorata
+Cosa sta bene con un filo d’oro
+Il bianco, prima di tutto. Poi il verde scuro e il blu.
+[testo] Un trucco più leggero
+Con un tono in più sulla pelle il fondotinta di settembre non va più bene. Prova a saltarlo: mascara, burro sulle labbra, fine.
+
+=== solevip
+fonte: Indirizzo e telefono da elenchi pubblici. Nessun sito trovato con la nostra ricerca: servizi e orari da confermare.
+R ft: "spalla"
+F Il listino è riservato. Per ora. Lo pubblichiamo appena ce lo date.|Permanenza in cabina|A richiesta|Cabina, giorno, ora: al resto pensa il personale. Linea diretta:|Domande riservate|Via Castello 11, nessun buttafuori|Il tuo nome è in lista|Fatti accompagnare dentro|A che ora ti aspettiamo?|Scegli la cabina|la cabina|Trattamento di favore
+S Il protocollo|Dall’arrivo all’uscita|Tutto già pronto
+? Devo essere socia? :: No. Basta prenotare: da quel momento la cabina porta il tuo nome.
+? Le cabine vengono pulite? :: Dopo ogni persona. Puoi chiedere di vederlo fare.
+? Mi ricordate la crema che uso? :: Sì, se vuoi. La segniamo e la trovi già in cabina.
+--- centro
+[griglia] Privilegi per tutti
+- Niente fila :: Un orario è un orario.
+- Il tuo solito :: Musica, ventola, crema.
+- Un no gentile :: Se è troppo presto per un’altra seduta, te lo diciamo.
+--- testo
+# 0
+& Trascina i minuti: anche i VIP hanno un limite.
+> Accoglienza :: Ti salutiamo per nome, poi il controllo di rito.
+> Privacy :: Porta chiusa, volume tuo.
+> Congedo :: Crema, specchio, due giorni di pausa.
+! Il telefono non prende bene lì dentro :: È il lusso maggiore. Goditelo.
+* Seduta
+* Seduta con crema in cabina
+# 1
+& Una luce calda che ti segue.
+> In piedi :: Senza appoggiarsi.
+> In fretta :: Dentro e fuori in dieci minuti.
+> In ordine :: Specchio grande e spazzola.
+! Porta la biancheria scura :: Le creme macchiano quella chiara. Lo si impara una volta sola.
+* Seduta breve
+# 2
+& Il ritocco che si vede in foto.
+> Primo piano :: Pelle struccata, capelli indietro.
+> Luce :: Mirata, per pochi minuti.
+> Taglio :: Siero e crema protettiva.
+! Prima il viso, poi il parrucchiere :: Mai il contrario: la fascia rovina la piega.
+* Viso
+* Décolleté
+# 3
+~ Riserva personale :: Muovi i giorni: ti avvisiamo prima che finisca.
+> Scelta :: In base alla pelle, non alla pubblicità.
+> Prova :: Una dose in cabina.
+> Scorta :: Un flacone tenuto da parte.
+! Un velo, non uno strato :: La pelle importante è quella che respira.
+* Preparatori
+* Doposole
+* Idratanti viso
+@ Il tuo solito | caffe | nav | Preferenze da salvare una volta sola
+“Il solito?” “Il solito.”
+Un bar dove ti conoscono vale più di uno elegante. Vale anche per un solarium.
+[griglia] Cosa ricordiamo, se ce lo chiedi
+- Musica :: O silenzio.
+- Ventola :: Forte, media, spenta.
+- Crema :: E quella che ti ha dato fastidio.
+- Orario :: Il giovedì alle sette, per esempio.
+@ Nove di sera | sera | | Per chi finisce tardi
+Dopo il turno, prima del divano
+Lavori fino a tardi e tutto chiude alle sette. Dicci quando finisci e vediamo cosa si può fare.
+[testo] Da confermare insieme
+Gli orari serali li decide il centro. Se ci saranno, compariranno qui e in agenda.
+@ Galateo della cabina | nastro | | Regole piccole, per tutti
+Le buone maniere, anche in costume
+Cinque minuti di puntualità fanno felice chi viene dopo.
+[tappe] Piccolo protocollo
+- Prima :: Arriva struccata.
+- Durante :: Occhialini sugli occhi, non sulla fronte.
+- Dopo :: Lascia la porta aperta. La puliamo subito.
+
+=== sun-fashion
+fonte: Indirizzo e telefono da elenchi pubblici, che riportano anche Via Garibaldi 24, Bergamo: sede da confermare. Nessun sito ufficiale trovato.
+R fc: "sabbia"
+R ft: "ombrellone"
+F I cartellini dei prezzi li cuciamo insieme.|Taglia e durata|Varianti colore|Scegli il capo e l’ora. Per una taglia speciale,|Domande in camerino|Via Pinamonte da Brembate 18, vetrina arancione|Ultimo pezzo in vetrina: tu|Guarda la collezione|Che giorno lo indossi?|La collezione|il look|Accessori
+S Il cartamodello|Prova, specchio, cassa|In camerino
+? Che cosa sono le ore più libere? :: Quelle in cui il centro è mezzo vuoto. Venire allora può costarvi meno: lo sconto lo decide il titolare.
+? L’abbronzatura passa di moda? :: Quella esagerata sì, da un pezzo. Un tono naturale mai.
+? Posso venire senza prenotare? :: Puoi provarci. Con la prenotazione però non aspetti.
+--- centro
+[tappe] Mezzo secolo di sole
+- Anni Settanta :: Olio e niente protezione. Bellissime foto, pessima idea.
+- Anni Novanta :: Più scura possibile.
+- Oggi :: Poco, bene, e con la crema.
+--- testo
+# 0
+& Accorcia, allunga: la misura giusta la prende l’operatore.
+> Misure :: Fototipo e abitudini.
+> Prova :: Una seduta corta, per vedere come cade.
+> Ritocchi :: Si aggiusta la volta dopo, non la sera stessa.
+! Il segno del costume è vintage :: Se non ti piace, chiudi le spalline prima di sdraiarti.
+* Classico
+* Con crema attivatrice
+# 1
+& Un colpo di luce, come sul set.
+> Entra :: Senza trucco, senza profumo.
+> Posa :: Braccia su, mento alto.
+> Esci :: E rimetti gli occhiali da sole.
+! Vestiti morbidi, dopo :: I jeans stretti sulla pelle calda no.
+* Breve
+* Brevissima
+# 2
+& Prova la luce di lato: è la più onesta.
+> Fascia :: Capelli indietro.
+> Occhialini :: Piccoli, bruttissimi, obbligatori.
+> Finitura :: Un velo di crema opaca.
+! Il blush lo mette la lampada :: Quel giorno lascia stare la cipria.
+* Viso
+* Viso e spalle
+@ Palette del mese | ombretto | nav | Colori che si accendono sulla pelle dorata
+L’arancio lo porti così
+Una pelle con un po’ di sole cambia i colori che le metti accanto.
+[griglia] Da provare
+- Arancio e fucsia :: Insieme. Fidati.
+- Bianco panna :: Più gentile del bianco ottico.
+- Turchese :: Una cosa piccola, un orecchino.
+@ Le ore vuote | caffe | | Quando il centro è tutto tuo
+Fuori orario, dentro il sole
+Martedì alle dieci, giovedì alle tre. C’è chi lavora a turni e chi ha imparato a scappare.
+[tappe] Come approfittarne
+- Guardi :: La pagina degli orari mostra i momenti più calmi.
+- Prenoti :: In quell’ora il posto c’è quasi sempre.
+- Risparmi :: Quanto, lo stabilisce il centro.
+@ Stile protetto | occhiali | | Occhiali, cappello, crema
+La protezione è un accessorio
+Un cappello a tesa larga non è mai stato fuori moda.
+[testo] Il look completo
+Occhiali con filtro UV certificato, camicia di lino, crema sul dorso delle mani. Le mani dicono l’età prima della carta d’identità.
+
+=== sole-seriate
+fonte: Indirizzo e telefono da elenchi pubblici. Nessun sito trovato: servizi, prezzi e orari da confermare.
+R ft: "luce"
+F I prezzi sorgeranno qui, appena ce li mandate.|Dal primo all’ultimo minuto|Quando farlo|Sorgi, scegli, conferma. Per la prima volta|Domande da prima luce|Via Italia 131, lato est|Domani sorge di nuovo|Vieni a vedere l’alba|A che ora sorgi?|Dall’alba al tramonto|la tua alba|Le ore del giorno
+S Alba, mezzogiorno, tramonto|Una luce alla volta|Dalla prima ora
+? Il controllo online sostituisce quello in centro? :: No, lo prepara. In centro l’operatore rilegge le risposte con te e decide.
+? Cosa succede se vengo prima delle 48 ore? :: Ti offriamo una crema e un nuovo appuntamento. La lampada resta spenta.
+? Posso venire con un’amica? :: Certo. Una cabina a testa.
+--- centro
+[tappe] Una giornata al centro
+- Mattina :: Le prime volte, con tutto il tempo per spiegare.
+- Pausa pranzo :: Docce solari, dentro e fuori.
+- Sera :: Chi esce dal lavoro e vuole dieci minuti di niente.
+--- testo
+# 0
+> Domande :: Le stesse del controllo online, a voce.
+> Sguardo :: Pelle, nei, segni di vecchie scottature.
+> Primo raggio :: Pochissimi minuti, poi si aspetta.
+! Porta il nome dei farmaci :: Basta una foto della scatola. Alcuni non vanno d’accordo con la luce.
+* Controllo
+* Controllo e prima seduta
+# 1
+& Il sole sale piano. Trascina.
+> Lenzuolino :: Pulito, a ogni persona.
+> Penombra :: Gli occhi restano coperti.
+> Risveglio :: Alzati in due tempi.
+! Non mettere la crema solare :: Quella da spiaggia in cabina non serve. Chiedi il prodotto adatto.
+* Seduta
+* Seduta e idratazione
+# 2
+& Luce verticale, come a mezzogiorno.
+> Un minuto :: Per spogliarsi.
+> Pochi altri :: Di luce.
+> Il resto :: Per mettersi la crema con calma.
+! La pausa pranzo è lunga abbastanza :: Meglio mangiare dopo, però.
+* Doccia breve
+# 3
+& Fai scorrere i mesi e guarda quando frenare.
+> Si allunga :: Una seduta ogni dieci, quindici giorni.
+> Si nutre :: La crema lavora più della lampada.
+> Si smette :: Quando arriva il sole vero.
+! A giugno stacca :: Se vai al mare ogni fine settimana, la lampada non ti serve più.
+* Ogni dieci giorni
+* Ogni quindici giorni
+# 4
+~ Dal primo giorno all’ultima goccia :: Trascina e guarda l’ora di riordinare.
+> Prima :: Preparatore, senza profumo.
+> Subito dopo :: Lenitivo.
+> Tutti i giorni :: Idratante, anche quando il colore è svanito.
+! Tienili in borsa, non in macchina :: Il caldo rovina le creme prima della pelle.
+* Preparatori
+* Doposole
+* Protezione solare
+@ Quarantotto ore | sera | nav | Perché tra due sedute si aspetta
+Due giorni non sono un capriccio
+Dopo ogni esposizione la pelle si ripara. Le serve tempo, anche se fuori sembra già tutto a posto.
+[griglia] Nel frattempo
+- Idrata :: Mattina e sera.
+- Copri :: Protezione, se esci al sole.
+- Osserva :: Rossore o prurito? Chiamaci.
+@ Domande scomode | sorriso | | Risposte dritte su rischi e lampade
+La lampada fa male?
+Troppa, sì. I raggi UV invecchiano la pelle e aumentano il rischio di tumori cutanei. Per questo esistono limiti, e noi li rispettiamo.
+[testo] Cosa puoi fare tu
+Vieni solo da maggiorenne, non venire se aspetti un bambino, racconta tutto al controllo. E se hai molti nei, prima il dermatologo.
+@ Il buio serve | letto | | Dormire, il miglior trattamento
+Dopo il tramonto
+Il colore più bello del mondo non batte otto ore di sonno.
+[testo] Una sera qualunque
+Finestra socchiusa, crema sulle gambe, telefono lontano. Al resto pensa la notte.
+
+=== fior-di-donna
+fonte: Indirizzo e telefono da elenchi pubblici; il civico compare come 33 e come 33/B. Nessun sito trovato: servizi, prezzi e orari da confermare.
+R fc: "foglia"
+F Quanto costa ogni fiore lo scrivete voi sul cartellino.|Tempo di fioritura|Nel vaso|Un fiore, un giorno, un’ora. Per comporre un mazzo,|Domande dal vivaio|Via Pietro Spino 33, segui il profumo|Acqua fresca nel vaso|Entra in serra|Quando fiorisci?|Scegli il fiore|il tuo fiore|Il quaderno del giardino
+S Dal bocciolo in poi|Radici, stelo, petali|Come si coltiva
+? I nomi dei fiori sono profumi? :: No, sono i nomi dei trattamenti. Se sei allergica ai pollini puoi venire tranquilla, ma diccelo.
+? Posso regalare due fiori insieme? :: Sì, e il biglietto è uno solo. Si chiama mazzo per questo.
+? Mi aiutate a scegliere per mia madre? :: Dicci se ha sempre freddo, se sta in piedi, se dorme male. Il fiore viene da sé.
+--- centro
+[griglia] Regole da giardiniera
+- Annaffiare poco e spesso :: Meglio mezz’ora al mese che una maratona all’anno.
+- Potare :: Togliere il secco, senza paura.
+- Aspettare :: I bulbi non leggono il calendario.
+--- testo
+# 0
+> Bocciolo :: Viso pulito, ancora chiuso.
+> Schiudersi :: Vapore tiepido, dita leggere.
+> Piena fioritura :: Maschera cremosa e un colorito nuovo.
+! La peonia dura una settimana :: Il viso di più, se la sera lo strucchi.
+* Pelle che tira
+* Pelle spenta
+* Pelle matura
+# 1
+& Tocca l’olio e conta i cerchi, uno per notte dormita.
+> Rametto :: Annusi, chiudi gli occhi.
+> Campo :: Movimenti lunghi, sempre uguali.
+> Sera :: Una coperta e nessuna fretta di andare.
+! Due gocce sul cuscino :: Di lavanda, un’ora prima di dormire. Non di più.
+* Schiena
+* Corpo intero
+* Con olio neutro
+# 2
+> Spine :: Pellicine e unghie rotte, via con dolcezza.
+> Gambo :: Un massaggio che arriva al polso.
+> Petali :: Il colore. Rosa, magari.
+! I guanti da giardino :: Servono anche per lavare i piatti. Lo diciamo da fioriste.
+* Cura
+* Cura e colore
+# 3
+& Fresco come una foglia strofinata.
+> Foglia :: Un gel alla menta, sensazione di freddo.
+> Linfa :: Movimenti dal basso verso l’alto.
+> Riposo :: Gambe sollevate per dieci minuti.
+! Alzale anche a casa :: Appoggiate al muro, la sera, mentre senti la radio.
+* Gambe
+* Gambe e piedi
+# 4
+& Morbido, senza un’ombra.
+> Batuffolo :: Talco leggero sulla pelle asciutta.
+> Strappo :: Breve, con una mano che accompagna.
+> Carezza :: Olio di cotone.
+! Vestiti di cotone, appunto :: Per un giorno lascia nell’armadio il sintetico.
+* Gambe
+* Ascelle
+* Viso
+# 5
+& Smuovi l’acqua: è marzo, più o meno.
+> Terra :: Un pediluvio tiepido per cominciare.
+> Vanga :: La pietra pomice, con giudizio.
+> Fioritura :: Giallo sulle unghie, se ti va.
+! Comincia prima del disgelo :: I piedi di primavera si preparano a febbraio.
+* Cura
+* Con colore
+@ Il linguaggio dei fiori | rose | nav | Cosa stai dicendo quando regali
+Ogni fiore dice qualcosa
+La tradizione gli ha dato un significato. Usalo per scrivere il biglietto.
+[griglia] Piccolo vocabolario
+- Peonia :: Fortuna, e un po’ di timidezza.
+- Lavanda :: Calma. Anche: riposati.
+- Rosa :: Lo sai già.
+- Mimosa :: Forza che sembra fragile.
+@ Serra d’inverno | eucalipto | | Cosa cresce a gennaio
+Sotto la neve qualcosa si muove
+In inverno il giardino sembra fermo. È quando lavora di più.
+[tappe] Tre mesi al chiuso
+- Dicembre :: Rosa: mani screpolate dal freddo.
+- Gennaio :: Peonia: viso secco da termosifone.
+- Febbraio :: Mimosa: si torna ai piedi.
+@ Fiori secchi | bouquet | | Conservare quello che è stato bello
+Tenere un’ora dentro un libro
+Un mazzo si secca, un’ora si ricorda. Ci sono modi per farla durare.
+[testo] Il giorno dopo
+Non correre a recuperare. Tieni la crema della sera, ripeti il profumo che ti è piaciuto, segna la data della prossima volta tra le pagine dell’agenda.
+
+=== vanilla
+fonte: Attività a nome di Moira Ghislotti e servizi da elenchi pubblici e Fresha. Nessun sito ufficiale trovato: prezzi e orari da confermare.
+R ft: "ombretto"
+F Il listino dei gusti lo scrive Moira.|Quanto ci vuole|Gusti|Coppetta o cono? Scegli, segna, vieni. Se hai fretta|Domande al bancone|Via Libertà 84, a Zanica|Ne vuoi ancora un po’?|Assaggia il centro|Quando passi?|Che gusto prendi?|un assaggio|La ricetta completa
+S Dosi e preparazione|Mescolare piano|La ricetta, breve
+? Laminazione o extension? :: La prima incurva le tue ciglia, la seconda ne aggiunge. Se non vuoi manutenzione, la prima.
+? Porto le lenti a contatto, è un problema? :: Toglile prima e porta il contenitore. Le rimetti quando hai finito.
+? C’è un gusto per chi non ha mai fatto niente? :: Sopracciglia. Venti minuti e capisci se ti piace.
+--- centro
+[griglia] Ingredienti
+- Precisione :: Si lavora sui millimetri.
+- Pazienza :: Le ciglia si fanno una a una.
+- Buon gusto :: Sapere quando fermarsi.
+--- testo
+# 0
+~ Un gusto, tre intensità :: Trascina da naturale a pieno.
+& Simulazione: sulla tua palpebra si decide insieme.
+> Base :: Occhi struccati, senza olio.
+> Lavorazione :: Tu dormi, noi contiamo.
+> Riposo :: Un giorno senza vapore.
+! Dormi sulla schiena la prima notte :: Il cuscino schiaccia quello che è appena stato alzato.
+* Laminazione
+* Tinta
+* Extension
+# 1
+~ La glassa sulla torta :: Guarda quanto dura una linea ben fatta.
+> Osservare :: Dove comincia, dove sale, dove finisce.
+> Pulire :: Solo il superfluo.
+> Riempire :: Un po’ di tinta, se manca.
+! Lascia crescere un mese :: Prima di una forma nuova. Con poco impasto non si fa il pane.
+* Forma
+* Tinta
+* Forma e tinta
+# 2
+& Trascina: caramello, non bruciato.
+> Assaggio :: Domande e controllo della pelle.
+> Cottura :: Breve. Ripetiamo: breve.
+> Raffreddamento :: Due giorni sul ripiano.
+! Mai con le ciglia appena fatte :: Lascia passare almeno due giorni.
+* Prima volta
+* Seduta
+# 3
+> Setacciare :: Impurità, trucco, giornata.
+> Montare :: Maschera soffice, leggera come panna.
+> Servire :: Fresco, con un velo di crema.
+! Lo zucchero non va sul viso :: Lo scrub fatto in cucina graffia. Meglio un esfoliante vero.
+* Pulizia
+* Idratazione
+* Pelle che si arrossa
+# 4
+& Premi a lungo: si ammorbidisce, come il burro.
+> Burro :: Karité sciolto tra le mani.
+> Impastare :: Spalle, schiena, fianchi.
+> Lievitare :: Due minuti sotto il telo.
+! Non venire a stomaco pieno :: Un’ora e mezza dopo pranzo è il momento migliore.
+* Schiena
+* Corpo intero
+# 5
+~ Un mese in coppetta :: Muovi i giorni.
+> Scaldare :: Cera appena tiepida.
+> Stendere :: Sottile e uniforme.
+> Staccare :: Un colpo solo.
+! Prendi appuntamento a stomaco tranquillo :: Meno caffè, meno sensibilità. Provare per credere.
+* Gambe
+* Braccia
+* Viso
+@ Un gusto al mese | te | nav | Dodici abbinamenti piccoli
+Il gusto di questo mese
+Una proposta alla volta, scelta in base alla stagione. Poi si cambia.
+[tappe] I prossimi
+- Gennaio :: Panna: viso nutriente.
+- Aprile :: Limone: scrub e gambe.
+- Luglio :: Cocco: idratazione dopo il sole.
+- Ottobre :: Cannella: massaggio caldo.
+@ Il cucchiaino | ombra | | Provare prima di scegliere
+Assaggiare non impegna
+Come in gelateria: un cucchiaino e poi decidi.
+[testo] Come funziona
+Una ciocca di tinta sulle sopracciglia, una prova di crema sul polso, un test su due ciglia. Cinque minuti, e sai già se è il gusto tuo.
+@ Alle sette di mattina | letto | | La routine corta di chi ha dormito poco
+Tre minuti, occhi compresi
+Con ciglia e sopracciglia a posto il trucco del mattino si accorcia da solo.
+[tappe] Cronometro alla mano
+- Primo minuto :: Acqua fresca e crema.
+- Secondo :: Gel sulle sopracciglia.
+- Terzo :: Burro sulle labbra. Caffè.
+
+=== beauty-center-fc
+fonte: Pulizia viso, sugaring e manicure da Fresha; indirizzo e telefono da elenchi pubblici. Nessun sito ufficiale: tutto da confermare.
+R fc: "rametto"
+R ft: "oli"
+F Il prezzo della cuvée si calcola insieme, voce per voce.|Tempo di affinamento|In cantina|Componi e scegli l’ora. Per un abbinamento insolito,|Domande al calice|Via Piave 6, tra i filari|Stappiamo?|Scendi in cantina|Che giorno stappiamo?|Quattro vitigni|la cuvée|Degustazioni
+S Vendemmia, riposo, brindisi|Il metodo|Con i suoi tempi
+? Quanto deve essere lungo il pelo per il sugaring? :: Tre o quattro millimetri bastano. Un po’ meno della cera.
+? Due trattamenti insieme durano il doppio? :: No. Mentre la maschera lavora sul viso, le mani sono già pronte.
+? Lo zucchero appiccica? :: Si toglie con un panno umido, senza oli né residui.
+--- centro
+[tappe] Come si fa un buon appuntamento
+- Vitigno :: Scegli il trattamento principale.
+- Assemblaggio :: Aggiungi quello che ci sta accanto.
+- Riposo :: Un margine di dieci minuti, sempre.
+--- testo
+# 0
+> Pressatura :: Dolce. Si toglie il trucco senza strofinare.
+> Fermentazione :: Vapore, estrazione dove serve.
+> Sui lieviti :: La maschera resta quanto deve.
+! Non toccarla per due giorni :: Il vino mosso si rovina. Una pelle appena pulita anche.
+* Leggera
+* Profonda
+# 1
+~ Zucchero, acqua, limone :: Trascina le settimane e guarda la ricrescita.
+> Pasta :: Si scalda tra le dita, a temperatura di pelle.
+> Verso :: Si toglie seguendo il pelo, tira meno.
+> Panno :: Acqua tiepida e fine.
+! Niente deodorante quel giorno :: Se fai le ascelle, aspetta l’indomani.
+* Gambe
+* Ascelle
+* Inguine
+# 2
+> Potatura :: Unghie corte e pari.
+> Rugiada :: Olio sulle cuticole.
+> Etichetta :: Il colore, magari un rosso di annata.
+! Attenta al calice :: Le bollicine non rovinano lo smalto, lavare i bicchieri sì.
+* Manicure
+* Manicure con colore
+* Durante la maschera viso
+# 3
+& La superficie si increspa: è la pelle che risponde.
+> Temperatura :: Pietre tiepide, mai bollenti.
+> Rotazione :: Un quarto di giro alla volta, come le bottiglie.
+> Sboccatura :: L’ultimo passaggio, deciso.
+! Un’ora prima niente bollicine :: Dopo, invece, quando vuoi.
+* Trattamento
+* Massaggio
+@ Abbinamenti | brindisi | nav | Quattro coppie collaudate
+Cosa va con cosa
+Non tutto si può fare lo stesso giorno. Questi sì.
+[griglia] Provati per orario
+- Viso e mani :: Un’ora e un quarto.
+- Sugaring e corpo :: Prima il corpo, poi lo zucchero.
+- Mani e piedi :: Se siete in due a lavorare, in un’ora.
+- Viso e sugaring :: Solo se non sono la stessa zona.
+@ Settembre | foglie | | La vendemmia della pelle
+Il mese in cui si raccoglie
+Dopo l’estate la pelle ha preso tutto: sole, sale, vento. È ora di selezionare.
+[testo] Il nostro settembre
+Una pulizia profonda, una settimana di creme semplici, poi un trattamento per il colorito. In quest’ordine.
+@ Riserva | rosso | | Gli appuntamenti lunghi
+Due ore e mezza, senza guardare fuori
+La riserva è l’appuntamento che ti concedi due volte l’anno.
+[tappe] In sequenza
+- Corpo :: Per scaldarsi.
+- Viso :: Con maschera lunga.
+- Mani :: Durante la maschera.
+- Uscita :: Con calma, tra i vigneti è già sera.
+
+=== maura-estetica
+fonte: Su Fresha il centro compare come Centro Estetico Liliana e Maura: nome da confermare. Indirizzo e telefono da elenchi pubblici. Nessun sito ufficiale trovato.
+R ft: "riva"
+F Prezzi: ne mettiamo uno sopra l’altro quando ce li date.|Il peso del tempo|Pesi leggeri|Appoggia qui il tuo nome. Se vuoi essere avvisata a voce,|Domande che pesano poco|Via Dernago 23, posa la borsa|Uno spazio vuoto, per te|Vieni a posare i sassi|Quando ti alleggerisci?|Cosa togliamo oggi?|il posto|In equilibrio
+S Un sasso alla volta|Togliere, togliere, togliere|Piano, con ordine
+? Come funziona la lista d’attesa? :: Lasci nome, giorno e fascia oraria. Se qualcuna disdice, ti arriva un messaggio.
+? Se rifiuto il posto perdo il turno? :: No. Resti in lista per la volta dopo.
+? Fate epilazione con il filo? :: Su Fresha è indicata tra i servizi. Chiedi conferma al telefono.
+--- centro
+[frase] La cosa più difficile da togliere è la fretta.
+[griglia] Cosa resta fuori dalla porta
+- La borsa :: C’è un gancio.
+- L’orologio :: C’è il nostro.
+- Il telefono :: C’è la suoneria spenta.
+--- testo
+# 0
+> Peso :: Quello del trucco e della polvere.
+> Vapore :: La pelle lascia andare.
+> Leggerezza :: Un tonico, una crema, basta.
+! Due prodotti in meno :: Prova a togliere, prima di comprare il terzo siero.
+* Pulizia completa
+* Pulizia e maschera
+# 1
+& Tieni premuto. Il sasso affonda, poi si alza.
+> Appoggiare :: Pietre calde ai lati della schiena.
+> Sciogliere :: Pollici lungo i muscoli, senza forzare.
+> Togliere :: Una pietra, poi l’altra.
+! Il collo parla :: Se gira male da giorni, sentine il medico prima di noi.
+* Schiena
+* Schiena e gambe
+* Con pietre calde
+# 2
+& La pelle vecchia se ne va a cerchi.
+> Granelli :: Sale fine in olio.
+> Acqua :: Tiepida, a panni.
+> Aria :: La pelle asciuga da sola.
+! Meno è meglio :: Ogni due settimane, non ogni due giorni.
+* Corpo
+* Braccia e gambe
+# 3
+~ Un pensiero che torna tra un mese :: Trascina i giorni.
+> Preparare :: Pelle asciutta.
+> Tirare :: Di colpo, vicino alla pelle.
+> Lasciare :: In pace fino a sera.
+! Metti la data sul calendario :: Così davvero non ci pensi più.
+* Gambe
+* Inguine
+* Viso
+# 4
+& Lascia i chilometri nel catino.
+> Fermarsi :: Dieci minuti, piedi a bagno.
+> Limare :: Duroni e unghie.
+> Ripartire :: Con un passo diverso.
+! Cambia scarpe ogni giorno :: Un paio riposa, l’altro lavora. I talloni se ne accorgono.
+* Pedicure
+* Pedicure con smalto
+@ Lungo il Garza | lago | nav | Una passeggiata prima o dopo
+Vieni dieci minuti prima, a piedi
+Il torrente attraversa il paese. Camminare un poco prepara meglio di qualunque musica.
+[tappe] Piccolo giro
+- Prima :: Parcheggia lontano, apposta.
+- Dopo :: Torna piano, con le spalle nuove.
+@ L’equilibrio dei sassi | mare | | Costanza, non forza
+Perché la torre sta in piedi
+Nessun sasso è incollato. Ognuno trova il suo punto e ci resta.
+[griglia] Tre punti d’appoggio
+- Poco :: Un trattamento, non cinque.
+- Spesso :: Una volta al mese.
+- Sempre lì :: Stesso giorno, se si può.
+@ Posto libero | strada | | Quando si libera un’ora all’improvviso
+Mercoledì alle quattro, qualcuna ha disdetto
+Succede. A volte è la fortuna di chi era in lista.
+[testo] Come tenersi pronte
+Scrivi nella lista le fasce in cui puoi arrivare in mezz’ora. Se abiti a Nave hai un vantaggio.
+
+=== estetica-maristella
+fonte: Indirizzo e telefono da elenchi pubblici. Non abbiamo trovato altro: servizi, prezzi e orari da confermare.
+R ft: "acqua"
+F Le tariffe del porto le decidete voi.|Tempo di navigazione|A bordo|Punta un giorno sulla carta. Oppure via radio, cioè|Domande in alto mare|Via Silvio Pellico 35, luce accesa|Il faro è acceso|Sali a bordo|Quando attracchi?|Cinque rotte|la rotta|Carte nautiche
+S Partenza, mare, approdo|Diario di bordo|La rotta, tratto per tratto
+? Come funziona il promemoria? :: Dici quando sei venuta l’ultima volta. Contiamo noi le settimane e ti scriviamo.
+? Posso spegnerlo? :: Sì, rispondendo stop. Il faro resta acceso lo stesso.
+? Bagnolo è lontano dal mare. Perché le barche? :: Per il nome. Maristella, stella del mare. Il parcheggio però è vero.
+--- centro
+[tappe] Come si tiene la rotta
+- Un punto :: L’ultima volta che sei venuta.
+- Una distanza :: Quattro settimane, o quelle giuste per te.
+- Una luce :: Il messaggio che arriva al momento giusto.
+--- testo
+# 0
+> Salsedine :: Si toglie quello che si è depositato.
+> Bonaccia :: Maschera e silenzio.
+> Orizzonte :: Una pelle più chiara, più distesa.
+! L’acqua del rubinetto è dura :: Se il viso tira, prova una settimana con un latte detergente.
+* Pulizia
+* Idratazione
+* Luce
+# 1
+~ La marea torna ogni quattro settimane :: Muovi i giorni e vedi quando.
+> Secca :: Pelle asciutta, si parte.
+> Onda corta :: Strappi rapidi, uno dietro l’altro.
+> Calma piatta :: Crema e riposo.
+! Non accorciare con il rasoio :: Si perde la rotta e si ricomincia da capo.
+* Gambe
+* Inguine
+* Ascelle
+# 2
+> Scafo :: Unghia pulita e opaca.
+> Vernice :: Due strati sottili, lampada.
+> Varo :: Olio, e puoi rimettere le mani in tasca.
+! Se si solleva, non navigare :: Vieni: si toglie bene e si rifà.
+* Colore pieno
+* French
+* Rimozione
+# 3
+& Tocca l’acqua: niente onde alte, promesso.
+> Bagnasciuga :: Piedi in ammollo.
+> Scoglio :: I talloni ruvidi, limati con pazienza.
+> Coperta :: Un telo caldo intorno alle caviglie.
+! Mezzo numero in più :: Scarpe strette e unghie sane non vanno d’accordo.
+* Cura
+* Cura e smalto
+# 4
+& Premi, come si preme una vela contro il vento.
+> Ancora :: Ci si ferma.
+> Corrente :: Le mani seguono la schiena.
+> Stelle :: Occhi chiusi, si contano.
+! Vieni quando sei al limite :: Anzi, una settimana prima.
+* Schiena
+* Gambe stanche
+* Corpo intero
+@ Il porto | baia | nav | Perché tornare sempre nello stesso posto
+Un porto serve a chi parte
+Tornare vuol dire non dover spiegare ogni volta da capo.
+[griglia] Cosa ritrovi
+- La tua scheda :: Allergie, colori, abitudini.
+- Il tuo orario :: Se ne hai uno preferito.
+- La stessa voce :: Quella che ti chiede come è andata.
+@ Notte serena | alba | | Rituale breve della sera
+Quando il cielo è limpido
+Quattro minuti prima di dormire, da fare in quest’ordine.
+[tappe] Rotta notturna
+- Struccarsi :: Anche se hai sonno.
+- Crema :: Viso, poi quello che resta sulle mani.
+- Luce spenta :: La stella c’è lo stesso.
+@ Bussola | luce | | Se non sai da dove cominciare
+Hai perso il nord?
+Una domanda alla volta, e la direzione viene fuori.
+[griglia] Punti cardinali
+- Nord :: Pelle spenta? Viso.
+- Sud :: Piedi stanchi? Pedicure.
+- Est :: Mattina di corsa? Semipermanente.
+- Ovest :: Fine giornata? Massaggio.
+
+=== beauty-house
+fonte: Indirizzo e due numeri da elenchi pubblici. Nessun sito ufficiale trovato: tecnologie, servizi e orari da confermare.
+R ft: "cappotti"
+F Il conto di casa lo facciamo insieme, stanza per stanza.|Quanto ti fermi|In questa stanza trovi|Suona, scegli la stanza, accomodati. Citofono:|Domande sulla soglia|Via Padana Superiore 232, il campanello con il cuore|C’è posto a tavola|Fai il giro della casa|Quando passi da casa?|In quale stanza entri?|la stanza|Il resto della casa
+S Entra, siediti, resta|Vita di casa|Che cosa si fa qui dentro
+? Che tecnologie usate? :: Le elenchiamo qui con il loro nome vero, quando ce le confermate. Niente sigle misteriose.
+? Posso vedere le stanze prima? :: Sì. Un giro della casa si fa volentieri, senza prenotare niente.
+? C’è parcheggio? :: Da confermare. Nella versione finale metteremo anche la foto dell’ingresso.
+--- centro
+[griglia] Le regole della casa
+- Si bussa :: Prima di entrare in una stanza, sempre.
+- Si spiega :: Ogni apparecchio, prima di accenderlo.
+- Si saluta :: All’arrivo e all’uscita.
+--- testo
+# 0
+> Accendi la lampada :: Si guarda la pelle da vicino.
+> Scegli la mensola :: Trattamento manuale o con apparecchio, secondo il caso.
+> Chiudi la porta :: Venti minuti in cui nessuno entra.
+! Niente retinolo la sera prima :: Se usi prodotti forti, sospendili qualche giorno e diccelo.
+* Pulizia avanzata
+* Luminosità
+* Rughe d’espressione
+# 1
+~ Una stanza da visitare più volte :: Le sedute in fila, con una verifica a metà.
+& Esempio di programma. Il numero vero si decide in consulenza.
+> Misurare :: Un punto di partenza, scritto.
+> Lavorare :: Apparecchio e mani, una dopo l’altra.
+> Rimisurare :: Alla quarta seduta.
+! Se non cambia niente, si cambia stanza :: Non ha senso insistere per abitudine.
+* Gambe
+* Addome
+* Braccia
+# 2
+> Cappotto :: Lo appendi, ti siedi.
+> Chiacchiere :: Cosa vorresti, cosa hai già provato.
+> Pianta della casa :: Ti disegniamo un percorso possibile.
+! Fai la domanda stupida :: Di solito è quella giusta.
+* Prima visita
+* Seconda opinione
+# 3
+> Tavolino :: Due mani, una lampada, una tazza.
+> Forbicine :: Unghie e cuticole.
+> Vassoio dei colori :: Troppi, lo sappiamo.
+! Le mani si curano parlando :: È la stanza più rumorosa della casa, e va bene così.
+* Mani
+* Piedi
+* Mani e piedi
+# 4
+& Lancia un pensiero nell’acqua. Fatto, è affondato.
+> Posa :: Telefono, chiavi, lista della spesa.
+> Chiudi :: L’anta del ripostiglio.
+> Dimentica :: Fino all’uscita.
+! Scrivi la lista prima di entrare :: Una cosa scritta smette di girare in testa.
+* Dieci minuti prima del trattamento
+# 5
+& L’acqua si ferma da sola. Anche tu.
+> Una sedia :: All’aria, se è bella stagione.
+> Un bicchiere :: Acqua, tisana.
+> Nessun orario :: Per dieci minuti.
+! Non guidare subito :: Dopo un massaggio i riflessi sono ancora sul lettino.
+* Dieci minuti dopo il trattamento
+@ La cucina | te | nav | Cosa beviamo, cosa consigliamo
+In ogni casa si finisce in cucina
+Una tisana prima, una dopo. E qualche consiglio che non sta in un barattolo.
+[griglia] Sul tavolo
+- Acqua :: Più di quella che bevi adesso.
+- Frutta :: Quella di stagione, senza tabelle.
+- Sale :: Meglio nello scrub che nel piatto.
+@ Le chiavi | chiavi | | Appuntamento fisso, porta sempre aperta
+Avere le chiavi di un posto
+Chi viene ogni mese non dovrebbe ricominciare ogni volta dal citofono.
+[tappe] Come averle
+- Scegli un giorno :: Il primo giovedì, per esempio.
+- Lo teniamo :: Fino a due giorni prima.
+- Salti un mese? :: Le chiavi restano tue.
+@ Vicini di casa | insieme | | Venire in due, o in tre
+Porta chi vuoi, ci stringiamo
+La casa è fatta di stanze diverse apposta.
+[testo] Stessa ora, stanze diverse
+Una al viso, una al salotto, l’altra in terrazza. Vi ritrovate all’ingresso. Scrivilo nella prenotazione, così le stanze sono pronte.

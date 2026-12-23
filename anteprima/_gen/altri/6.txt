@@ -1,0 +1,857 @@
+=== centro-estetico-petite-maison
+fonte: Attività di Ragnoli Alessandra; pulizia viso, filo e microdermoabrasione da elenchi pubblici e Fresha. Nessun sito ufficiale trovato: da confermare.
+R fc: "cappotti"
+F Il listino è appeso in cucina. Ce lo date e lo copiamo qui.|Quanto resti da noi|Nel cassetto|Suona pure. Stanza, giorno, ora; oppure, dal telefono di casa,|Domande sullo zerbino|Via Valverde 4/6, persiane aperte|La porta è solo accostata|Entra, fa freddo fuori|Quando ti apriamo?|Fai il giro delle stanze|la stanza|In soffitta
+S Permesso, avanti, grazie|Come si sta qui|Senza fretta, senza corridoi
+? Chi mi riceve? :: Alessandra. È il bello dei posti piccoli.
+? La lista dei prodotti finiti la fate voi? :: Sì. Ci dici cosa hai portato a casa e quando, e prima che finisca ti scriviamo.
+? Posso venire solo a ritirare una crema? :: Certo. Telefona prima, così non trovi Alessandra con le mani occupate.
+--- centro
+[griglia] In una casa piccola
+- Un attaccapanni solo :: Quindi una persona alla volta.
+- Una voce sola :: Dalla prenotazione al saluto.
+- Una pentola sempre calda :: L’acqua per la tisana.
+--- testo
+# 0
+> Accomodati :: La poltrona è quella vicino alla finestra.
+> Appoggia la testa :: Vapore, pulizia, mani calde.
+> Resta ancora un po’ :: La maschera ha bisogno di compagnia.
+! La federa si cambia :: Due volte a settimana. La pelle del viso ci dorme sopra.
+* Pulizia del viso
+* Microdermoabrasione
+* Idratazione
+# 1
+& Mescola piano, con un dito.
+> Pesare :: Sale, zucchero, un cucchiaio d’olio.
+> Impastare :: Direttamente sulla pelle.
+> Sciacquare :: Con acqua tiepida e un canovaccio pulito.
+! La ricetta di casa va bene per i gomiti :: Non per il viso, e mai su pelle appena depilata.
+* Scrub
+* Impacco
+* Scrub e impacco
+# 2
+& Premi piano, che di là si sente.
+> Tende :: Chiuse.
+> Coperta :: Quella buona.
+> Mani :: Lente, dal collo in giù.
+! Togli gli orecchini all’ingresso :: C’è una ciotolina apposta.
+* Schiena
+* Corpo
+# 3
+~ Un mese in bagno :: Trascina e guarda quando bussare di nuovo.
+> Acqua calda :: Per aprire i pori.
+> Cera :: Poca, tiepida.
+> Asciugamano :: Morbido, tamponando.
+! La doccia un’ora prima, non dopo :: E niente creme fino a domani.
+* Gambe
+* Con il filo, sul viso
+* Ascelle
+# 4
+> Stretta di mano :: Si capisce subito se hanno freddo.
+> Vassoio :: Lima, bastoncino, tre colori scelti.
+> A presto :: Crema sul dorso e sei pronta per il prossimo ciao.
+! Una crema accanto alle chiavi :: La metti ogni volta che esci.
+* Manicure
+* Smalto
+@ La mensola | prodotti | nav | Cosa tenere, cosa buttare
+Apri l’armadietto del bagno
+Facciamo ordine insieme. Quasi tutto quello che c’è dentro è scaduto da un pezzo.
+[griglia] Tre mucchi
+- Tieni :: Quello che hai usato questo mese.
+- Regala :: Mai aperto, ancora buono.
+- Butta :: Aperto da più di un anno.
+@ Il campanello | uscita | | Venire la prima volta
+Suona una volta sola
+Non c’è una sala d’attesa con le riviste. C’è una porta, e dietro qualcuno che ti aspettava.
+[tappe] Appena dentro
+- Il cappotto :: Lo prendiamo noi.
+- Due chiacchiere :: In piedi, poi sedute.
+- La stanza :: Ti accompagniamo.
+@ Domenica in famiglia | te | | Piccoli regali tra parenti
+Un regalo che passa di mano in mano
+La suocera, la cugina, la zia che ha già tutto.
+[testo] Il pacchetto
+Una crema scelta bene e un’ora in salotto. Il biglietto lo scrivi tu, il nastro lo mettiamo noi.
+
+=== lo-specchio
+fonte: Attività di Andreis Cecilia secondo gli elenchi pubblici. Nessun sito ufficiale trovato: servizi, prezzi e orari da confermare.
+R fc: "s1"
+F Il prezzo sarà riflesso qui, appena ce lo date.|Tempo di posa|Sfumature|Scegli il giorno e l’ora in cui guardarti. A voce,|Domande allo specchio|Contrada Santa Chiara 31, a due passi|Lo specchio ha posto per una|Attraversa la contrada|Quando ti guardi?|Che cosa vedi?|il riflesso|Altri riflessi
+S Guardare, scegliere, riconoscersi|Dalla cornice al centro|Con un’altra luce
+? L’analisi del colore si fa davvero in centro? :: È tra i servizi da confermare. Online è un gioco utile, dal vivo servono luce naturale e teli veri.
+? Si arriva in auto? :: Siamo nel centro storico: meglio a piedi. Controlla gli accessi prima di partire.
+? Il corpo si può prenotare insieme al viso? :: Sì. Prima il corpo, poi il viso, così esci già a posto.
+--- centro
+[griglia] Tre specchi diversi
+- Quello del bagno :: Luce dall’alto, sempre cattivo.
+- Quello dell’ascensore :: Fretta e neon.
+- Il nostro :: Luce di fronte, un minuto di pazienza.
+--- testo
+# 0
+> Appannato :: Vapore, e i contorni si ammorbidiscono.
+> Pulito :: Estrazione leggera, tonico.
+> Lucido :: Crema, poi ti guardi.
+! Allontanati di un passo :: La distanza giusta è quella di chi ti parla.
+* Pulizia
+* Pulizia e maschera
+# 1
+& Premi. Fuori c’è la contrada, qui no.
+> Pietra :: Muri spessi, rumori lontani.
+> Legno :: Il lettino, l’odore dell’olio.
+> Lana :: La coperta, alla fine.
+! Vieni a piedi :: I venti minuti nel centro storico fanno già metà del massaggio.
+* Schiena
+* Trattamento corpo
+# 2
+> Tono :: Freddo o caldo? Si guarda il polso.
+> Prova :: Due colori, uno per mano.
+> Scelta :: Quello che fa sembrare la pelle riposata.
+! Il nude giusto non si vede :: Se sembra smalto, è quello sbagliato.
+* Manicure
+* Manicure e colore
+# 3
+& Specchiati nell’acqua. Aspetta che si fermi.
+> Un tè :: O un bicchiere d’acqua.
+> Una sedia :: Accanto alla finestra.
+> Un’occhiata :: Allo specchio, prima di uscire. L’ultima.
+! Fatti un complimento :: Uno, preciso. Ad alta voce se sei sola.
+* Compresa in ogni appuntamento
+@ Tonalità | palette | nav | Primavera, estate, autunno, inverno
+Quattro stagioni per il viso
+L’armocromia divide i colori in quattro famiglie. È un orientamento, non una legge.
+[griglia] In breve
+- Primavera :: Caldi e chiari. Pesca, corallo.
+- Estate :: Freddi e morbidi. Malva, azzurro polvere.
+- Autunno :: Caldi e profondi. Ruggine, oliva.
+- Inverno :: Freddi e netti. Bianco, rubino.
+@ La contrada | sera | | Un giro prima o dopo
+Vieni un quarto d’ora prima
+Brescia, qui dentro, cammina piano.
+[testo] Tra una vetrina e l’altra
+Lascia l’auto fuori dal centro e fatti due strade a piedi. Guarda in alto: i cortili migliori hanno il portone socchiuso.
+@ Luce giusta | luce | | Come illuminare lo specchio di casa
+La colpa è quasi sempre della lampadina
+Cambiala, prima della crema.
+[tappe] In tre mosse
+- Di fronte :: Mai sopra la testa.
+- Calda ma non gialla :: Sulla scatola leggi quattromila kelvin.
+- Due, ai lati :: Così spariscono le ombre.
+
+=== estetica-igea
+fonte: Filo e trucco da Fresha; elenchi pubblici riportano anche Via IV Novembre 6 e il numero 334 112 5392: da confermare. Nessun sito ufficiale trovato.
+R fc: "foglia"
+F Prezzi sani, li scriviamo insieme.|Un tempo per ogni cosa|Rimedi|Di’ cosa ti serve e quando. Se vuoi parlare con Bruna o Tea,|Domande di buon senso|Via XXV Aprile 1, all’ombra della vite|Oggi come stai?|Conosci Bruna e Tea|Quando ti prendi cura?|La cura, parte per parte|la cura|Buone abitudini
+S Pulire, nutrire, proteggere|La pratica|Cose semplici, in fila
+? Siete un centro medico? :: No. Facciamo estetica. Se vediamo qualcosa che non ci convince, ti diciamo di andare dal medico.
+? Posso chiedere sempre di Bruna, o sempre di Tea? :: Sì. Scrivi il nome nella prenotazione.
+? La scheda va compilata ogni volta? :: Una volta sola. Poi chiediamo soltanto se è cambiato qualcosa.
+--- centro
+[griglia] Bruna e Tea, a quattro mani
+- Mani pulite :: Prima di tutto il resto.
+- Strumenti in ordine :: Uno per una, poi si puliscono.
+- Orecchie aperte :: Metà della cura è ascoltare.
+--- testo
+# 0
+> Lavare :: Con un prodotto senza schiuma.
+> Nutrire :: Quello che la pelle chiede a tavola e in vaso.
+> Proteggere :: Un velo sottile, anche d’inverno.
+! Dormire :: Non lo vendiamo, ma è la crema migliore.
+* Pulizia
+* Nutrimento
+# 1
+& Sfiora la pelle: risponde a cerchi.
+> Gambe :: Dal piede al ginocchio, sempre in su.
+> Schiena :: Ai lati della colonna, mai sopra.
+> Riposo :: Cinque minuti distesa.
+! Alzati ogni ora :: Una passeggiata fino alla finestra vale una seduta.
+* Gambe
+* Schiena
+# 2
+& Acqua e sale, come si è sempre fatto.
+> Osservare :: Unghie, talloni, tra le dita.
+> Pulire :: Con strumenti puliti.
+> Consigliare :: Scarpe, calze, creme.
+! Se hai il diabete dillo subito :: Alcune cose spettano al podologo, e te lo diremo.
+* Cura completa
+* Unghie
+# 3
+> Pelle :: Crema, guanti, meno disinfettante.
+> Unghie :: Corte e sane prima che colorate.
+> Colore :: Se vuoi. Se no, un lucido.
+! Le mani di chi lavora in vigna :: Un impacco la sera, con guanti di cotone. Dieci minuti.
+* Cura
+* Colore
+# 4
+& La luce radente trova anche i peli più corti.
+> Prova :: Un angolo piccolo, per vedere come reagisce.
+> Gesto :: Breve, sulla pelle tesa.
+> Sollievo :: Compressa di camomilla.
+! Prendi la pillola o una cura nuova? :: Diccelo: la pelle può diventare più sensibile.
+* Cera
+* Filo sul viso
+# 5
+~ Quanto dura una buona abitudine :: Muovi i giorni.
+> Una cosa sola :: Ti diciamo cosa fare per prima.
+> Per un mese :: Senza aggiungere altro.
+> Poi si vede :: E magari se ne aggiunge un’altra.
+! Leggi la data :: Sul fondo del vasetto c’è scritto quanti mesi dura da aperto.
+* Un consiglio
+* Un prodotto da portare via
+@ La coppa e il serpente | rose | nav | Da dove viene il nome Igea
+Una dea che lavava le mani
+Figlia di Asclepio, dio della medicina. Lui guariva, lei cercava di non far ammalare nessuno.
+[testo] Perché ci piace
+Prevenire non fa rumore. È un gesto piccolo, tutti i giorni, che nessuno vede. Igea ha una statua, ma l’avrebbe scambiata con un sapone buono.
+@ Una giornata sana | luce | | Dal mattino alla sera
+Non serve cambiare vita
+Bastano sei cose, e tre le fai già.
+[tappe] Mattina, giorno, sera
+- Al risveglio :: Un bicchiere d’acqua.
+- Prima di uscire :: Protezione sul viso.
+- A metà giornata :: Due passi.
+- Prima di cena :: Mani e piedi, un minuto.
+- Prima di dormire :: Struccarsi.
+@ Tra le vigne | foglie | | Pelle all’aria aperta, tutto l’anno
+Chi lavora fuori lo sa
+Vento, sole, terra. La Franciacorta è bellissima e un po’ ruvida.
+[griglia] Per chi sta all’aperto
+- Labbra :: Un burro in tasca.
+- Collo :: Il punto che tutti scordano.
+- Mani :: Guanti da lavoro, poi crema.
+
+=== elisir-di-bellezza
+fonte: Viso e trucco da Fresha; indirizzo e cellulare da elenchi pubblici. Nessun sito ufficiale trovato: microdermoabrasione, prezzi e orari da confermare.
+R ft: "siero"
+F La formula del prezzo è in mano vostra.|Tempo di infusione|Dosaggi|Ingrediente, giorno, ora. Se la ricetta è complicata,|Domande in ampolla|Viale Valtenesi 13, si sente ribollire|L’ampolla è tiepida|Entra nel laboratorio|Quando la prepariamo?|Cinque ingredienti|la dose|Appunti dal laboratorio
+S Pesare, mescolare, attendere|Preparazione|La formula, riga per riga
+? L’elisir esiste? :: No. Esistono pochi ingredienti buoni, usati bene e al momento giusto.
+? Il risultato del quiz è affidabile? :: È un suggerimento. La formula definitiva nasce guardandoti.
+? Truccate anche? :: Su Fresha risulta di sì. Lo confermiamo e, se c’è, si aggiunge alla ricetta.
+--- centro
+[tappe] Quaderno dell’alchimista
+- Osservazione :: Pelle di tipo misto, stagione fredda.
+- Ipotesi :: Troppi prodotti insieme.
+- Esperimento :: Toglierne due.
+- Risultato :: Si legge tra un mese.
+--- testo
+# 0
+> Macinare :: La punta leviga strato dopo strato.
+> Filtrare :: L’aspirazione porta via la polvere.
+> Stabilizzare :: Siero calmante e protezione.
+! Instabile alla luce :: Per due settimane schermo solare, anche dietro il vetro.
+* Dose leggera
+* Dose piena
+# 1
+& Avvicina la luce e guarda cosa si deposita.
+> Sciogliere :: Trucco e sebo, con un olio.
+> Separare :: Le impurità, una alla volta.
+> Raffreddare :: Impasto d’argilla chiara.
+! Non aggiungere alcol :: I tonici che pizzicano seccano. Pizzicare non vuol dire funzionare.
+* Pelle grassa
+* Pelle secca
+# 2
+~ Reazione lenta :: Sette settimane, un passaggio per volta.
+& Sequenza d’esempio.
+> Catalizzatore :: Il massaggio, che scalda.
+> Reagente :: Un gel fresco.
+> Prova del nove :: Camminare. Quella la fai tu.
+! Diffida di chi scrive definitivo :: In natura non c’è niente di definitivo, nemmeno il marmo.
+* Gambe
+* Gambe e fianchi
+# 3
+~ Niente cera, niente residui :: Guarda la linea nel tempo.
+> Un filo :: Cotone puro.
+> Una torsione :: Ed è già uno strumento.
+> Un risultato :: Pulito, anche sui peli chiari.
+! Attenta alla pelle con acne attiva :: Lì il filo aspetta. Prima si calma.
+* Labbro
+* Mento
+* Sopracciglia
+# 4
+& Tocca la superficie. Densità perfetta.
+> Tiepido :: Trentasette gradi, come te.
+> Denso :: Scivola senza correre.
+> Dolce :: Mandorla, di solito.
+! Solubile in acqua, la stanchezza :: Bevi un litro in più quel giorno.
+* Schiena
+* Corpo intero
+@ Ingredienti | fiori | nav | Cinque nomi che trovi sulle etichette
+Che cosa c’è nel flacone
+Quattro parole strane e una che conosci già.
+[griglia] Tavola degli elementi
+- Acido ialuronico :: Trattiene l’acqua.
+- Vitamina C :: Aiuta il colorito. Teme la luce.
+- Niacinamide :: Calma e uniforma.
+- Glicerina :: Economica e bravissima.
+@ Formule sbagliate | cipria | | Miscele da non fare in casa
+Alcune cose non si mescolano
+Il bagno non è un laboratorio, anche se di sera sembra.
+[griglia] Mai insieme
+- Limone e sole :: Macchie.
+- Bicarbonato e viso :: Altera la barriera della pelle.
+- Due esfolianti la stessa sera :: Rosso garantito.
+@ Il numero uno | sole | | L’ingrediente che batte tutti
+Dopo secoli di ricerche, eccolo
+Costa poco, si trova ovunque e quasi nessuna lo mette ogni giorno.
+[testo] La protezione solare
+D’inverno, con le nuvole, in macchina. Se devi scegliere un solo flacone, scegli quello. Gli alchimisti ci sarebbero rimasti male.
+
+=== estetica-shanti
+fonte: Attività di Passanisi Lucia; trucco da Fresha, indirizzo e telefono da elenchi pubblici. Nessun sito ufficiale trovato: da confermare.
+R fc: "sauna"
+F Il prezzo arriverà. Con calma.|Il tempo di un respiro lungo|Vie|Respira. Poi scegli cosa, il giorno, l’ora. Oppure|Domande a bassa voce|Villaggio Ferrari 25/g, dove il rumore finisce|C’è silenzio, vieni|Entra piano|Quando ti fermi?|Cinque modi di fermarsi|la pace|Restare nella calma
+S Inspira, trattieni, espira|Un respiro alla volta|Lentamente
+? Devo saper meditare? :: No. Devi solo sdraiarti.
+? È un centro di massaggi indiani? :: No, è un centro estetico. Il nome è sanscrito, le mani sono di Brescia.
+? Se mi viene da piangere? :: Capita, quando ci si ferma. I fazzoletti sono lì accanto.
+--- centro
+[frase] La calma non si trova. Si lascia arrivare.
+[tappe] Appena entri
+- Le scarpe :: Restano sulla porta.
+- La voce :: Si abbassa da sola.
+- Il respiro :: Ti accorgi di averne uno.
+--- testo
+# 0
+& Premi finché espiri. Poi lascia.
+> Inspira :: Le mani si posano.
+> Trattieni :: Il tempo di sentire dove tira.
+> Espira :: E la schiena scende.
+! Non aiutare :: Il braccio lo solleviamo noi. Tu lascialo pesare.
+* Lento
+* Con olio
+* Collo e testa
+# 1
+> Chiudi gli occhi :: Un panno tiepido sulla fronte.
+> Lascia la mandibola :: È lì che si stringe la giornata.
+> Resta :: Sotto la maschera non succede niente. Bellissimo.
+! Stacca i denti :: Adesso. Labbra chiuse, denti staccati. Fallo ogni volta che te ne ricordi.
+* Pulizia
+* Maschera e massaggio
+# 2
+& Sposta la luce come si sposta un pensiero.
+> Pelle nuda :: Quasi.
+> Un’ombra :: Sulle palpebre, color terra.
+> Un punto :: Di luce, al centro.
+! Trucco leggero, spalle basse :: La seconda conta di più.
+* Luminoso
+* Per una sera
+# 3
+& Luce sulla pelle. Nessun rumore.
+> Espira :: È il momento dello strappo.
+> Ancora :: Con lo stesso ritmo.
+> Fresco :: Calendula, e una pausa.
+! Il dolore va col fiato :: Chi trattiene il respiro sente il doppio.
+* Gambe
+* Inguine
+* Ascelle
+# 4
+& Un cerchio, poi un altro. Contali.
+> Terra :: I piedi, che toccano il pavimento tutto il giorno.
+> Acqua :: Tiepida, con sale.
+> Aria :: Le dita si aprono.
+! Cammina scalza sull’erba :: Appena la stagione lo permette. Tre minuti.
+* Mani
+* Piedi
+* Mani e piedi
+@ Respirare in quattro | mare | nav | Un esercizio, un minuto
+Quattro dentro, sei fuori
+Puoi farlo adesso, alla scrivania, senza che nessuno se ne accorga.
+[tappe] Un minuto
+- Quattro :: Entra l’aria, la pancia si alza.
+- Uno :: Fermati.
+- Sei :: Esce piano, come da una cannuccia.
+- Di nuovo :: Cinque volte.
+@ Dopo il massaggio | caffe | | Tenere la calma fino a sera
+Non rovinare tutto con la prima telefonata
+La pace dura quanto la difendi.
+[griglia] Per qualche ora
+- Il telefono :: Ancora in borsa.
+- La radio :: Spenta, nel tragitto.
+- La cena :: Semplice, calda.
+- Il letto :: Prima del solito.
+@ Silenzio in due | insieme | | Venire con qualcuno senza parlare
+Stare vicini e zitti
+È una prova d’amicizia piuttosto seria.
+[testo] Come si fa
+Stesso orario, due lettini, nessuna parola finché non ci si riveste. Poi un tè, e di solito si parla meglio.
+
+=== fonte-della-bellezza
+fonte: Servizi e valutazione da Treatwell: 4,8 su 185 recensioni alla nostra ultima lettura. Nessun sito ufficiale trovato: prezzi e orari da confermare.
+D storia: ["Chi si fida, torna"]
+R chi: ["Per una ceretta la fiducia conta più di ogni pubblicità. Le recensioni su Treatwell lo raccontano meglio di noi.","Chi torna non deve più ricordarsi quando: ci pensiamo noi."]
+D prova: ["4,8 su 5 su Treatwell, con 185 recensioni","https://www.treatwell.it/en/place/fonte-della-bellezza-1/"]
+R ft: "bagno"
+F I prezzi su Treatwell ci sono: li riportiamo dopo il vostro ok.|Il tempo di uno strappo|Zone|Zona, giorno, ora. Se hai un dubbio sul pelo,|Domande che non osi fare|Via Cipro 82, a Brescia Due|La prossima volta è già segnata|Conosci la fonte|Era ora, vero?|Che zona facciamo?|la ceretta|Tra una volta e l’altra
+S Senza giri di parole|Prima, strappo, dopo|Come va, davvero
+? Mi vergogno un po’, è normale? :: Normalissimo. Dopo due minuti non ci pensi più. Noi non ci abbiamo mai pensato.
+? Posso farla con il ciclo? :: Sì, con un assorbente interno. Però la pelle è più sensibile: se puoi, sposta di qualche giorno.
+? Come funziona il promemoria? :: Segni l’ultima ceretta e ti scriviamo quando il pelo è della lunghezza giusta.
+--- centro
+[griglia] Perché tornano
+- Veloci :: Ma non sbrigative.
+- Discrete :: Una porta chiusa e un telo.
+- Pulite :: Spatole nuove, sempre.
+--- testo
+# 0
+~ Dal lunedì liscio al venerdì di un mese dopo :: Trascina.
+> Caviglia :: Si parte dal basso.
+> Ginocchio :: Piegato, è il punto difficile.
+> Coscia :: Strisce lunghe, e hai finito.
+! Il ginocchio si fa a gamba piegata :: Anche col rasoio. Smetterai di tagliarti.
+* Mezza gamba
+* Gamba intera
+* Cosce
+# 1
+& Luce morbida, porta chiusa.
+> Quanto :: Sgambatura, brasiliana, totale. Lo dici tu.
+> Come :: Cera a bassa temperatura, zone piccole.
+> Dopo :: Biancheria di cotone, niente palestra.
+! Tre volte e poi cambia :: La prima fa male, la seconda meno, la terza chiacchieri.
+* Sgambata
+* Brasiliana
+* Totale
+# 2
+~ Tutto insieme, una volta al mese :: Guarda le settimane che guadagni.
+> Braccia :: Dieci minuti.
+> Ascelle :: Cinque.
+> Schiena, pancia, viso :: Il tempo che serve, nell’ordine che vuoi.
+! Le ascelle hanno peli in due direzioni :: Per questo da sola viene male.
+* Braccia
+* Ascelle
+* Schiena
+* Viso
+# 3
+~ Aperti già alla sveglia :: Trascina da naturale a piene.
+& Illustrazione: il volume si sceglie sulle tue ciglia.
+> Isolare :: Una ciglia vera alla volta.
+> Applicare :: Una extension, un punto di colla.
+> Pettinare :: E poi ancora cento.
+! Struccati senza olio :: L’olio scioglie la colla. Acqua micellare, passata piano.
+* Prima applicazione
+* Ritocco
+* Rimozione
+# 4
+> Già che sei qui :: Il viso, che di solito aspetta.
+> Trenta minuti in più :: Pulizia e maschera.
+> Esci completa :: Gambe, occhi, faccia.
+! Baffetto e pulizia, giorni diversi :: Sulla stessa pelle, una cosa per volta.
+* Pulizia
+* Trattamento viso
+@ Lunghezza giusta | pelo | nav | Il chicco di riso, e altre misure
+Lungo come un chicco di riso
+Mezzo centimetro. Se è più corto la cera scivola, se è più lungo tira.
+[griglia] A occhio
+- Si sente ma non si vede :: Troppo presto.
+- Un chicco di riso :: Perfetto.
+- Si pettina :: Vieni oggi.
+@ Peli incarniti | sali | | Come evitarli, come trattarli
+Quel puntino rosso
+È un pelo che ha sbagliato strada. Quasi sempre la ritrova da solo.
+[tappe] Con pazienza
+- Dopo tre giorni :: Scrub leggero.
+- Ogni sera :: Crema.
+- Mai :: Aghi, unghie, pinzette.
+- Se fa pus o duole :: Dal medico.
+@ La prima ceretta | sorriso | | Per chi non l’ha mai fatta
+Da zero, a qualsiasi età
+Sedici anni o sessanta: la prima volta ha le stesse domande.
+[testo] Cosa ti consigliamo
+Comincia da mezza gamba. Vieni con pantaloni larghi, senza crema addosso. Se sei minorenne serve il consenso di un genitore.
+
+=== diamond-nails
+fonte: Spa pedicure da Fresha; indirizzo e cellulare da elenchi pubblici. Nessun sito ufficiale trovato: servizi, prezzi e orari da confermare.
+R ft: "marmo"
+F I carati li pesate voi, i prezzi li scriviamo qui.|Tempo di taglio|Montature|Pietra, giorno, ora. Per un taglio fuori catalogo,|Domande con la lente|Via Mascagni 16, luce di sinistra|La vetrina si apre|Entra nell’atelier delle unghie|Quando brilli?|Scegli la pietra|la brillantezza|Scrigno
+S Grezzo, taglio, lucido|Al banco del tagliatore|Faccia dopo faccia
+? Le forme più resistenti quali sono? :: Ovale e tonda. Gli angoli vivi della quadrata si scheggiano prima.
+? Il disegno che faccio qui lo portate in salone? :: Sì. Forma, colore e finitura arrivano con la prenotazione.
+? I brillantini si staccano? :: Se sono sigillati bene durano quanto il gel. Attenta ai maglioni.
+--- centro
+[griglia] Le quattro qualità
+- Taglio :: La forma, simmetrica da ogni lato.
+- Colore :: Pieno, senza righe.
+- Purezza :: Niente bolle, niente polvere.
+- Peso :: Il minimo possibile.
+--- testo
+# 0
+~ Quattro tagli, quattro luci :: Scegli la forma e gira il colore.
+> Grezzo :: L’unghia com’è, opacizzata.
+> Sbozzo :: Struttura in gel, più spessa al centro.
+> Taglio :: Lima fine, linee gemelle.
+! La lunghezza giusta non supera il dito :: Più di metà del letto dell’unghia, e la leva si rompe.
+* Nuovo set
+* Copertura
+* Riparazione
+# 1
+> Base :: Sottile come una lamina.
+> Pietra :: Colore, in due passaggi.
+> Brillantatura :: Lucido e lampada.
+! Lontano dal cloro le prime ore :: Poi puoi tuffarti quanto vuoi.
+* Tinta unita
+* Effetto gatto
+* French
+# 2
+& Rompi la superficie, è una gemma liquida.
+> Fonte :: Acqua calda e sali.
+> Miniera :: Scrub, lima, pazienza.
+> Gioiello :: Massaggio, poi il colore.
+! Una spa ogni sei settimane :: Il piede cambia pelle più lentamente della mano.
+* Spa pedicure
+* Spa pedicure con semipermanente
+# 3
+~ Una pietra sola, al posto giusto :: Scegli il disegno, poi il fondo.
+> Schizzo :: A matita, su carta.
+> Incastonatura :: Pinzetta, una goccia di gel.
+> Riflesso :: Muovi la mano sotto la lampada.
+! Un dettaglio per mano :: Due gioielli si guardano, dieci si confondono.
+* Strass
+* Linee sottili
+* Marmo
+* Oro
+# 4
+~ Prima che si veda la montatura :: Trascina le settimane.
+> Pulire :: Via il vecchio strato lucido.
+> Colmare :: La mezzaluna alla base.
+> Rilucidare :: Come il primo giorno.
+! Segna la terza settimana :: Dalla quarta il peso è tutto in punta.
+* Ritocco
+* Ritocco con cambio colore
+@ I tagli | rosa | nav | Quale forma per quale mano
+Guarda la mano, poi scegli
+Le dita corte e quelle lunghe non portano la stessa pietra.
+[griglia] Consigli da banco
+- Dita corte :: Ovale, medio-lunga.
+- Dita lunghe :: Quadrata morbida.
+- Mani che lavorano :: Tonda, cortissima, lucida.
+- Mani teatrali :: Ballerina. Ovviamente.
+@ Anelli | anelli | | Unghie e gioielli insieme
+Oro giallo, oro bianco, argento
+L’anello lo porti tutti i giorni, lo smalto tre settimane. Meglio che vadano d’accordo.
+[testo] Abbinare
+Con l’oro giallo vanno i rossi caldi, i beige, il verde bosco. Con l’argento i rosa freddi, il grigio, il blu notte. Con la fede, tutto.
+@ Lucidare | crema | | Manutenzione a casa
+Come si pulisce un diamante
+Con acqua tiepida e uno spazzolino. Con le unghie è lo stesso.
+[tappe] Una volta a settimana
+- Spazzolino morbido :: Sotto le punte.
+- Olio :: Una goccia per dito.
+- Panno :: E tornano a riflettere.
+
+=== jt-nails-boutique
+fonte: Gel, extension, acrilico e spa pedicure da Fresha; elenchi pubblici riportano anche il 338 833 3415. Nessun sito ufficiale trovato: da confermare.
+R ft: "palette"
+F I cartellini sono ancora bianchi: li compilate voi.|In camerino|Collezione|Scegli il reparto, il giorno e l’ora. Per una richiesta speciale,|Chiedi alla commessa|Via Guzzanica 62, la vetrina di marmo|C’è un vestito per le tue mani|Entra in boutique|Quando fai shopping?|I reparti|il tuo capo|Fuori catalogo
+S Prova, scelta, pacchetto|In camerino|Dal cassetto alle dita
+? La tessera vale per tutto? :: Per i ritocchi e gli allungamenti. Le regole precise le scrive la titolare.
+? Posso cambiare idea sul colore a metà? :: Prima della lampada sì. Dopo, è venduto.
+? Fate anche solo la rimozione? :: Sì, anche di lavori fatti altrove. Serve un po’ di pazienza e niente tenaglie.
+--- centro
+[griglia] Il servizio in boutique
+- Si prova :: I colori su una tip, vicino alla tua pelle.
+- Si consiglia :: Anche di non comprare.
+- Si incarta :: Con olio, crema e un promemoria.
+--- testo
+# 0
+~ Il capo base del guardaroba :: Prova forma e colore, senza uscire dal negozio.
+> Stoffa :: Gel morbido, segue il movimento dell’unghia.
+> Cucitura :: Sigillato ai bordi.
+> Stiratura :: Lucido a specchio.
+! Il nude si abbina a tutto :: Se hai un matrimonio e un trasloco nello stesso mese, prendi quello.
+* Copertura
+* Allungamento
+* Baby boomer
+# 1
+~ Tessuto tecnico :: Forme lunghe, che reggono. Scegline una.
+> Polvere e liquido :: Si impastano al momento.
+> Scultura :: Sul modellino, senza stampo.
+> Rifinitura :: Lima grossa, media, fine.
+! Meno flessibile, più robusto :: Se batti le unghie sul tavolo, è il tuo reparto.
+* Set corto
+* Set lungo
+* Ritocco
+# 2
+~ Prêt-à-porter :: Pronte in fretta. Cambia forma e guarda.
+> Taglia :: Dieci misure diverse, una per dito.
+> Vestibilità :: Si appoggiano e si fissano con il gel.
+> Orlo :: Si accorciano come vuoi tu.
+! Leggere vuol dire anche delicate :: Per aprire una lattina usa un cucchiaino.
+* Corte
+* Medie
+* Lunghe
+# 3
+~ Pezzi unici :: Scegli la fantasia, poi il fondo.
+> Moodboard :: Le foto che hai salvato alle due di notte.
+> Bozza :: Su una tip. Ti piace?
+> Esecuzione :: A mano, nessuna copia uguale.
+! Un motivo che gira su due unghie :: Metà cuore qui, metà lì. Visto da vicino è una sciocchezza bellissima.
+* Disegno piccolo
+* Set completo
+* A tema
+# 4
+& Il reparto dove si abbassa la voce.
+> Poltrona :: La più comoda del negozio.
+> Vasca :: Calda, con sali.
+> Asciugamano :: Morbido, piegato bene.
+! Vieni con le scarpe aperte :: Oppure porta le infradito. Il colore fresco non va nello stivale.
+* Spa pedicure
+* Spa pedicure e colore
+@ Nuovi arrivi | fucsia | nav | I colori di questa stagione
+Appena esposti
+La vetrina cambia quattro volte l’anno. Le mani possono cambiare più spesso.
+[griglia] In vetrina adesso
+- Rosso vinile :: Lucido come una borsa.
+- Grigio perla :: Per chi dice di non mettere colori.
+- Verde bottiglia :: Con il cappotto cammello.
+- Rosa cipria :: Il best seller di sempre.
+@ Tenere bene i capi | mani | | Istruzioni di lavaggio per unghie
+Leggi l’etichetta
+Anche le unghie hanno le loro istruzioni, solo che nessuno le legge.
+[tappe] Istruzioni di lavaggio
+- Trenta gradi :: Acqua non bollente.
+- Niente candeggina :: Senza guanti.
+- Non strizzare :: Non usarle come leva.
+- Trattare con olio :: La sera.
+@ Buono boutique | dono | | Regalare un set
+Taglia unica, va bene a tutte
+Un regalo che non si sbaglia: niente numeri, niente resi.
+[testo] Nel pacchetto
+Il buono con il nome, una lima, un campione d’olio. Chi lo riceve sceglie da sé forma e colore, provandoli qui.
+
+=== il-bello-delle-unghie
+fonte: Gel da Fresha; indirizzo e cellulare da elenchi pubblici. Nessun sito ufficiale trovato: servizi, prezzi e orari da confermare.
+R fc: "salotto"
+F Il bello dei prezzi chiari: arrivano appena ce li date.|Ore sedute bene|Il bello di scegliere|Cosa, quando, a che ora. Se ti si è appena rotta un’unghia,|Il bello di chiedere|Via San Lazzaro 6, il bello di passarci|Il bello deve ancora venire|Vieni a vedere il bello|Quando le facciamo belle?|Il bello di ognuna|le unghie|Il bello viene dopo
+S Prima il giusto, poi il bello|Il bello di farle bene|Senza saltare niente
+? Mi scrivete voi per il ritocco? :: Sì. Tre settimane dopo ricevi un messaggio con un posto già proposto. Basta dire sì.
+? Le riparazioni si pagano? :: Una scheggia piccola nei primi giorni di solito no. La regola la decide lo studio.
+? Mangio le unghie da sempre. Si può fare qualcosa? :: Sì, partendo da una copertura corta. E da un po’ di pazienza reciproca.
+--- centro
+[tappe] Il bello del calendario
+- Giorno uno :: Unghie nuove, le guardi al semaforo.
+- Giorno quindici :: Ancora perfette.
+- Giorno ventuno :: Messaggio. Un posto, un’ora.
+- Giorno ventitré :: Di nuovo giorno uno.
+--- testo
+# 0
+~ Il bello è che si prova prima :: Quattro forme, otto colori, la tua idea.
+> Pulire bene :: Metà della tenuta è qui.
+> Stendere poco :: Il gel in eccesso si solleva.
+> Limare il giusto :: Fino a quando non si sente lo scalino.
+! Il pollice si rompe per primo :: È quello che apre tutto. Tienilo un millimetro più corto.
+* Gel colorato
+* Gel trasparente
+* French
+# 1
+~ Il bello di averle lunghe domani :: Scegli la forma, noi mettiamo i millimetri.
+> Misurare :: Ogni dito ha la sua.
+> Allungare :: Con la cartina o con la tip.
+> Bilanciare :: Il peso va al centro, non in punta.
+! Parti da un centimetro :: Scrivere messaggi con tre è uno sport.
+* Corte
+* Medie
+* Lunghe
+# 2
+> Poco tempo :: Meno di un’ora.
+> Poco spessore :: Resta la tua unghia.
+> Tanti colori :: Il difficile è fermarsi.
+! Fotografa il flacone :: Così tra tre settimane non diciamo “era un rosso”.
+* Mani
+* Piedi
+* Cambio colore
+# 3
+~ Il brutto comincia alla quarta :: Trascina le settimane e fermati prima.
+> Togliere :: Solo il lucido e i sollevamenti.
+> Riempire :: Lo spazio cresciuto.
+> Rifare bello :: Anche con un altro colore.
+! Non tirare i bordi alzati :: Tieni un cerotto in borsa e telefonaci.
+* Ritocco
+* Ritocco e nuova forma
+# 4
+> Cuticole :: Ammorbidite, mai tagliate a vivo.
+> Pelle :: Uno scrub allo zucchero.
+> Olio :: Il bello che non si vede.
+! Il bello delle mani nude :: Un mese all’anno senza niente. Non serve all’unghia, serve a te.
+* Manicure
+* Trattamento pelle secca
+@ Pronto intervento | rosa | nav | Se si rompe di sabato sera
+Si è rotta. Niente panico
+Respira, cerca una lima e un cerotto.
+[tappe] Nei prossimi cinque minuti
+- Non strappare :: Nemmeno se pende.
+- Lima il bordo :: Quel tanto che non si impigli.
+- Copri :: Cerotto, senza stringere.
+- Scrivi :: Con una foto. Lunedì si sistema.
+@ Unghie corte | nere | | Il bello di chi le porta piccole
+Corte è una scelta
+Chi suona, cucina, scala o ha un neonato lo sa.
+[griglia] Belle lo stesso
+- Tonde e lucide :: Un classico.
+- Colore scuro :: Sul corto è perfetto.
+- Un puntino :: Alla base. Fine.
+@ San Lazzaro | portici | | Cosa fare nel quartiere mentre aspetti l’amica
+Il bello di essere in centro
+Lei fa il gel, tu hai due ore.
+[testo] Due ore a Bergamo
+Un caffè, una libreria, la salita verso le mura se il tempo tiene. Quando torni ha le unghie nuove e un sacco di cose da raccontarti.
+
+=== nail-nail
+fonte: Gli elenchi pubblici riportano anche una sede in Largo Porta Nuova 12, 366 430 0977: da confermare. Nessun sito ufficiale trovato.
+D tel2: 366 430 0977
+R ft: "brindisi"
+F Prezzi prezzi: appena ce li date li scriviamo due volte.|Tempo tempo|Di questo e di quello|Una scelta per mano, un giorno, un’ora. Se preferisci dire pronto pronto,|Domande domande|Due passi due, ed eccoci|Toc toc, è aperto|Vieni vieni|Quando quando?|Tutto due volte|mani e mani|Ancora ancora
+S Uno e due e|Destra e sinistra|Fatto fatto
+? Perché due volte Nail? :: Perché le mani sono due. E perché una sola volta suonava triste.
+? Il codice amica come lo mando? :: Lo copi dalla pagina e lo incolli dove vuoi. Vale per te e per lei.
+? Due colori diversi costano il doppio? :: No no.
+--- centro
+[griglia] Regole doppie
+- Due poltrone :: Vicine vicine.
+- Due opinioni :: La tua e quella della tua amica.
+- Due sedi :: Sant’Alessandro e Porta Nuova. La seconda va confermata.
+--- testo
+# 0
+> Liscia liscia :: Niente pieghe, niente bolle.
+> Piena piena :: Colore fino ai bordi.
+> Lucida lucida :: Ti ci specchi il rossetto.
+! Asciutta non vuol dire pronta :: Aspetta la seconda lampada prima di cercare le chiavi.
+* Un colore
+* Due colori
+* Trasparente
+# 1
+~ Tre settimane e tre settimane :: Trascina e conta.
+> Su :: Si alza il lucido.
+> Giù :: Si riempie la ricrescita.
+> Su e giù :: Lima, lima, lima.
+! Portala, che si fa insieme :: Se lei le ha fatte lo stesso giorno, il ritocco cade lo stesso giorno. Magia del calendario.
+* Refill
+* Refill e colore
+# 2
+~ Un disegno di qua, uno di là :: Scegli, cambia, ricambia.
+> Tu dici fiore :: Lei dice fulmine.
+> Noi diciamo sì :: A tutte e due.
+> Poi vi copiate :: Succede sempre.
+! Fatevene mezzo a testa :: Un disegno che si completa mettendo le mani vicine.
+* Piccolo piccolo
+* Grande grande
+# 3
+> Bagno :: Tiepido, cinque minuti.
+> Forma :: Prima la destra, poi la sinistra. O al contrario se sei mancina.
+> Crema :: E un cinque. Piano.
+! La mano che scrive si rovina prima :: Dalle una passata di crema in più.
+* Manicure
+* Manicure e massaggio
+# 4
+& Splash splash.
+> Piede uno :: In acqua.
+> Piede due :: Anche lui.
+> Dieci dita :: Tutte dello stesso colore, o anche no.
+! Sandali e calzini, mai mai :: Dopo tutto questo lavoro, per favore.
+* Pedicure
+* Pedicure e colore
+# 5
+~ Sinistra rossa, destra blu :: Prova sul serio, è divertente.
+> Indecisa :: Bene.
+> Molto indecisa :: Meglio.
+> Decisa :: Due, allora.
+! Stessa luminosità, tinta diversa :: Due toni forti insieme funzionano, uno forte e uno smorto no.
+* Una mano per colore
+* Alternate
+* Dieci diverse
+@ Gemelle | insieme | nav | Abbinamenti per due amiche
+Uguali uguali, ma non troppo
+Idee per uscire di qui e farsi riconoscere.
+[griglia] Coppie
+- Sole e luna :: Giallo tu, blu lei.
+- Caffè e latte :: Marrone e crema.
+- Ciliegie :: Una per una, sull’anulare.
+- Domanda e risposta :: Un punto interrogativo e uno esclamativo.
+@ Giro giro | s1 | | Prima e dopo, in Via Sant’Alessandro
+Due vetrine, due spritz, due mani nuove
+La via è fatta per camminare. Prima guardi, dopo ti guardano.
+[tappe] Un sabato pomeriggio
+- Alle tre :: Vetrine.
+- Alle quattro :: Unghie, insieme.
+- Alle sei :: Aperitivo, reggendo bene il bicchiere.
+@ Da sola sola | luce | | Per chi non ha voglia di compagnia
+E se vengo da sola?
+Benissimo benissimo. L’altra poltrona ci mettiamo la borsa.
+[testo] Silenzio silenzio
+Cuffie, un podcast, nessuna domanda. Dillo quando prenoti e la lima farà l’unico rumore.
+
+=== verde-salvia
+fonte: Indirizzo e due cellulari da elenchi pubblici e Fresha. Nessun sito ufficiale trovato: servizi, prezzi e orari da confermare.
+R fc: "patio"
+R ft: "sole"
+F Il prezzo cresce qui, appena lo piantate.|Luce, acqua, tempo|Varietà|Luce o cura? Poi giorno e ora. Per capire cosa ti serve oggi,|Domande dal balcone|Via dei Caniana 4, il vaso accanto alla porta|C’è un posto al sole. E uno all’ombra|Entra in serra|Che tempo fa da te?|Luce o cura?|la tua luce|Vita da balcone
+S Luce, acqua, riparo|Come si cura una pianta|Con moderazione
+? Come faccio a sapere se oggi è giornata di luce? :: Rispondi al controllo. Se la pelle è arrossata, secca o reduce da un trattamento, oggi è giornata di cura.
+? I trattamenti usano la salvia? :: Non lo sappiamo ancora: lo chiediamo al centro. Il nome, per ora, è un’idea di equilibrio.
+? Ho due numeri, quale chiamo? :: Quello in alto. L’altro lo teniamo da confermare.
+--- centro
+[griglia] Il metodo del vaso
+- Guardare la foglia :: Prima di annaffiare.
+- Girare il vaso :: Un po’ di luce per parte.
+- Aspettare :: Che la terra si asciughi.
+--- testo
+# 0
+& Sposta i minuti. Una foglia bruciata non torna verde.
+> Finestra :: Si controlla quanta luce regge la pelle.
+> Mezz’ombra :: Pochi minuti, occhi coperti.
+> Riparo :: Due giorni almeno.
+! Mai a mezzogiorno pieno :: Vale per i gerani e per te. Dopo la lampada niente sole forte.
+* Prima volta
+* Seduta
+# 1
+> Spolverare :: Come le foglie larghe, con un panno umido.
+> Nebulizzare :: Acqua, siero, niente profumo.
+> Concimare :: Una crema ricca, poca.
+! La pelle beve la sera :: Metti la crema su viso ancora umido.
+* Pulizia
+* Idratazione
+# 2
+& Annaffia piano, a cerchi.
+> Sfogliare :: Lo scrub toglie il secco.
+> Bagnare :: Olio leggero.
+> Rinverdire :: Un massaggio di dieci minuti.
+! Prima della lampada, con anticipo :: Due giorni. La pelle nuova è tenera.
+* Scrub
+* Massaggio
+* Scrub e massaggio
+# 3
+~ Ricresce, come tutto :: Trascina i giorni e programma.
+> Potare :: Al momento giusto, non prima.
+> Medicare :: Un gel fresco sul taglio.
+> Tenere all’ombra :: Quarantotto ore senza sole.
+! Scrivi le date sul vaso :: Epilazione qui, lampada là. Mai sulla stessa riga.
+* Gambe
+* Ascelle
+* Inguine
+# 4
+& L’acqua arriva dal basso, come nei sottovasi.
+> Radici :: I piedi. Si comincia da lì.
+> Rami :: Le mani.
+> Gemme :: Le unghie, corte o colorate.
+! Le radici strette soffrono :: Anche in una scarpa.
+* Mani
+* Piedi
+* Tutto
+@ Diario del balcone | lavanda | nav | Un piccolo gesto per ogni mese
+Dodici mesi, un vaso
+Quello che fai per la salvia, fallo per te.
+[tappe] Appunti
+- Gennaio :: Poca luce, poca acqua, molta crema.
+- Aprile :: Si toglie il secco.
+- Luglio :: Ombra nelle ore calde.
+- Ottobre :: Si rientra in casa.
+@ Senza sole | verde | | Per chi non può o non vuole la lampada
+Ci sono piante che amano l’ombra
+Felci, muschi, e un sacco di persone.
+[griglia] Belle anche così
+- Pelle chiara :: Non va corretta.
+- Colore graduale in crema :: Se proprio ti va.
+- Protezione :: Ogni giorno, anche in città.
+@ Verde a tavola | caffe | | Idee semplici, senza diete
+La salvia sta bene col burro
+Non diamo diete. Diamo consigli da vicina di balcone.
+[testo] Tre cose verdi
+Un’insalata al giorno, una camminata sotto gli alberi, un vaso da curare. La terza è quella che fa ricordare le altre due.

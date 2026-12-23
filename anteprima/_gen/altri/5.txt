@@ -1,0 +1,455 @@
+=== sara-beauty
+fonte: Su Fresha il centro compare come Sara Nails & Beauty: nome da confermare. Indirizzo e cellulare da elenchi pubblici. Nessun sito ufficiale trovato.
+R fc: "salonerosa"
+F I prezzi al minuto? No, a trattamento. Appena Sara ce li dà.|Il cronometro|Se hai qualche minuto in più|Dicci quanto tempo hai, poi giorno e ora. Se sei già in macchina|Domande da trenta secondi|Viale Repubblica 34, arrivi e parcheggi il tempo|Hai ancora un minuto?|Entra un momento|Quanti minuti hai?|Che buco hai in agenda?|il momento|Nei ritagli
+S Parte il tempo|Minuto per minuto|Inizio, metà, fine
+? E se arrivo con cinque minuti di ritardo? :: Si accorcia il massaggio alle mani, non il lavoro. L’ora di uscita resta quella.
+? Posso venire con il passeggino? :: Sì. Avvisa, così lasciamo libero l’angolo giusto.
+? Fate le unghie in gel? :: Il profilo su Fresha parla di unghie. Quali tecniche, lo confermiamo con Sara.
+--- centro
+[tappe] Un’ora rubata bene
+- 14:05 :: Li hai lasciati a danza.
+- 14:12 :: Sei seduta.
+- 14:55 :: Hai le unghie nuove.
+- 15:00 :: Sei davanti alla palestra. Puntuale.
+--- testo
+# 0
+~ Dieci minuti che durano tre settimane :: Trascina e controlla.
+> Minuto uno :: Si pettinano e si guardano.
+> Minuto quattro :: Filo o pinzetta.
+> Minuto nove :: Gel freddo e specchio.
+! Tra un ritocco e l’altro, niente :: Le tue mani lontane dalle pinzette per tutto il mese.
+* Sopracciglia
+* Baffetto
+# 1
+& Gira la luce: ufficio, aperitivo, foto di classe.
+> Dieci minuti :: Pelle in ordine.
+> Dieci minuti :: Occhi.
+> Dieci minuti :: Bocca, sguardo d’insieme, via.
+! Tieni un rossetto in macchina :: Uno solo. Risolve il semaforo prima dell’appuntamento.
+* Trucco leggero
+* Trucco sera
+# 2
+> Primo quarto :: Struccare e guardare.
+> Secondo e terzo :: Pulire, poi la maschera.
+> Ultimo quarto :: Massaggio, quello che si ricorda.
+! Metti la sveglia ogni mese :: Un’ora su settecento. Si trova.
+* Pulizia
+* Trattamento idratante
+# 3
+> Venti minuti :: Via il vecchio.
+> Quaranta :: Preparazione e forma.
+> Trenta :: Colore e lampada.
+! Scegli il colore nell’attesa del verde :: Al semaforo, sì. Così in poltrona non perdi tempo.
+* Semipermanente
+* Rinforzo
+* Rimozione e nuovo colore
+# 4
+& Tocca la tazza d’acqua: per una volta nessuno ti chiama.
+> Prima tisana :: Viso.
+> Seconda :: Unghie.
+> Terza :: Quella la bevi e basta.
+! Una volta l’anno prendi ferie per questo :: Mezza giornata. Scrivi impegno di famiglia.
+* Viso, unghie e sopracciglia
+@ L’attesa dei figli | strada | nav | Cosa ci sta durante sport e catechismo
+Li accompagni, e poi?
+Settantacinque minuti in auto a guardare il telefono, oppure qui.
+[griglia] Per durata
+- Nuoto, quarantacinque minuti :: Trucco o sopracciglia, con margine.
+- Calcio, un’ora e mezza :: Semipermanente.
+- Catechismo, un’ora :: Viso.
+@ Prima della campanella | caffe | | La mattina, appena lasciati a scuola
+Otto e venti: silenzio
+Li hai salutati, il lavoro inizia alle dieci. Questo buco ha un nome: tuo.
+[testo] Da chiedere a Sara
+Gli orari di apertura al mattino vanno confermati. Se si può, lo leggerai qui.
+@ In tre minuti a casa | crema | | Mantenere il lavoro fatto
+Il tempo di un’acqua che bolle
+Mentre aspetti la pasta puoi già aver fatto tutto.
+[tappe] Tra acqua e sale
+- Primo minuto :: Olio sulle cuticole.
+- Secondo :: Crema viso.
+- Terzo :: Pettinare le sopracciglia. Butta la pasta.
+
+=== centro-estetico-primavera
+fonte: Attività di Cancarini Maura e C. secondo gli elenchi pubblici, che riportano anche il numero 030 275 4184. Un annuncio parla di un centro estetico in vendita allo stesso civico: verificare che sia ancora attivo.
+R fc: "foglia"
+F I prezzi di stagione li scrivete voi.|Quanto dura ogni stagione|Germogli|Scegli la stagione e il giorno. Se piove, telefona|Domande di stagione|Via Europa 242B, dopo l’inverno|Il primo sole è libero|Apri la finestra|Quando sbocci?|In che stagione sei?|la primavera|L’almanacco
+S Seme, foglia, frutto|Un mese dopo l’altro|Come cambia con il tempo
+? Devo seguire per forza la stagione? :: No. Puoi volere l’estate a gennaio. Noi suggeriamo, tu decidi.
+? Come funziona l’appuntamento fisso? :: Scegli un giorno al mese e un tema. Il giorno prima arriva il promemoria.
+? A marzo c’è molta attesa? :: È il mese in cui tutte si ricordano delle gambe. Febbraio è più furbo.
+--- centro
+[griglia] Il nostro anno
+- Tre mesi per preparare :: Pelle, unghie, abitudini.
+- Tre per proteggere :: Sole e acqua.
+- Tre per riparare :: Dopo l’estate.
+- Tre per nutrire :: Al chiuso.
+--- testo
+# 0
+& Un cerchio nell’acqua: il disgelo comincia così.
+> Marzo :: Scrub, via la pelle dei maglioni.
+> Aprile :: Gambe, epilazione e crema.
+> Maggio :: Si esce senza calze.
+! Allergica ai pollini? :: Una pelle già irritata va lasciata stare. Si rimanda a fine fioritura.
+* Scrub
+* Gambe
+# 1
+& Acqua fresca, come una fontana di paese.
+> Giugno :: Piedi, prima dei sandali.
+> Luglio :: Idratazione e ceretta veloce.
+> Agosto :: Si riposa. Anche noi.
+! Crema dopo ogni doccia :: D’estate ti lavi due volte, quindi la metti due volte.
+* Pedicure
+* Epilazione
+# 2
+> Settembre :: Si guarda cosa ha lasciato il sole.
+> Ottobre :: Pulizia e un ciclo per il colorito.
+> Novembre :: Creme più dense, sciarpe più larghe.
+! Le macchie nuove si fanno vedere :: Dal dermatologo, prima che da noi.
+* Pulizia profonda
+* Colorito
+# 3
+& Tieni premuto: una stufa, ma sulla schiena.
+> Dicembre :: Mani, per tutte quelle strette e quei regali.
+> Gennaio :: Massaggio caldo.
+> Febbraio :: Si ricomincia dall’epilazione.
+! La doccia bollente secca :: Tiepida e corta. Lo so, a gennaio è una crudeltà.
+* Massaggio
+* Mani
+@ Marzo | fiori | nav | Il mese in cui tutto riparte
+Quattro settimane per rimettersi in moto
+Un piccolo programma, un’ora alla settimana.
+[tappe] Settimana per settimana
+- La prima :: Scrub.
+- La seconda :: Viso.
+- La terza :: Epilazione.
+- La quarta :: Piedi. Ed è aprile.
+@ Mezze stagioni | vento | | Quando non sai cosa mettere, nemmeno in faccia
+Non ci sono più, dicono
+Invece ci sono, e la pelle le sente per prima: di giorno suda, di sera tira.
+[griglia] Come vestirla
+- Mattina :: Una crema leggera.
+- Sera :: Una più ricca.
+- In borsa :: Burro per le labbra.
+@ Fiori d’arancio | sposa | | Per chi si sposa in stagione
+Ti sposi tra maggio e settembre
+Allora il lavoro comincia adesso, qualunque mese sia.
+[testo] Con quale anticipo
+Tre mesi per il viso, un mese per le abitudini, una settimana per le mani. La vigilia per dormire.
+
+=== estetica-elle
+fonte: Attività di Laura Vezzoli secondo elenchi pubblici; filo, viso uomo e pulizia viso da Fresha. Nessun sito ufficiale trovato: da confermare.
+F Laura ti dirà il prezzo. Noi lo scriveremo qui.|Lungo quanto?|Lista|Lascia il nome o prendi un’ora. Se preferisci sentire Laura,|Lettere e risposte|Via Mazzini 15, a Pievedizio|Lasciale un biglietto|Conosci Laura|Laura è libera?|Cinque parole con la elle|la tua ora|Lettera per lettera
+S Lentamente, linearmente|La mano di Laura|Linea dopo linea
+? Laura lavora da sola? :: Da quel che abbiamo trovato, sì. Per questo la lista d’attesa serve davvero.
+? Vengo da fuori paese, conviene? :: Se unisci due trattamenti fai un viaggio solo. Scrivilo nelle note.
+? Il filo va bene per la pelle delicata? :: Di solito sì, perché non usa calore né prodotti. Il rossore passa in un’oretta.
+--- centro
+[frase] Una persona sola, una cliente per volta.
+[griglia] Che cosa cambia
+- Ti riconosce :: Dalla voce, al telefono.
+- Ti ricorda :: L’altra volta avevi mal di schiena.
+- Ti dice la verità :: Anche quando le conviene meno.
+--- testo
+# 0
+~ Una linea leggera :: Trascina i giorni e guarda la pelle.
+> Lungo :: Il filo si tende tra le dita.
+> Largo :: Scorre su guance, labbro, mento.
+> Leggero :: Un gel, e l’aria fresca.
+! Lascia stare il rasoietto :: Sul viso il pelo tagliato sembra più scuro.
+* Viso con il filo
+* Gambe con la cera
+* Labbro
+# 1
+> Lavare :: Con acqua tiepida e mani lente.
+> Liberare :: I pori, uno per uno.
+> Lucidare :: No, quello no: opaca e fresca.
+! Lampadina vicina allo specchio, spenta :: Schiacciarsi i punti neri la sera lascia segni fino al sabato.
+* Pulizia
+* Maschera
+# 2
+& Premi, e lascia andare. Lettera elle.
+> Lasciare :: La lista delle cose da fare, all’ingresso.
+> Lungo la schiena :: Senza saltare neanche un punto.
+> Lieve :: L’ultimo passaggio si sente appena.
+! Laura non parla se non parli :: E viceversa.
+* Schiena
+* Corpo
+# 3
+~ Lo stesso volto, un’altra linea :: Trascina per vedere quanto conta.
+& Dimostrazione su una foto, non sul tuo viso.
+> Livella :: Si misura sull’osso, non sull’altra.
+> Limite :: Dove fermarsi, segnato a matita.
+> Lato :: Uno, poi l’altro, poi tutti e due.
+! Le sopracciglia sono sorelle, non gemelle :: Farle identiche le rende strane.
+* Forma
+* Forma e tinta
+# 4
+& Una luce di lato: barba, pori, occhiaie. Tutto normale.
+> Lama :: Il rasoio irrita. Si parte da lì.
+> Lozione :: Pulizia e un impacco fresco.
+> Libero :: In tre quarti d’ora è fuori.
+! Il dopobarba con l’alcol brucia e basta :: Meglio un balsamo.
+* Viso uomo
+* Sopracciglia uomo
+* Schiena
+@ Due paesi più in là | strada | nav | Per chi viene da Mairano, Brandico, Longhena
+Vale la strada
+Tra i campi ci si mette poco, e qui si parcheggia ancora davanti alla porta.
+[testo] Un viaggio, due cose
+Se vieni da lontano prova a unire viso e sopracciglia, oppure massaggio ed epilazione. Laura ti trova due posti attaccati, quando può.
+@ Entra anche lui | portici | | La prima volta di un uomo in un centro estetico
+Lui dice: solo le sopracciglia
+La prima volta viene perché lo porta qualcuno. La seconda telefona da solo.
+[griglia] Cosa chiedono di solito
+- Sopracciglia :: Solo in mezzo, dicono.
+- Schiena :: Prima del mare.
+- Pulizia del viso :: Dopo i quaranta scoprono che esiste.
+@ Lettera d’attesa | letto | | Scrivere due righe quando non c’è posto
+Cara Laura, giovedì non posso
+Non serve un modulo. Basta dire quando ci saresti.
+[tappe] Poi succede questo
+- Lei legge :: Tra una cliente e l’altra.
+- Si libera un’ora :: Prima o poi capita sempre.
+- Ti scrive :: E tu hai tempo di dire sì o no.
+
+=== dory-paola
+fonte: Microdermoabrasione, filo e peeling da Fresha; indirizzo e cellulare da elenchi pubblici. Nessun sito ufficiale trovato: da confermare.
+R ft: "sorriso"
+F Dory fa i conti, Paola li ricontrolla. Poi li scriviamo.|Quanto chiacchierate|Una dice, l’altra aggiunge|Due nomi, un orario. Per mettervi d’accordo a voce,|Lo chiedete sempre in due|Via Pietro dal Monte 32, due sedie vicine|Ce n’è per tutte e due|Conosci Dory e Paola|Quando venite?|Che fate, voi due?|per due|Tra di noi
+S Prima una, poi l’altra|A quattro mani|Botta e risposta
+? Paghiamo separate? :: Come volete. Anche una per tutte e due, e poi litigate fuori.
+? Possiamo fare trattamenti diversi? :: Sì, purché durino più o meno uguale. L’agenda ve lo mostra.
+? Vengo da sola, va bene lo stesso? :: Certo. Una delle due sarà libera per chiacchierare.
+--- centro
+[griglia] Vantaggi di essere in due
+- Una guarda, l’altra lavora :: E poi si scambiano il parere.
+- Una è in ferie, l’altra no :: Il centro resta aperto. Da confermare con loro.
+- Quattro mani :: Mani e piedi insieme, volendo.
+--- testo
+# 0
+> “Senti qui” :: Si passa un dito sulla pelle ruvida.
+> “Aspetta” :: La punta scorre e leviga, senza dolore.
+> “Senti adesso” :: E ci passi il dito tu.
+! Protezione per due settimane :: Dory dice tutto l’anno. Ha ragione lei.
+* Viso
+* Mani e décolleté
+# 1
+& Sposta la luce: di qua Dory, di là Paola.
+> “Forte?” :: “No, giusto per la tua pelle.”
+> “Pizzica” :: “Un minuto, poi passa.”
+> “Fatto?” :: “Fatto. Crema e niente sole.”
+! Meglio tra ottobre e marzo :: Su questo sono d’accordo tutte e due.
+* Leggero
+* Medio
+# 2
+~ Veloce, mentre l’altra ti distrae :: Guarda quante settimane dura.
+> Una tende il filo :: Con le dita e una mano ferma.
+> Tu tendi la pelle :: Sì, collabori anche tu.
+> L’altra racconta :: E tu non te ne accorgi.
+! Se lacrimi non è tristezza :: È il nervo sotto il sopracciglio. Succede a tutte.
+* Sopracciglia
+* Labbro e mento
+# 3
+> “Che crema usi?” :: “Quella blu.” “Quale blu?”
+> “Chiudi gli occhi” :: Vapore, pulizia, maschera.
+> “Dormivi?” :: “No.” Dormivi.
+! Porta la crema blu :: Così smettiamo di indovinare.
+* Pulizia
+* Idratazione
+# 4
+> Una mano a Dory :: Lima e cuticole.
+> Una mano a Paola :: Colore.
+> Tutte e due a te :: Finito in metà tempo, quando si può.
+! Non gesticolare per dieci minuti :: Difficile, se siete venute in due.
+* Cura
+* Semipermanente
+# 5
+& Premi a sinistra, poi a destra. Quella più dura è la destra?
+> Spalla uno :: Quella della borsa.
+> Spalla due :: Quella del telefono.
+> In mezzo :: Dove si incontrano i problemi.
+! Cambia lato alla borsa :: Ogni giorno. Gratis e funziona.
+* Schiena
+* Spalle e collo
+@ Con chi vieni | caffe | nav | Amica, sorella, mamma, collega
+Chi ti porti?
+L’accompagnatrice giusta fa metà del trattamento.
+[griglia] Istruzioni per coppia
+- La mamma :: Paga lei. Offri il caffè.
+- La sorella :: Fatevi le stesse unghie e negatelo.
+- L’amica di sempre :: Prenotate un quarto d’ora in più per parlare.
+- La collega :: Vietato nominare l’ufficio.
+@ Quello che ci siamo dette | s2 | | Tre consigli sentiti qui dentro
+“Mia nonna usava l’olio d’oliva”
+Tra due sedie vicine nasce molta saggezza popolare. Non tutta è giusta.
+[tappe] Vero o no
+- L’olio d’oliva sulle unghie :: Vero, le ammorbidisce.
+- Il dentifricio sui brufoli :: Falso, irrita.
+- Tagliare le ciglia per farle crescere :: Falso, e poi piangi.
+@ Appuntamento a quattro | insieme | | Compleanni, addii al nubilato, gruppi
+E se siamo in quattro?
+Due alla volta, le altre due con un bicchiere in mano.
+[testo] Come fare
+Telefonate, un gruppo non si prenota da soli. Diteci quante siete e quanto tempo avete, e vi mettiamo in fila.
+
+=== arena-beauty
+fonte: Dati da confermare con attenzione: gli elenchi riportano Arena Beauty anche a Ome, Via E. Fermi 10 (345 062 6950), e a questo indirizzo un altro nome. Nessun sito ufficiale trovato.
+R ft: "anelli"
+F Il biglietto d’ingresso lo stabilite voi.|Durata degli atti|Programma di sala|Data dello spettacolo, poi giorno e ora. Biglietteria:|Domande dalla platea|Via Papa Giovanni XXIII 35, ingresso principale|Posto in prima fila|Entra nell’arena|Quando si alza il sipario?|Atto per atto|il debutto|Intervallo
+S Si apre il sipario|Copione|Entrata, scena, uscita
+? Il mio evento è un battesimo, vale lo stesso? :: Vale per ogni giorno con un fotografo.
+? Mi date il programma scritto? :: Sì, lo trovi nello strumento del conto alla rovescia. Metti la data e lo stampi.
+? Se l’evento viene rinviato? :: Si sposta tutto in avanti di pari passo. Nessuna scena va persa.
+--- centro
+[tappe] Dal cartellone all’applauso
+- Un mese prima :: Prologo.
+- Due settimane :: Prova generale.
+- Tre giorni :: Costumi e dettagli.
+- Il giorno :: Si va.
+--- testo
+# 0
+> Silenzio in sala :: Si toglie il trucco di scena.
+> Prime battute :: Pulizia senza traumi.
+> Dissolvenza :: Maschera, massaggio, una pelle che riposa.
+! Un mese prima, non la vigilia :: Dopo una pulizia profonda la pelle ha bisogno di qualche giorno per tornare calma.
+* Pulizia
+* Idratazione intensa
+# 1
+~ Quanto prima? Tre giorni :: Trascina e guarda perché.
+> Prova costume :: Prima di tutto, che scollo ha il vestito?
+> Azione :: Gambe, ascelle, schiena.
+> Pausa :: Tre giorni per far passare ogni segno.
+! Mai la mattina stessa :: Il rossore in fotografia è un attore non invitato.
+* Gambe
+* Ascelle e braccia
+* Schiena
+# 2
+> Dettaglio :: Le mani si vedono in tutte le foto degli anelli.
+> Controcampo :: I piedi, se i sandali sono aperti.
+> Primo piano :: Sopracciglia, quattro giorni prima.
+! Un colore che non stanca :: Tra dieci anni guarderai ancora quelle foto.
+* Mani
+* Piedi
+* Sopracciglia
+# 3
+& Muovi il faro da destra a sinistra.
+> Trucco :: Provato prima, ripetuto uguale.
+> Ritocco :: Una bustina da tenere in borsa.
+> In scena :: Ultimo sguardo allo specchio, spalle dritte.
+! Un pacchetto di fazzoletti :: Più utile di qualsiasi mascara resistente all’acqua.
+* Trucco
+* Trucco e prova
+# 4
+& Acqua ferma, teatro chiuso.
+> Lunedì :: Riposo.
+> Martedì :: Un’ora per te, senza pubblico.
+> Mercoledì :: Si prova un colore nuovo.
+! Non aspettare un invito :: La pelle non sa che non hai niente in programma.
+* Viso
+* Massaggio
+* Mani
+@ La vigilia | sera | nav | Cosa fare e cosa no, la sera prima
+Domani tocca a te
+La sera prima non si prova più niente di nuovo.
+[griglia] Da copione
+- Cena leggera :: Poco sale, niente vino. O un bicchiere.
+- Crema conosciuta :: Quella di sempre.
+- Capelli :: Lavati oggi, non domani.
+- Letto :: Presto. Anche se non dormi.
+@ Festa di laurea | insieme | | Preparazione breve, per chi ha studiato
+Hai consegnato la tesi alle tre di notte
+La faccia lo racconta. Rimediamo in una settimana.
+[tappe] Sette giorni
+- Lunedì :: Dormi.
+- Mercoledì :: Viso.
+- Venerdì :: Mani e sopracciglia.
+- Sabato :: Corona d’alloro.
+@ Bis | brindisi | | Dopo l’evento
+E il giorno dopo?
+Le sedie si ripiegano, i fiori vanno in acqua. Tu hai i piedi distrutti.
+[testo] Il rientro
+Piedi, un massaggio, struccarsi per bene. Il bis si chiede quando le luci sono già spente.
+
+=== estetica-letizia
+fonte: Attività di Pizzino Letizia, cerette ed epilazione con filo da elenchi pubblici, che riportano anche Via San Rocchino 112: sede da confermare. Nessun sito trovato.
+F Il prezzo della felicità, voce per voce. Ce lo dice Letizia.|Quanto dura l’allegria|Sinonimi|Cosa ti fa contenta, quando, a che ora. Per una gioia urgente,|Domande allegre|Via Bramante 320, si sente ridere|Il buonumore è libero|Entra, sorridi|Quando sorridi?|Cose che rendono contente|la gioia|Buonumore a volontà
+S Uno, due, contenta|Dal broncio al sorriso|Come si fa a essere contente
+? Il codice amica quando si usa? :: Lo dà la tua amica alla prenotazione. Il regalo per tutte e due lo decide Letizia.
+? Il filo fa piangere? :: Qualche lacrima sotto le sopracciglia. Di allegria, diciamo.
+? Posso venire di cattivo umore? :: È il giorno giusto.
+--- centro
+[griglia] Definizioni
+- Letizia, nome proprio :: Chi ti apre la porta.
+- Letizia, sostantivo :: Quello che provi uscendo.
+- Letizia, consiglio :: Portane un’altra con te.
+--- testo
+# 0
+> Broncio :: Pori chiusi, colorito grigio.
+> Solletico :: Vapore e dita leggere.
+> Sorriso :: Guance rosa. Tue.
+! Bevi un bicchiere d’acqua adesso :: Sì, mentre leggi. È un trattamento anche questo.
+* Pulizia
+* Maschera
+# 1
+~ Dritte, ma non arrabbiate :: Trascina le settimane.
+> Alza :: Tieni ferma la palpebra con un dito.
+> Zac zac :: Il filo corre più veloce del pensiero.
+> Guarda :: Espressione nuova, faccia di sempre.
+! Due sopracciglia troppo vicine sembrano seccate :: Un dito di spazio e torni serena.
+* Sopracciglia
+* Baffetto
+* Viso
+# 2
+& Premi. Non c’è bisogno di dire niente.
+> Shh :: Porta chiusa.
+> Ahh :: Spalle.
+> Mmh :: Il resto della schiena.
+! Se ti scappa da ridere, ridi :: I muscoli si sciolgono prima.
+* Schiena
+* Corpo
+# 3
+> Lima :: Dieci sorrisi piccoli.
+> Lozione :: Profuma d’arancia.
+> Lucentezza :: Rosso, giallo, quello che ti mette allegria.
+! Un’unghia diversa dalle altre :: Costa niente e la guardi tutto il giorno.
+* Manicure
+* Smalto
+# 4
+& Muovi l’acqua con l’alluce.
+> Splash :: Piedi a mollo.
+> Gratta gratta :: Talloni come nuovi.
+> Hop :: Si riparte saltellando.
+! Cammina scalza in casa :: Dieci minuti al giorno. I piedi si divertono.
+* Pedicure
+* Pedicure e smalto
+# 5
+~ Settimane di pensieri in meno :: Trascina e contale.
+> Coraggio :: Il primo strappo.
+> Allegria :: Gli altri.
+> Libertà :: Gonna, costume, quello che vuoi.
+! Canta :: C’è chi lo fa davvero. Aiuta sul serio.
+* Gambe
+* Braccia
+* Ascelle e inguine
+@ Barzellette in cabina | sorriso | nav | Quello che ci fa ridere sul lettino
+Una cliente entra in un centro estetico
+E dice: faccio in fretta. Fine della barzelletta.
+[tappe] Frasi sentite spesso
+- Non guardare come sono messa :: Le vediamo tutte così.
+- L’ultima volta è stata a maggio :: Quale maggio?
+- Solo le punte :: Signora, quello è il parrucchiere.
+@ Un’amica triste | s2 | | Cosa fare quando sta male lei
+Non sai cosa dirle? Portala qui
+Certe volte le parole non servono, serve qualcuno che ti tenga la mano. Anche solo per lo smalto.
+[testo] Funziona così
+Prenoti due posti vicini e non le spieghi niente. Passi a prenderla. Il resto viene da solo.
+@ Colori contro il grigio | papaveri | | Per le giornate con la nebbia
+Sette giorni, sette colori
+Fuori c’è la nebbia della Bassa. Sulle unghie no.
+[griglia] Una settimana
+- Lunedì :: Rosso, serve coraggio.
+- Mercoledì :: Verde, sei a metà.
+- Venerdì :: Fucsia.
+- Domenica :: Niente. Mani nude.

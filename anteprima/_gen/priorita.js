@@ -32,4 +32,6 @@ function leggi(t) {
 }
 const PRI = {};
 for (const f of fs.readdirSync(path.join(__dirname, 'pri'))) { const m = require('./pri/' + f), { S, P } = leggi(m.testo); m.dati.servizi = S.map(s => [s.n, s.d]); m.regia.s = S.map(s => s.rif); m.regia.pc = blocchi((m.centro || '').trim().split('\n').map(x => x.trim()).filter(Boolean)); PRI[m.slug] = { ...m, S, P }; }
-module.exports = PRI;
+module.exports = Object.assign(PRI, {});
+Object.defineProperty(PRI, 'leggi', { value: leggi });
+Object.defineProperty(PRI, 'blocchi', { value: blocchi });

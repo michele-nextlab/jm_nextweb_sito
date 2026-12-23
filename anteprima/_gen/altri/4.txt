@@ -1,0 +1,598 @@
+=== mani-di-fata
+fonte: Rimodellamento corpo e antietà viso da ReteImprese; indirizzo e telefono da elenchi pubblici. Nessun sito ufficiale trovato: tutto da confermare.
+R fc: "eucalipto"
+F Il prezzo dell’incantesimo lo scrivete voi sul libro.|Quanto dura la magia|Formule|Di’ la parola magica: giorno e ora. Senza bacchetta,|Domande al bosco|Traversa Decima 20, Villaggio Sereno|La porta si apre da sola|Entra nella radura|Quando esprimi il desiderio?|Quale incantesimo?|il desiderio|Racconti brevi
+S Tre tocchi|Come nasce l’incantesimo|Formula, gesto, silenzio
+? Che oli usate? :: Naturali, da scegliere all’arrivo. L’elenco preciso lo pubblichiamo quando ce lo confermate.
+? Devo sapere già cosa voglio? :: No. Rispondi alle domande sul massaggio, il desiderio prende forma da sé.
+? Gli oli macchiano? :: Un po’ sì. Mettiti una maglia che non ami troppo.
+--- centro
+[griglia] Gli attrezzi del mestiere
+- Dieci dita :: Le uniche davvero indispensabili.
+- Un olio tiepido :: Scelto annusando.
+- Una stanza quieta :: Al resto pensa il respiro.
+--- testo
+# 0
+~ Un ciclo, non una bacchetta :: Le date in fila, con le pause che servono al corpo.
+& Calendario di esempio.
+> C’era una volta :: Si parte da dove sei, senza giudizi.
+> Poi un giorno :: Manovre lente su gambe, fianchi e addome.
+> E da allora :: Si torna ogni tanto, per non perdere il filo.
+! Le fate non fanno sparire i centimetri :: Il massaggio aiuta la pelle e scioglie. Il resto lo fanno i passi e il piatto.
+* Gambe
+* Fianchi e addome
+# 1
+> Petalo :: Si pulisce senza sfregare.
+> Tocco :: Piccole pressioni che risalgono verso le tempie.
+> Rugiada :: Un velo di crema, il collo compreso.
+! Le rughe del sorriso restano :: E nessuna fata seria te le toglierebbe.
+* Viso
+* Viso, collo e décolleté
+# 2
+& Tocca l’ampolla: l’olio si sveglia.
+> Annusa :: Tre boccette a occhi chiusi.
+> Scegli :: Quella che ti fa sorridere.
+> Lasciati fare :: Il ritmo lo detta il fiato.
+! Dillo se sei in dolce attesa :: Alcuni oli non vanno bene. Se ne sceglie un altro, o si aspetta.
+* Olio rilassante
+* Olio energizzante
+* Senza profumo
+# 3
+& Una goccia di luce, spostala dove serve.
+> Risveglio :: Impacco tiepido e profumo d’agrumi.
+> Nutrimento :: Siero alle vitamine, picchiettato.
+> Sigillo :: Crema protettiva.
+! Il siero prima della crema :: Dal più leggero al più ricco. L’ordine è metà dell’incantesimo.
+* Pelle stanca
+* Dopo l’inverno
+# 4
+> Scarpette :: Via, insieme alle calze.
+> Polvere :: Uno scrub finissimo.
+> Scintilla :: Smalto, se la serata lo merita.
+! A mezzanotte lo smalto è asciutto :: Dagli almeno un’ora prima delle lenzuola.
+* Mani
+* Piedi
+* Tutti e quattro
+@ Il libro degli oli | rametto | nav | A cosa pensare quando annusi
+Ogni olio apre una porta
+Non sono medicine. Sono odori, e gli odori sanno la strada.
+[griglia] Dalla prima pagina
+- Lavanda :: La camera della nonna.
+- Arancio dolce :: Una domenica d’inverno.
+- Rosmarino :: Il giardino dopo la pioggia.
+- Sandalo :: Una stanza lontana.
+@ Il terzo desiderio | regalo | | Regalarlo a qualcuno
+I primi due tienili. Il terzo, dallo via
+Un buono per un rituale, con il nome scritto a mano.
+[testo] Per chi è adatto
+Per chi non chiede mai niente. Le fate di casa sono le ultime a sdraiarsi.
+@ Prima di addormentarsi | luce | | Un gesto per ogni sera
+La formula breve
+Due gocce d’olio tra i palmi, le mani davanti al viso, tre respiri.
+[tappe] Fine della storia
+- Uno :: Pensa a una cosa finita bene.
+- Due :: Alle mani di chi ti vuole bene.
+- Tre :: A niente.
+
+=== istituto-cristine
+fonte: Indirizzo e telefono da elenchi pubblici. Nessun sito o pagina social trovata con la nostra ricerca: servizi, prezzi e orari da confermare.
+R fc: "bagno"
+R ft: "acqua"
+F Il prezzo del percorso intero, scritto prima di iniziare.|Durata, senza arrotondare|Che cosa comprende|Tre informazioni e l’appuntamento è fissato. Per chiarimenti,|Domande chiare, risposte pure|Via Acquafredda 4, Gussago|Anche il primo passo è scritto|Conosci l’istituto|Quando vuoi vederci chiaro?|Il percorso, voce per voce|l’appuntamento|In trasparenza
+S Che cosa faremo, in ordine|Procedura|Scritto prima, fatto poi
+? Ricevo qualcosa di scritto? :: Sì. Sedute, date e costo totale su un foglio. Lo porti a casa e decidi.
+? Cosa succede se salto una seduta? :: Si riprogramma. Il percorso si allunga di una settimana, il costo resta quello.
+? Si può pagare a rate? :: Lo decide l’istituto. Quando ce lo conferma, lo scriviamo qui con le condizioni.
+--- centro
+[griglia] Tre cose che scriviamo sempre
+- Perché :: Il motivo per cui proponiamo un trattamento.
+- Quanto :: Numero di sedute e spesa complessiva.
+- Quando fermarsi :: Il segnale che dice basta.
+--- testo
+# 0
+> Osservazione :: Luce fredda, poi luce calda.
+> Domande :: Lavoro, farmaci, prodotti, abitudini.
+> Referto semplice :: Tre righe in italiano, senza sigle.
+! Vieni senza crema :: Almeno da due ore. La pelle va vista com’è.
+* Viso
+* Corpo
+# 1
+& Sposta la luce: niente da nascondere.
+> Obiettivo :: Quello scritto sul foglio.
+> Esecuzione :: Ogni passaggio annunciato prima di farlo.
+> Nota finale :: Come ha reagito la pelle, in una riga.
+! Una novità alla volta :: Se cambi crema e trattamento insieme, non saprai mai quale ha funzionato.
+* Detersione profonda
+* Idratazione
+* Colorito
+# 2
+~ Le verifiche sono già in calendario :: Tre date di controllo dentro il ciclo, non alla fine.
+& Date dimostrative.
+> Punto zero :: Misure e foto, se sei d’accordo.
+> Metà :: Si confronta con i numeri, non con le impressioni.
+> Fine :: Si decide se serve altro. Spesso no.
+! Il metro sempre nello stesso punto :: Due dita sopra l’ombelico, per esempio. Altrimenti si misura il caso.
+* Ciclo gambe
+* Ciclo addome
+# 3
+~ Pianificata su quattro settimane :: Sposta il cursore.
+> Data uno :: La prima, con pelo di mezzo centimetro.
+> Data due :: Un mese dopo, più veloce.
+> Data tre :: Da lì in poi è routine.
+! Segna le reazioni :: Se una zona si irrita sempre, la volta dopo si cambia metodo.
+* Gambe
+* Ascelle
+* Viso
+# 4
+> Verifica :: Stato di unghie e pelle.
+> Cura :: Quello che serve, spiegato mentre si fa.
+> Finitura :: Naturale o colore.
+! L’unghia dice come stai :: Se cambia colore o spessore, prima passa dal medico.
+* Manicure
+* Pedicure
+* Mani e piedi
+@ Il foglio | s2 | nav | Un esempio di percorso scritto
+Ecco che cosa ti consegniamo
+Un foglio solo, una facciata. Questo è un esempio, con dati inventati per spiegare.
+[tappe] Dall’alto in basso
+- Che cosa abbiamo visto :: Pelle disidratata, zona del mento irritata.
+- Che cosa proponiamo :: Quattro sedute, una ogni due settimane.
+- Come valutiamo :: Alla terza seduta, insieme.
+- Totale :: Una cifra, non un da.
+@ Parole difficili | prodotti | | Un piccolo glossario
+Se non si capisce, non si firma
+Le etichette sembrano scritte per spaventare. Quattro parole tradotte.
+[griglia] Tradotte
+- Comedogeno :: Che può chiudere i pori.
+- Umettante :: Che trattiene acqua.
+- Esfoliante :: Che toglie le cellule vecchie.
+- Dermatologicamente testato :: Provato sulla pelle. Non vuol dire adatto alla tua.
+@ Quando non serve | sorriso | | I casi in cui ti mandiamo a casa
+Non ti serve niente. Torna tra sei mesi
+Succede più spesso di quanto credi.
+[testo] Tre casi
+La pelle è in salute e chiedi solo conferma. Hai un’irritazione che va vista dal medico. Stai già facendo un trattamento che funziona. In tutti e tre, un caffè e un saluto.
+
+=== obiettivo-bellezza
+fonte: Indirizzo e telefono da elenchi pubblici. L’epilazione laser compare in un elenco ma non è verificata: tecnologia, prezzi e orari da confermare.
+R ft: "spalla"
+F Il traguardo ha un prezzo: lo scrivete voi, noi lo mettiamo in chiaro.|Tempi di gara|Specialità|Scegli la data d’arrivo o il primo appuntamento. A voce,|Domande al via|Via San Polo 157, linea di partenza|Pronti, partenza|Guarda la squadra|Quando parti?|Qual è il bersaglio?|la partenza|Bordo pista
+S Riscaldamento, gara, defaticamento|Schema di gioco|Un giro alla volta
+? Da quando conviene iniziare per l’estate? :: Dall’autunno. Se parti ad aprile qualcosa si vede, ma il lavoro grosso resta per l’anno dopo.
+? Il laser fa male? :: Un pizzico caldo, come un elastico. Cambia da zona a zona.
+? Posso trattare un tatuaggio? :: No. La zona tatuata si copre e si salta.
+--- centro
+[tappe] Preparazione atletica
+- Obiettivo :: Uno, con la data.
+- Allenamento :: Sedute regolari, niente recuperi in extremis.
+- Riposo :: La pelle vince nei giorni di pausa.
+--- testo
+# 0
+~ Sei giri di pista :: Trascina i mesi: il traguardo si avvicina.
+& Andamento indicativo. Ogni pelle corre a modo suo.
+> Riscaldamento :: Domande, prova su una zona, gel freddo.
+> Gara :: Impulsi rapidi, occhiali per tutte e due.
+> Defaticamento :: Crema lenitiva, niente sole.
+! Rasa la zona il giorno prima :: Con il rasoio. Le pinzette sono un falso allarme.
+* Gambe
+* Ascelle
+* Inguine
+* Viso
+# 1
+> Partenza :: Pelle pulita e capelli raccolti.
+> Sprint :: Estrazione solo dove serve.
+> Arrivo :: Maschera che spegne i rossori.
+! Il giorno prima di un evento no :: Tre giorni prima sì.
+* Pulizia
+* Idratazione
+* Zona T
+# 2
+~ Ripetizioni e recupero :: Le sedute hanno il loro ritmo, come in palestra.
+& Tabella d’esempio.
+> Carico :: Rullo o mani, a pressione crescente.
+> Cambio :: Dall’altra gamba, stesso tempo.
+> Scarico :: Movimenti verso l’alto, leggeri.
+! Allenati anche tu :: Due rampe di scale al giorno battono qualsiasi apparecchio usato da solo.
+* Gambe
+* Glutei
+* Addome
+# 3
+> Presa :: Unghie corte per chi lavora con le mani.
+> Tenuta :: Una base che non si sfoglia.
+> Dettaglio :: Pellicine a zero.
+! Magnesite e palestra seccano :: Crema prima di uscire dallo spogliatoio.
+* Manicure
+* Semipermanente
+@ Conto alla rovescia | palma | nav | Quando partire per arrivare a giugno
+Giugno comincia a ottobre
+La data di arrivo la scegli tu. Noi contiamo all’indietro.
+[tappe] Tabella di marcia
+- Ottobre :: Prova e prima seduta.
+- Dicembre :: Terza, sotto i maglioni.
+- Febbraio :: Il pelo rallenta.
+- Maggio :: Ultima prima del sole.
+@ Zone | corpo | | Quanto dura ciascuna
+Dieci minuti o un’ora: dipende dal campo
+Una zona piccola si fa in pausa pranzo. Due gambe intere no.
+[griglia] Tempi indicativi, da confermare
+- Labbro superiore :: Pochi minuti.
+- Ascelle :: Un quarto d’ora.
+- Inguine :: Mezz’ora.
+- Gambe :: Fino a un’ora.
+@ Falsa partenza | ombra | | Errori comuni che fanno perdere settimane
+Quello che ti fa tornare al via
+Non sono drammi. Però costano un mese ciascuno.
+[griglia] Da evitare
+- La ceretta di nascosto :: Il bulbo sparisce e il laser non lo trova.
+- La lampada :: Pelle scura, seduta saltata.
+- Il profumo sulla zona :: Con la luce può macchiare.
+
+=== estetica-benessere
+fonte: Cera e manicure da Fresha, dove compaiono tre numeri diversi: quello giusto è da confermare. Nessun sito ufficiale trovato.
+R ft: "s2"
+F Prezzo & durata li scriviamo insieme.|Minuti & mezz’ore|Con & senza|Una cosa & un’altra, giorno & ora. Se preferisci|Domande & risposte|Via San Zenone 1C, Ronco & dintorni|Tu & un’ora libera|Vieni & guarda|Che giorno & a che ora?|Una cosa & l’altra|il tuo &|Altro & ancora
+S Prima & dopo|Dovere & piacere|Un gesto & un altro
+? Il secondo trattamento costa meno? :: Lo decide il centro. L’abbinata serve prima di tutto a risparmiare un viaggio.
+? Quali cose non si possono unire? :: Cera & scrub, cera & lampada. Troppo per la stessa pelle.
+? Posso venire con mia figlia? :: Certo. Tu & lei, due orari vicini.
+--- centro
+[griglia] Il segno che tiene insieme
+- Utile :: La ceretta, le unghie, i talloni.
+- & :: Il motivo per restare venti minuti in più.
+- Bello :: Il massaggio, la maschera, il silenzio.
+--- testo
+# 0
+~ Quattro settimane & poi di nuovo :: Trascina il tempo.
+> Cera :: Tiepida, strisce corte.
+> & :: Si tolgono i residui con l’olio.
+> Crema :: Fresca, abbondante, massaggiata.
+! La crema la sera & la mattina :: Una pelle nutrita trattiene meno peli incarniti.
+* Mezza gamba & crema
+* Gamba intera & crema
+* Ascelle & inguine
+# 1
+> Mani ferme :: Appoggiate su un cuscino.
+> & :: Un massaggio dalle nocche al gomito.
+> Colore :: Solo quando sono rilassate davvero.
+! Muovi le dita & i polsi :: Ogni ora, se scrivi al computer. Sono dieci secondi.
+* Manicure & massaggio
+* Manicure & colore
+# 2
+> Una maschera :: Densa, fresca.
+> & :: La porta si chiude.
+> Venti minuti :: Senza chiederti come va.
+! Spegni anche l’orologio :: Quello che vibra al polso.
+* Viso secco & stanco
+* Viso misto & lucido
+# 3
+& Tocca l’acqua & aspetta che si calmi.
+> Pedicure :: Lima, cura, crema.
+> & :: Le gambe salgono sul cuscino.
+> Riposo :: Dieci minuti orizzontali.
+! Calze di cotone & scarpe larghe :: Almeno per il resto della giornata.
+* Cura & riposo
+* Cura & smalto
+@ La tua coppia | te | nav | Sei accoppiate da provare
+Scegline una & l’altra viene da sé
+La prima è quella per cui avresti telefonato. La seconda è quella che ti ricorderai.
+[griglia] Provate insieme
+- Cera & piedi :: In estate.
+- Mani & viso :: Prima di un colloquio.
+- Schiena & silenzio :: Il venerdì.
+@ Sale & zucchero | sali | | Due scrub da fare in casa
+In cucina c’è già quasi tutto
+Il sale per il corpo, lo zucchero per le mani. Sul viso nessuno dei due.
+[tappe] Una sera a casa
+- Mescola :: Due cucchiai & un filo d’olio.
+- Gira :: Piano, sotto la doccia.
+- Sciacqua & asciuga :: Attenta, il piatto scivola.
+@ Mamma & figlia | uscita | | Venire in due
+Un pomeriggio, due generazioni
+Lei vuole lo smalto azzurro & tu vuoi stare zitta. Si può.
+[testo] Come organizzarsi
+Prenota due trattamenti con lo stesso orario di inizio. Per le minorenni serve un genitore: niente solarium, sì a mani, piedi & viso.
+
+=== esteticamente-di-alice
+fonte: Indirizzo e cellulare da elenchi pubblici. Nessun sito o pagina trovata con la nostra ricerca: servizi, prezzi e orari da confermare.
+R fc: "patio"
+R ft: "lavanda"
+F Il conto? Lo porta il cappellaio, appena glielo date.|Che ora è, davvero|Bevimi, mangiami|Segui il coniglio: trattamento, giorno, ora. Se ti perdi|Domande senza senso, o quasi|Piazza Paganora 3, dietro la siepe|È sempre l’ora del tè|Scendi nella tana|Che ore sono da te?|Quale porta apri?|la tana|Più in fondo
+S Curioso e più curioso|Capitolo primo, secondo, terzo|Attraverso lo specchio
+? Devo capire tutto prima di venire? :: No. Dietro i nomi strani ci sono trattamenti normali: massaggio, mani, viso, ceretta, ciglia.
+? È un posto anche per chi non sopporta le favole? :: Sì. Alice è una persona, il coniglio no.
+? Posso arrivare in ritardo? :: Il coniglio lo fa sempre. Noi preferiamo una telefonata.
+--- centro
+[griglia] Cose impossibili prima di colazione
+- Dormire un’ora a metà pomeriggio :: Fatto.
+- Uscire più leggera di quando sei entrata :: Fatto.
+- Non guardare l’orologio :: Quasi.
+--- testo
+# 0
+& Premi e cadi piano, come nella tana.
+> Giù :: Le luci si abbassano.
+> Ancora giù :: Le spalle anche.
+> Fondo :: Morbido. Si sta benissimo.
+! Risali con calma :: Prima un gomito, poi l’altro. Alice corre sempre troppo.
+* Schiena
+* Corpo intero
+# 1
+> Apparecchiare :: Lima, bastoncino, ciotolina tiepida.
+> Versare :: Olio, non tè.
+> Scegliere :: Rosso regina, blu bruco, bianco coniglio.
+! Tazza a due mani :: Per i primi dieci minuti i colori sono ancora freschi.
+* Manicure
+* Colore
+* Semipermanente
+# 2
+> Davanti :: Si pulisce quello che si vede.
+> Dentro :: Si idrata quello che tira.
+> Dall’altra parte :: Ti guardi e ti saluti.
+! Lo specchio d’ingrandimento va in un cassetto :: Nessuno ti guarda da due centimetri.
+* Pulizia
+* Maschera
+# 3
+~ La regina torna ogni quattro settimane :: Trascina le carte.
+> Ordine :: Pelle asciutta, cera pronta.
+> Sentenza :: Uno strappo secco.
+> Grazia :: Gel fresco. Teste tutte al loro posto.
+! Respira fuori mentre tira :: Funziona. La regina non lo dice a nessuno.
+* Gambe
+* Ascelle
+* Baffetto
+# 4
+~ Resta lo sguardo, il resto sparisce :: Trascina il sorriso, cioè le ciglia.
+& Illusione ottica: dal vivo si prova con calma.
+> Coda :: Si definisce la fine del sopracciglio.
+> Occhi :: Ciglia pettinate e incurvate.
+> Sorriso :: Quello lo porti tu.
+! Gli occhi si struccano per ultimi :: Tieni il dischetto fermo, conta fino a dieci, scendi.
+* Sopracciglia
+* Laminazione ciglia
+* Tinta
+@ Che ore sono | cappotti | nav | Un trattamento per ogni ora sbagliata
+È tardi per tutto, tranne che per questo
+Un orologio che segna solo le ore buone.
+[tappe] Giro di lancette
+- Le nove :: Sopracciglia, prima del mercato.
+- L’una e mezza :: Mani, al posto del dolce.
+- Le cinque :: Viso. E tè, s’intende.
+- Le sette :: La tana.
+@ Non compleanno | dono | | Regali per gli altri 364 giorni
+Tanti auguri, anche oggi
+Il compleanno è uno solo. I non compleanni sono trecentosessantaquattro.
+[testo] Come si festeggia
+Un buono con la data di oggi, senza motivo. Sul biglietto scrivi solo: bevimi. Capirà.
+@ Consigli del bruco | verde | | Piccola saggezza senza fretta
+E tu chi sei?
+Il bruco lo chiede ad Alice. È la domanda giusta anche davanti a uno scaffale di creme.
+[griglia] Risposte possibili
+- Una che si strucca con l’acqua :: Allora ti serve un buon detergente.
+- Una che prova tutto :: Fermati per un mese.
+- Una che non fa niente :: Comincia con la protezione solare.
+
+=== genesis-beauty
+fonte: Attività di Silvestri Nadia e C. secondo gli elenchi pubblici. Nessun sito ufficiale trovato: servizi, prezzi e orari da confermare.
+R fc: "foglia"
+R ft: "bionda"
+F Il primo giorno ha già il suo prezzo: ce lo date e lo scriviamo.|Tempo creato|Il quarto, il quinto giorno|Scegli il tuo giorno uno. Se vuoi parlarne,|All’inizio c’erano le domande|Via Muratello 11, giorno uno|Domani è già un inizio|Torna all’origine|Quando cominci?|I quattro giorni|il giorno uno|E poi fu
+S E fu sera, e fu mattina|Un giorno per volta|In principio
+? Le foto dove finiscono? :: Nella tua scheda, visibili solo a te e a chi ti segue. Puoi chiederne la cancellazione quando vuoi.
+? Posso cominciare da più obiettivi? :: Meglio uno. Gli altri si scrivono sotto e aspettano il loro giorno.
+? Fate anche epilazione? :: Sì, è tra le voci da confermare. Si prenota a parte, senza scheda.
+--- centro
+[tappe] Come comincia
+- Giorno uno :: Foto, domande, una scheda.
+- Giorno quindici :: Primo confronto.
+- Giorno trenta :: Si tiene o si cambia.
+- Giorno sessanta :: Le due foto vicine.
+--- testo
+# 0
+> Luce :: La stessa ogni volta, di fianco.
+> Distanza :: La stessa ogni volta, un braccio.
+> Parole :: Come descriveresti la tua pelle a un’amica?
+! Dormi normalmente :: Non riposarti apposta la sera prima. Serve una faccia vera.
+* Viso
+* Corpo
+# 1
+& Una luce sola, un punto solo.
+> Tante idee :: Le scrivi tutte.
+> Una riga :: Le cancelli tranne una.
+> Una data :: E quella resta appesa.
+! Se è vago non vale :: Pelle più bella non è un obiettivo. Meno rossore sulle guance sì.
+* Scelta dell’obiettivo
+* Prodotti da tenere e da lasciare
+# 2
+> Separare :: Quello che serve da quello che copre.
+> Nutrire :: Con un prodotto alla volta.
+> Riposare :: Il settimo giorno, sul serio.
+! La pelle si rinnova in circa quattro settimane :: Prima di giudicare, aspetta un giro completo.
+* Trattamento viso
+* Trattamento corpo
+# 3
+~ Due foto, lo stesso muro :: Le date del confronto sono scritte dal primo giorno.
+& Date indicative.
+> Accanto :: Prima e dopo, stessa inquadratura.
+> Onestà :: Se non è cambiato niente si vede.
+> Seguito :: Avanti, di lato o basta così.
+! Niente filtri :: Né da noi né sul telefono. Altrimenti il giorno uno non è mai esistito.
+* A quindici giorni
+* A trenta
+* A sessanta
+@ La scheda | s2 | nav | Cosa scriviamo, chi la legge
+Un foglio bianco con il tuo nome
+Tutto comincia da qui, e quasi tutto si può cancellare.
+[griglia] Le voci
+- Oggi :: Com’è la pelle, senza aggettivi.
+- Vorrei :: Una cosa sola.
+- Uso già :: Prodotti e abitudini.
+- Non voglio :: Vale quanto il resto.
+@ Settimo giorno | vasca | | Il riposo fa parte del trattamento
+E il settimo si riposò
+Una pelle trattata ogni giorno si stanca come te.
+[testo] Una volta a settimana
+Acqua, una crema semplice, niente trucco. Nessuna maschera miracolosa. È il giorno che fa funzionare gli altri sei.
+@ Ricominciare | alba | | Dopo una gravidanza, un trasloco, un anno storto
+Il giorno uno si può rifare
+Hai smesso di curarti di te per un po’. Non c’è niente da recuperare, solo da cominciare.
+[tappe] Con poco
+- Un’ora :: Solo per capire dove sei.
+- Un gesto :: Da ripetere a casa.
+- Una data :: Tra un mese.
+
+=== l-essenza
+fonte: Viso, microdermoabrasione, trucco e corpo da Fresha; indirizzo e cellulare da elenchi pubblici. Nessun sito ufficiale trovato: da confermare.
+R fc: "lavanda"
+F Prezzi essenziali, appena ce li dite.|Persistenza|Note|Scegli la nota e l’ora. Oppure, a voce,|Domande di fondo|Viale Brescia 59, si sente già da fuori|La tua nota è pronta|Annusa l’aria|Quando respiri?|Le cinque note|il tuo profumo|Resta nell’aria
+S Testa, cuore, fondo|Goccia dopo goccia|Dalla prima nota all’ultima
+? Quali profumi si possono scegliere? :: Fiori, agrumi, legni, oppure niente. L’elenco esatto lo fa il centro.
+? Gli oli essenziali curano? :: No. Profumano, e a volte basta per rallentare.
+? Il trucco si può provare prima? :: Sì, meglio una settimana prima dell’occasione.
+--- centro
+[griglia] Tre note di ogni appuntamento
+- Testa :: Quello che senti entrando.
+- Cuore :: Il trattamento.
+- Fondo :: Quello che resta sulla sciarpa la sera.
+--- testo
+# 0
+& Premi: il profumo sale piano.
+> Bergamotto :: Per aprire il respiro.
+> Legno :: Mani ferme, pressione profonda.
+> Muschio :: Il silenzio che segue.
+! Inspira dal naso, espira dalla bocca :: Tre volte prima di sdraiarti. È già cominciato.
+* Trenta minuti
+* Sessanta minuti
+# 1
+> Levigare :: Microgranuli e aspirazione leggera.
+> Rinfrescare :: Un panno profumato, freddo.
+> Custodire :: Crema e schermo solare.
+! In estate si rimanda :: La pelle appena levigata non ama il sole di luglio.
+* Viso
+* Viso e collo
+# 2
+~ Un’essenza ha bisogno di tempo :: Le settimane, messe in fila.
+& Esempio di ciclo.
+> Scaldare :: Le gambe, con un olio agrumato.
+> Impastare :: Con le nocche, poi con i palmi.
+> Rinfrescare :: Menta e gambe in alto.
+! Nessuna crema scioglie la cellulite :: La pelle però diventa più liscia al tatto, e le gambe più leggere.
+* Gambe
+* Gambe e glutei
+# 3
+& Una goccia, e l’onda arriva fino al bordo.
+> Vapore :: La stanza è già calda.
+> Impacco :: Argilla, alga o miele.
+> Panno :: Tiepido, imbevuto di profumo.
+! Doccia senza sapone, dopo :: Così l’essenza resta fino a sera.
+* Impacco
+* Massaggio
+# 4
+& Sposta la luce e cerca la nota stonata. Non c’è.
+> Base :: Leggera, quasi solo acqua.
+> Accento :: Occhi o bocca, uno dei due.
+> Scia :: Una nebbia che fissa tutto.
+! Il profumo prima del vestito :: Alcune essenze macchiano la seta.
+* Giorno
+* Sera
+* Cerimonia
+@ La stanza | patio | nav | Luce, temperatura, odore
+Una stanza che sa di te
+Quando arrivi è già pronta: luce, calore, profumo.
+[griglia] Cosa puoi decidere da casa
+- Il profumo :: O nessuno.
+- Il calore :: Coperta, o finestra socchiusa.
+- La musica :: O il rumore della pioggia.
+@ Ricordi | rose | | Perché un odore riporta indietro
+La torta, la pioggia, il mare di quell’anno
+L’olfatto parla con la memoria più in fretta degli altri sensi.
+[testo] Una piccola prova
+Chiudi gli occhi e pensa all’odore di casa di tua nonna. Ecco: hai appena cambiato respiro. Noi partiamo da lì.
+@ Essenziale a casa | bagno | | Ridurre a cinque oggetti
+Cinque cose sulla mensola del bagno
+Quello che serve davvero è poco, e profuma di buono.
+[tappe] Togli il resto
+- Un detergente :: Delicato.
+- Una crema :: Per viso e mani.
+- Una protezione solare :: Tutto l’anno.
+- Un olio :: Per il corpo, e per i capelli.
+- Un sapone vero :: Di quelli che fanno schiuma.
+
+=== coccolati
+fonte: Indirizzo e cellulare da elenchi pubblici, che riportano anche una sede in Via della Palazzina 24A a Brescia (351 788 7302): da confermare. Nessun sito trovato.
+F Il prezzo di una coccola lo dite voi. Il valore, lei.|Quanto dura una coccola|Per chi e come|Per te o per qualcuno? Poi giorno e ora. Se vuoi chiederci un’idea,|Domande sotto la coperta|Via Oberdan 14A, pantofole ammesse|C’è una coperta calda che ti aspetta|Entra al calduccio|A chi tocca oggi?|Di quale hai bisogno?|la coccola|Coccole sparse
+S Morbido, più morbido|Come una coperta|Piano piano
+? Avete più sedi? :: Gli elenchi ne riportano due, Castenedolo e Brescia. Quella di Brescia va confermata.
+? Che cosa scrivo se è un regalo a sorpresa? :: Nelle note metti sorpresa. Il messaggio di conferma arriva a te, non a lei.
+? Posso addormentarmi? :: Ci offendiamo se non lo fai.
+--- centro
+[griglia] La coccola secondo noi
+- Non si chiede :: Arriva.
+- Non si spiega :: Funziona e basta.
+- Non si restituisce :: Per una volta.
+--- testo
+# 0
+& Tieni premuto, come un abbraccio lungo.
+> Tepore :: Il lettino è già caldo.
+> Abbraccio :: Mani larghe su tutta la schiena.
+> Coperta :: Fino al mento, e cinque minuti di niente.
+! Non ringraziare :: Quando qualcuno ti massaggia, l’unico compito è respirare.
+* Schiena
+* Corpo intero
+# 1
+> Carezza :: Un latte tiepido, non l’acqua fredda.
+> Nuvola :: Maschera cremosa sotto la coperta.
+> Buonanotte :: Crema densa sulle guance.
+! Asciugati tamponando :: Con un asciugamano morbido. La pelle non è un piatto.
+* Pelle sensibile
+* Pelle secca
+# 2
+> Riscaldare :: Un guanto tiepido per cinque minuti.
+> Rimediare :: Tagli piccoli, pelle screpolata, unghie corte.
+> Riposare :: In grembo. Ferme.
+! Crema vicino al lavandino :: Se è in camera non la metterai mai.
+* Mani stanche
+* Manicure
+# 3
+& Due cerchi nell’acqua: a un certo punto si toccano.
+> Arrivate insieme :: Due cappotti, un gancio.
+> Vi separate :: Ognuno nella sua stanza.
+> Vi ritrovate :: Con la stessa faccia da appena svegli.
+! Non parlate di lavoro nell’attesa :: Nemmeno della cena.
+* Coppia
+* Due amiche
+* Madre e figlio
+# 4
+& Muovi l’acqua con un dito, è calda.
+> Ammollo :: Sale, acqua, una tazza in mano.
+> Cura :: Talloni e unghie.
+> Calzini :: Portane un paio di lana.
+! Una bacinella anche a casa :: Dieci minuti davanti a una serie. Vale lo stesso.
+* Pedicure
+* Pedicure e massaggio
+# 5
+& Un tocco solo. Basta quello.
+> Ti siedi :: Con le scarpe ancora ai piedi, se vuoi.
+> Collo e spalle :: Mezz’ora.
+> Vai :: Più morbida di prima.
+! Meglio breve che mai :: Chi aspetta di avere un’ora di solito aspetta fino a Natale.
+* Collo e spalle
+* Testa
+@ Chi la merita | te | nav | Cinque persone a cui regalarla
+Fai un elenco. Poi aggiungi il tuo nome
+Ci sono persone che si occupano di tutti. Quasi nessuno se ne accorge.
+[griglia] In cima alla lista
+- Chi ha appena partorito :: Un’ora e qualcuno che tiene il bambino.
+- Chi assiste un genitore :: Non te lo dirà mai, ma ne ha bisogno.
+- Chi fa i turni :: Una mattina, dopo la notte.
+- Tu :: Ecco.
+@ Domenica in pigiama | letto | | Coccole da fare da sole
+Oggi non si esce
+Una domenica dedicata, con quello che c’è in casa.
+[tappe] Senza sveglia
+- Mattina :: Colazione a letto, briciole comprese.
+- Pomeriggio :: Bagno caldo, maschera, libro.
+- Sera :: Calzini puliti e crema sulle mani.
+@ Il biglietto | aperta | | Cosa scrivere dentro la busta
+Due righe, a mano
+La busta pesa pochi grammi. Le parole un po’ di più.
+[testo] Se ti blocchi
+Prova con: hai fatto tutto tu, adesso basta. Oppure soltanto: tocca a te. Sul resto pensiamo noi, nastro compreso.

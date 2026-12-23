@@ -7,6 +7,7 @@ Object.assign(FONTS, { 'Bodoni Moda': FONTS['Bodoni Moda'] || [{ w: '400 900', f
 const DATI = ['a', 'b', 'c', 'd', 'e'].flatMap(f => { const m = require('./siti/' + f + '.js'); return Array.isArray(m) ? m : Object.values(m).flat(); });
 const REGIA = require('./regia.js');
 const PRI = require('./priorita.js');
+Object.assign(PRI, require('./altri.js')(DATI, REGIA));
 DATI.forEach(s => { const p = PRI[s.slug]; if (!p) return; Object.assign(s, { perche: s.perche }, p.dati, { X: p }); REGIA[s.slug] = p.regia; });
 let MIS = {}; try { MIS = require('./misure.json'); } catch (e) { }
 const LB = { acqua: [2560, 1440, 1280], amiche: [2400, 1350, 1200], s1: [2400, 1348, 1200], s2: [2400, 1348, 1200], s3: [2400, 1348, 1200] };
@@ -139,7 +140,8 @@ ${XP.filter(p => p.nav).map(p => `<a href="${p.id}.html"${q(p.id)}>${E(p.n)}</a>
   const cfg = s.tool.cfg || {}, box = `<div class="st" data-strumento="${TT}" data-cfg='${A(cfg)}'></div>`;
   const scT = (stato) => { const m = TT === 'cabine' ? 'cabine' : TT === 'tinta' ? 'colore' : ''; return `data-scena="${TSC}"${m ? ` data-modo="${m}"` : ''}${TSC === 'ventaglio' && !m ? ` data-foto="${SV.map(v => v.foto).join(',')}"` : TSC === 'carta' ? ` data-foto="${R.ft}"` : ''}${TT === 'scorta' ? ` data-et=""` : ''}${stato && statoCasa(s) ? ` data-stato='${A(statoCasa(s))}'` : ''}`; };
   const fotoT = FS[TSC] || R.ft;
-  const teaser = TSC === 'premi' || TSC === 'lampada' ? `<section class="doppia accento${ix % 2 ? ' gira' : ''}"><div class="doppia-foto" ${scT(1)}>${img(fotoT)}</div><div class="doppia-testo">${H2(s.tool.h)}<p>${E(s.tool.p.split(/(?<=[.!?]) /)[0])}</p>${btn(PT + '.html', E(s.cta2 || TN))}</div></section>`
+  const altraT = s.X && fotoT !== R.ft && R.q.some(q => q[0] === fotoT) && !R.q.some(q => q[0] === R.ft); /* la foto dello strumento è già nel racconto */
+  const teaser = TSC === 'premi' || TSC === 'lampada' ? `<section class="doppia accento${ix % 2 ? ' gira' : ''}"><div class="doppia-foto" ${altraT ? 'data-profondo="1"' : scT(1)}>${img(altraT ? R.ft : fotoT)}</div><div class="doppia-testo">${H2(s.tool.h)}<p>${E(s.tool.p.split(/(?<=[.!?]) /)[0])}</p>${btn(PT + '.html', E(s.cta2 || TN))}</div></section>`
     : palco({ cl: 'teaser accento', fondo: 'petrolio', h2: s.tool.h, x: `<p>${E(s.tool.p.split(/(?<=[.!?]) /)[0])}</p><div class="fila">${btn(PT + '.html', E(s.cta2 || TN))}</div>`, scena: scT(1), foto: fotoT });
   const storia = `<section class="storia" data-scena="storia" aria-label="Racconto"><div class="storia-fissa">${R.q.map((q, i) => { const [f, fr, r, l] = q; const L = l ? (l === 'tool' ? [PT, s.cta2 || TN] : l === 'centro' ? [PC, R.vc || 'Conosci ' + PS[0].replace(/^(L|I)/, x => x.toLowerCase())] : [SV[l].id, SV[l].n]) : i === R.q.length - 1 ? ['prenota', s.cta || 'Prenota'] : null; return `<div class="quadro">${img(f, { s: '100vw' })}<div class="quadro-testo"><p class="frase"${h(fr)}>${E(fr)}</p>${r ? `<p>${E(r)}</p>` : ''}${L ? btn(L[0] + '.html', E(L[1]), i === R.q.length - 1 ? 'pieno' : 'vetro') : ''}</div></div>`; }).join('')}</div></section>`;
   /* testi di presentazione: via le frasi che parlano del sito */

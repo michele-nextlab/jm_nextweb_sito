@@ -1,0 +1,474 @@
+=== estetique
+fonte: Indirizzo e telefono da elenchi pubblici. Non abbiamo trovato un sito ufficiale né orari: tutto da confermare.
+R fc: "prodotti"
+R ft: "boccetta"
+F Il listino lo scriviamo con voi, prodotto per prodotto e ora per ora.|Il tempo che ci vuole|Tra cosa scegliere|Trattamento, giorno, ora. Se vuoi un consiglio sui prodotti,|Domande sullo scaffale|Via Diaz 2/A, terzo ripiano|Passa anche solo per annusare|Entra da Estetique|Quando passi da noi?|Dalla cabina alla mensola|il trattamento|Naturale, anche a casa
+S Dalla radice alla foglia|Gesti, uno dopo l’altro|Come lavoriamo
+? Naturale vuol dire senza allergie? :: No. Anche le piante possono dare fastidio. Porta la lista di quello che non tolleri e scegliamo di conseguenza.
+? Mi avvisate davvero quando finisce la crema? :: Sì, con un messaggio qualche giorno prima. Se non ti serve, rispondi no e basta.
+? Posso provare un prodotto prima di comprarlo? :: Certo. Si prova in cabina, sulla tua pelle, non sul dorso della mano di un’altra.
+--- centro
+[griglia] Cosa intendiamo per naturale
+- Pochi passaggi :: Tre prodotti usati sempre valgono più di dieci dimenticati.
+- Mani prima delle macchine :: Il massaggio fa metà del lavoro.
+- Stagioni :: A gennaio e a luglio la pelle non chiede le stesse cose.
+--- testo
+# 0
+> Annusa :: Due basi diverse, scegli quella che ti piace.
+> Pulisci :: Latte vegetale e acqua tiepida, senza schiuma.
+> Nutri :: Maschera, massaggio, una crema leggera per uscire.
+! Meno cose sul lavandino :: Se la pelle brucia, prova una settimana solo con detergente e crema. Spesso basta.
+* Pelle secca
+* Pelle mista
+* Pelle che si arrossa
+# 1
+& Tocca l’olio: scivola come sotto le mani.
+> L’olio si scalda :: Mandorla, vinaccioli o girasole, tra i palmi.
+> Dalla schiena :: Movimenti lunghi, senza salti.
+> Fino ai piedi :: E lì ci si ferma un minuto in più.
+! Non lavarlo via subito :: Tieni l’olio addosso qualche ora. La doccia può aspettare la sera.
+* Schiena e spalle
+* Gambe
+* Corpo intero
+# 2
+& Un cerchio alla volta, come fa il sale sulla pelle.
+> Sale e olio :: Grana fine per le braccia, più decisa per i talloni.
+> Acqua :: Teli tiepidi, niente getti forti.
+> Riposo :: Burro vegetale, e la pelle beve.
+! Non il giorno della ceretta :: Lascia due giorni in mezzo. La pelle ha bisogno di fiato.
+* Scrub al sale
+* Scrub allo zucchero
+* Solo gambe
+# 3
+& Fai scorrere la luce: nessun pelo, nessuna crema grassa.
+> Prima :: Si guarda la lunghezza del pelo e lo stato della pelle.
+> Durante :: Strisce piccole dove la pelle è sottile.
+> Dopo :: Gel d’aloe, vestiti larghi.
+! Il pelo incarnito non si scava :: Uno scrub leggero alla settimana lo lascia uscire da solo.
+* Gambe
+* Viso
+* Ascelle e inguine
+# 4
+> Olio sulle cuticole :: Si ammorbidiscono e si spingono, senza tagliare troppo.
+> Lima :: Sempre nello stesso verso, così l’unghia non si sfoglia.
+> Finitura :: Colore, oppure solo lucido naturale.
+! Una settimana senza smalto :: Ogni tanto fa bene vedere le unghie come sono.
+* Manicure
+* Pedicure
+* Colore sì, colore no
+@ La mensola | tulipani | nav | Tre prodotti, in ordine d’uso
+Tre flaconi bastano
+Quello che resta sul lavandino di chi non ha tempo, ed è quasi tutte.
+[tappe] Mattina e sera
+- Sera :: Detergente delicato. Trenta secondi in più del solito.
+- Subito dopo :: Siero o olio, due gocce sulla pelle umida.
+- Mattina :: Crema leggera e protezione solare, anche con le nuvole.
+@ Pelle per stagione | verde | | Quando cambiare crema
+La crema d’agosto a novembre non basta
+Il caldo, il vento, i termosifoni: la pelle se ne accorge prima dell’armadio.
+[griglia] Quattro cambi in un anno
+- Inverno :: Più nutrimento, meno acqua calda.
+- Primavera :: Uno scrub e texture più leggere.
+- Estate :: Protezione, e idratazione la sera.
+- Autunno :: Si ripara quello che il sole ha asciugato.
+@ Regala natura | dono | | Un cesto piccolo, scelto bene
+Un pensiero che si consuma
+Una crema già provata, più un’ora in cabina per chi la riceve.
+[testo] Come si compone
+Dicci com’è la persona: pelle secca, sempre di corsa, allergica ai profumi forti. Al resto pensiamo noi.
+
+=== parrucchiera-afra
+fonte: Indirizzo e numeri da TuttoCittà ed elenchi pubblici. Non abbiamo trovato un sito ufficiale: servizi e orari da confermare.
+F I prezzi li mettiamo insieme a te, servizio per servizio.|Quanto stai in poltrona|Si può fare|Servizio, giorno, ora. Per i dubbi sul colore,|Prima di sederti|Via Romanino 4/G, la porta con lo specchio|La poltrona è girata verso di te|Vieni a conoscere il salone|Quando li sistemiamo?|Da che parte cominciamo?|i tuoi capelli|Capelli, parole semplici
+S Davanti allo specchio|Dalla mantella al phon|Che cosa facciamo
+? Non mi ricordo che colore avevo, è un problema? :: No. Dalla seconda volta la formula è scritta. La prima si ricostruisce guardando le lunghezze.
+? Posso venire solo per la piega? :: Sì, e puoi prenderla fissa: stesso giorno, stessa ora.
+? Posso scrivere su WhatsApp? :: Sì, al 347 913 0580. Una foto dei capelli alla luce della finestra aiuta molto.
+--- centro
+[testo] Cosa scriviamo nella scheda
+La formula del colore, i minuti di posa, la lunghezza che ti sta bene. E le cose che non vuoi più sentirti proporre.
+La scheda è tua: puoi chiedere di vederla, cambiarla o cancellarla.
+--- testo
+# 0
+~ Corto, medio, o solo le punte :: Muovi il cursore: la foto ti dà un’idea, lo specchio decide.
+> Da asciutti :: Si guardano come li porti di solito.
+> Da bagnati :: Si taglia seguendo l’attaccatura.
+> Di nuovo asciutti :: Si corregge quello che da bagnato non si vedeva.
+! Le punte ogni otto settimane :: Un centimetro spesso salva i cinque che vuoi allungare.
+* Taglio donna
+* Frangia
+* Solo punte
+# 1
+~ La formula, non la fortuna :: Prova una tinta e guarda la ricrescita che arriva.
+> Si legge :: La formula dell’ultima volta è già sul carrello.
+> Si applica :: Prima la radice, poi le lunghezze, se serve.
+> Si scrive :: Qualsiasi cambio finisce nella scheda.
+! Una settimana prima della cena :: Il colore fresco è bello subito, ma dopo due lavaggi lo è di più.
+* Ricrescita
+* Colore completo
+* Riflessante
+# 2
+~ Liscia al lavoro, mossa il sabato :: Trascina e guarda come cambia la stessa testa.
+> Lavaggio :: Due volte, e il balsamo solo dove serve.
+> Spazzola :: Ciocche piccole, aria mai troppo calda.
+> Aria fredda :: Trenta secondi che la fanno durare un giorno in più.
+! Dormi con una treccia morbida :: Al mattino la piega c’è ancora. Quasi tutta.
+* Liscia
+* Mossa
+* Raccolto semplice
+# 3
+~ Il capello che non sta giù :: Trascina: da crespo a disteso.
+> Si tocca :: Secco, sfibrato o solo stanco: non è lo stesso.
+> Si nutre :: Maschera in posa, con il calore giusto.
+> Si chiude :: Risciacquo tiepido, poi una piega leggera.
+! Troppo prodotto pesa :: A casa basta una noce di maschera, dalle orecchie in giù.
+* Capelli secchi
+* Capelli crespi
+* Capelli colorati
+@ Ricci e lisci | afro | nav | Due teste, due modi
+Il riccio non è un liscio che si è offeso
+Ogni capello ha il suo asciugamano, la sua spazzola e la sua pazienza.
+[griglia] Cosa cambia
+- Riccio :: Si pettina bagnato, con le dita. Mai da asciutto.
+- Liscio :: Si lava più spesso e si asciuga in fretta.
+- Mosso :: Un po’ di crema e poi lascialo stare.
+@ Dalla foto al vero | liscio | | Portare una foto senza delusioni
+La foto è bella, la testa è la tua
+Portala, certo. Poi si guarda insieme che capello ha la ragazza della foto e che capello hai tu.
+[tappe] Tre domande oneste
+- Quanto tempo hai al mattino? :: Cinque minuti o venti fanno due tagli diversi.
+- Quanto spesso torni? :: Certi colori chiedono un mese, altri tre.
+- Cosa non sopporti? :: È la domanda più utile.
+@ Capelli e vacanze | vento | | Sale, cloro e cappelli
+Il mare li schiarisce, e li asciuga
+Se fai il colore prima di partire, falla dieci giorni prima.
+[testo] In valigia
+Un olio leggero, una maschera piccola, un elastico di stoffa. Bagna i capelli con acqua dolce prima di tuffarti: assorbono meno sale.
+
+=== monica-studio
+fonte: Specializzazione e trent’anni di esperienza da un elenco pubblico; un secondo numero, 030 373 3028, da Fresha. Nessun sito ufficiale trovato: tutto da confermare.
+R fc: "shiatsu"
+R ft: "prodotti"
+F Il costo del percorso si dice alla valutazione, tutto insieme.|Durata delle sedute|Rientra nel percorso|Comincia dalla valutazione. Se vuoi prima parlarne,|Domande sul percorso|Via Zara 67, con calma|La prima sedia è la tua|Entra nello studio|Quando ci vediamo la prima volta?|Un passo dopo l’altro|la seduta|Il metodo, senza segreti
+S Nell’ordine giusto|Una seduta, da vicino|Che cosa facciamo in un’ora
+? Quante sedute servono? :: Dipende da cosa vuoi ottenere. Te lo diciamo alla valutazione, con un numero e non con un forse.
+? E se non vedo risultati? :: A metà percorso ci si ferma e si guarda. Se non funziona si cambia strada o si smette.
+? Posso fare solo una ceretta? :: Certo. Il percorso è un’opzione, non un biglietto d’ingresso.
+--- centro
+[tappe] Trent’anni in tre abitudini
+- Ascoltare :: La cliente sa cose che nessuno strumento vede.
+- Scrivere :: Date, zone, reazioni. La memoria inganna.
+- Dire di no :: Se un trattamento non serve, non si fa.
+--- testo
+# 0
+> Perché sei qui :: Lo racconti con parole tue.
+> Com’è la pelle :: Si osserva da vicino, zona per zona.
+> Cosa proponiamo :: Una strada sola, con le date e il costo.
+! Non comprare niente quel giorno :: Vai a casa, pensaci. La proposta resta valida.
+* Viso
+* Corpo
+* Solo un consiglio
+# 1
+& La luce radente mostra quello che cambia da una seduta all’altra.
+> Stesso obiettivo :: Luminosità, grana o idratazione: se ne sceglie uno.
+> Seduta dopo seduta :: Ogni volta si riparte dagli appunti.
+> Una pausa :: Alla pelle serve tempo per rispondere.
+! Una foto a casa :: Stessa finestra, stessa ora, ogni due settimane. È il miglior giudice.
+* Percorso breve
+* Percorso completo
+* Richiamo
+# 2
+~ Gambe, addome, fianchi: con calma :: Le sedute si fissano tutte all’inizio, così la settimana si organizza intorno.
+& Date di esempio: le tue si decidono in studio.
+> Misure :: Prese sempre negli stessi punti.
+> Mani :: Massaggio profondo, mai doloroso.
+> Verifica :: Dopo quattro volte si decide se continuare.
+! Bere e camminare :: Senza, il lavoro sul corpo vale la metà. Lo diciamo prima.
+* Gambe
+* Addome e fianchi
+* Corpo intero
+# 3
+~ Sapere quando tornare :: Sposta i giorni e guarda il pelo ricrescere.
+> Pelle pronta :: Pulita, asciutta, senza creme.
+> Zona per zona :: Prima le gambe, per ultime le parti sensibili.
+> Pelle calma :: Compressa fresca e un prodotto lenitivo.
+! Sempre lo stesso intervallo :: Quattro settimane fisse rendono ogni volta più facile della precedente.
+* Gambe e braccia
+* Viso
+* Inguine e ascelle
+# 4
+& Quando il viso sta bene, la luce non trova appigli.
+> Un controllo :: Quindici minuti di sguardo e domande.
+> Un richiamo :: Il trattamento che ha funzionato meglio.
+> Un appuntamento :: Ogni due mesi, di solito.
+! Il risultato si perde in silenzio :: Non da un giorno all’altro. Per questo il richiamo è già in agenda.
+* Ogni due mesi
+* A cambio stagione
+@ La prima mezz’ora | aperta | nav | Cosa succede quando arrivi
+Trenta minuti, soprattutto di ascolto
+Porta i prodotti che usi, anche quelli che non ti piacciono.
+[griglia] Cosa ti chiediamo
+- Abitudini :: Sonno, lavoro, sole, sport.
+- Pelle :: Cosa hai già provato e com’è andata.
+- Tempo :: Quante ore al mese puoi dedicarti davvero.
+@ Quaderno | boccetta | | Come leggiamo i progressi
+Si scrive tutto, anche i passi indietro
+Un percorso serio ha le sue settimane no. Il quaderno serve a non spaventarsi.
+[tappe] Una pagina tipo
+- Data e zona :: Cosa si è fatto, con quale prodotto.
+- Reazione :: Arrossamento, durata, sensazioni.
+- Prossima volta :: Cosa si tiene e cosa si cambia.
+@ Dopo i cinquanta | luce | | La pelle cambia, il metodo anche
+La pelle matura non va combattuta
+È più sottile, più asciutta e spesso più bella di quanto pensi.
+[testo] Cosa facciamo di diverso
+Meno esfoliazioni, più nutrimento, massaggi lenti. E nessuno che usi la parola anti seguita da un’età.
+
+=== poem
+fonte: Indirizzo e cellulare da elenchi pubblici. Nessun sito o pagina trovata con la nostra ricerca: servizi, prezzi e orari da confermare.
+R ft: "dono"
+F I numeri del listino, li scriviamo insieme.|Quanto dura un verso|Varianti|Una scelta, un giorno, un’ora. Oppure, a voce,|Domande, in prosa|Via Tommaseo, novantasei|Una riga vuota, per te|Leggi chi siamo|Quando vai a capo?|Sei parole, scegline una|questa pausa|Altre pagine
+S Inizio, metà, fine|Tre righe|Si legge così
+? Poem è un centro estetico? :: Sì. Viso, corpo, mani, piedi, epilazione, sguardo. Le parole sono poche, i trattamenti normali.
+? Si può stare in silenzio? :: Sì. È anzi la cosa che riesce meglio.
+? Il buono scade? :: La durata la decide il centro. La scriviamo sul biglietto, ben visibile.
+--- centro
+[testo] Una cosa alla volta
+Niente musica alta, niente tre persone nella stessa stanza.
+Un trattamento, una persona, un’ora che comincia e finisce.
+--- testo
+# 0
+> Acqua :: Il trucco se ne va.
+> Mani :: Dalla fronte al collo, senza parlare.
+> Aria :: Un minuto a occhi chiusi, prima di alzarsi.
+! Nessuno specchio all’inizio :: Te lo diamo alla fine. Fa più effetto.
+* Pulizia
+* Idratazione
+* Massaggio del viso
+# 1
+& Tocca. L’olio risponde piano.
+> Buio :: Quello che basta.
+> Olio :: Tiepido, senza fretta.
+> Peso :: Quello che lasci sul lettino.
+! Arriva con cinque minuti in più :: Servono a smettere di correre.
+* Schiena
+* Gambe
+* Tutto
+# 2
+> Palmo :: Si comincia da dentro, dove nessuno guarda.
+> Unghie :: Forma breve, bordo pulito.
+> Colore :: O nessun colore. Vale lo stesso.
+! La crema sul comodino :: Accanto al libro. Una pagina, due mani.
+* Forma e cura
+* Colore
+* Solo massaggio mani
+# 3
+& L’acqua si muove, tu no.
+> Tepore :: Dieci minuti a mollo.
+> Pietra :: Via la pelle dura.
+> Passo :: Crema, calze, strada.
+! Scarpe comode, oggi :: Dopo una pedicure i tacchi sono una cattiva rima.
+* Cura
+* Cura e colore
+# 4
+& Luce sulla pelle, nient’altro.
+> Un respiro :: Lo prendi tu.
+> Un gesto :: Lo facciamo noi.
+> Un punto :: È già finita.
+! Il secondo strappo fa meno male :: Il corpo impara in fretta.
+* Gambe
+* Braccia
+* Zone piccole
+# 5
+~ Una virgola sopra l’occhio :: Muovi: da appena accennato a pieno.
+& Effetto illustrativo.
+> Guardare :: La forma c’è già. Va trovata.
+> Togliere :: Poco.
+> Lasciare :: Quasi tutto.
+! Non rifarle ogni settimana :: Le sopracciglia scritte troppo in fretta perdono il senso.
+* Sopracciglia
+* Tinta
+* Ciglia
+@ Il silenzio | alba | nav | Un’ora senza parole
+Si può non dire niente
+Alla prenotazione scrivi silenzio. Capiamo noi.
+[tappe] Come funziona
+- All’arrivo :: Un cenno, la porta, il lettino.
+- Durante :: Solo le domande che servono.
+- Alla fine :: Una tazza calda e nessuna fretta.
+@ Righe per qualcuno | bouquet | | Dediche già pronte, da rubare
+Se non trovi le parole
+Ne lasciamo qui qualcuna. Copiale, cambiale, firmale.
+[griglia] Dediche
+- Per una madre :: Un’ora in cui nessuno ti chiama mamma.
+- Per un’amica :: Non serve un motivo.
+- Per chi ami :: Torna con calma.
+@ Sera | sera | | L’ultima ora del giorno
+L’ora in cui la città abbassa la voce
+C’è chi viene a metà mattina e chi aspetta che si accendano i lampioni.
+[testo] Perché l’ultima
+Dopo non devi più rispondere a nessuno. Il trattamento continua fino al cuscino.
+
+=== vl-atelier
+fonte: Indirizzo e cellulare da elenchi pubblici. Nessun sito ufficiale trovato: servizi e orari da confermare.
+R fc: "cappotti"
+F Il preventivo si fa alla prova, come per un abito.|Ore di lavorazione|In campionario|Scegli il capo e il giorno. Per una misura particolare,|Domande al banco|Via Bezzecca 41/43, entrata del laboratorio|Il metro è sul tavolo|Entra in atelier|Quando prendiamo le misure?|Che pezzo ti serve?|la prova|Dietro il banco
+S Imbastire, provare, cucire|Dal gesso al filo|Lavorazione
+? Quanto dura la prova? :: Mezz’ora. Si parla, si guarda, si decide se andare avanti.
+? Lavorate su appuntamento? :: È il modo migliore: il tavolo è pronto e il tempo è tutto tuo.
+? Posso far preparare tutto per un matrimonio? :: Sì, con almeno un mese di anticipo. Il calendario è nella pagina del capo speciale.
+--- centro
+[griglia] Le regole del laboratorio
+- Si misura due volte :: E si taglia una.
+- Niente taglie uniche :: Due pelli uguali non le abbiamo ancora viste.
+- Il rovescio conta :: La cura che non si vede è quella che dura.
+--- testo
+# 0
+> Stoffa :: Si passa la mano sulla pelle e si capisce la trama.
+> Vapore :: Come sul lino: distende e prepara.
+> Stiratura :: Massaggio lento, crema, luce.
+! Un capo base si porta sempre :: Meglio un trattamento semplice ogni mese che uno raro e complicato.
+* Pulizia
+* Idratazione
+* Maschera
+# 1
+~ Un filo teso, una linea netta :: Guarda quanto resta pulito il bordo, giorno dopo giorno.
+> Gesso :: Si segna la linea prima di togliere.
+> Forbici :: Filo per i dettagli, cera per le superfici.
+> Orlo :: Pinzetta e crema fresca.
+! Non accorciare da sola :: Un ritocco storto allo specchio richiede settimane per crescere.
+* Sopracciglia
+* Labbro
+* Gambe e braccia
+# 2
+> Bordi :: Cuticole in ordine, unghie pari.
+> Bottoni :: Il colore, scelto tra pochi e giusti.
+> Etichetta :: Una goccia d’olio e il lavoro è firmato.
+! Tieni un campione :: Segna il nome dello smalto: tra un mese lo vorrai uguale.
+* Mani
+* Piedi
+* Sopracciglia
+# 3
+~ Le prove prima della prima :: Ogni appuntamento ha la sua distanza dal giorno.
+& Distanze indicative, si adattano alla data vera.
+> Bozzetto :: Abito, luce, orario: portaci tutto.
+> Imbastitura :: Una prova trucco con le foto.
+> Consegna :: Il giorno stesso, senza novità.
+! Niente esperimenti l’ultima settimana :: Un prodotto mai provato è un’asola aperta.
+* Sposa
+* Testimone
+* Laurea o festa
+# 4
+> Il tavolo :: Ti siedi, racconti, mostri qualche foto.
+> Il campione :: Una prova piccola, su mezzo viso o su una mano.
+> Il cartamodello :: Esci con la tua scheda.
+! Porta quello che non ti è piaciuto :: Sapere cosa evitare accorcia il lavoro.
+* Prova viso
+* Prova trucco
+* Prova colore unghie
+@ Il campionario | rossetti | nav | Toni, finiture, consistenze
+Toccare prima di scegliere
+Lucido o opaco, caldo o freddo, pieno o velato. Le parole confondono, i campioni no.
+[griglia] Tre domande di stoffa
+- Opaco o lucido? :: L’opaco disegna, il lucido illumina.
+- Caldo o freddo? :: Guarda le vene del polso alla luce del giorno.
+- Tanto o poco? :: Comincia da poco. Aggiungere è facile.
+@ Rammendi | infilo | | Rimediare a un errore altrui
+Si aggiusta quasi tutto
+Sopracciglia troppo sottili, unghie rovinate, una tinta sbagliata. Succede.
+[testo] Come lavoriamo sugli errori
+Prima si smette di toccare. Poi si aspetta la ricrescita e si guida, un poco alla volta. Ci vogliono settimane, non magie.
+@ Capsule stagionali | rosso | | Quattro collezioni piccole
+Ogni stagione, tre pezzi
+Un trattamento viso, un colore, un dettaglio. Cambiano quattro volte l’anno.
+[tappe] In vetrina
+- Autunno :: Pelle riparata, prugna, sopracciglia piene.
+- Inverno :: Nutrimento, rosso scuro, labbra curate.
+- Primavera :: Luce, nude, ciglia curvate.
+- Estate :: Protezione, corallo, gambe lisce.
+
+=== giulia-beauty
+fonte: Indirizzo e telefono da elenchi pubblici. Nessun sito ufficiale trovato: servizi e orari da confermare.
+R ft: "brindisi"
+F I prezzi arrivano appena Giulia ce li dà.|Segna sul calendario|Scegli il tuo|Fatto in un minuto, anche in pigiama. Se è giorno,|Risposte veloci|Via Bassi 26, metti la sveglia|C’è posto anche stanotte. Per prenotare, si intende|Conosci lo studio|A che ora ti va?|Pollice pronto?|e torna a dormire|Da leggere prima di spegnere
+S Entri, ti sdrai, esci|Uno, due, tre|In breve
+? Prenoto alle due di notte, vi sveglio? :: No. L’agenda risponde da sola e noi leggiamo al mattino.
+? E se poi cambio idea? :: Nel messaggio c’è il pulsante per spostare. Nessuna spiegazione da dare.
+? Si può anche telefonare? :: Sempre: 030 339 0906. Quando lavoriamo non rispondiamo subito, ma richiamiamo.
+--- centro
+[tappe] La giornata di un’agenda che non dorme
+- 7:40 :: Sul bus, qualcuna prenota la manicure.
+- 13:10 :: Pausa pranzo: due spostano, una arriva.
+- 23:05 :: Tu, dal divano. Fatto.
+--- testo
+# 0
+> Reset :: Doppia pulizia, addio giornata.
+> Vapore :: Cinque minuti in cui non si può guardare il telefono.
+> Glow :: Maschera, crema, via.
+! Struccati anche stasera :: Sì, anche se sei già a letto. Salvietta no, detergente sì.
+* Pulizia
+* Maschera idratante
+* Pelle grassa
+# 1
+> Colore :: Lo scegli qui, lo cambi lì. Va bene lo stesso.
+> Cura :: Cuticole, lima, un po’ di crema.
+> Asciuga :: Tempo per raccontarci tutto.
+! Lo smalto odia la fretta :: Un’ora prima di infilare le chiavi in borsa.
+* Manicure
+* Semipermanente
+* Cambio colore
+# 2
+& Tocca l’acqua, ascolta il silenzio.
+> Ammollo :: Con i piedi in acqua si ragiona meglio.
+> Lima :: Talloni, bordi, unghie.
+> Calze :: Le tue preferite, dopo la crema.
+! Taglio dritto :: A casa non arrotondare gli angoli dell’unghia. Ti ringrazierai.
+* Pedicure
+* Pedicure con colore
+# 3
+~ Conta le settimane col dito :: Trascina e scopri quando rimettere la sveglia.
+> Zac :: Zona scelta, cera pronta.
+> Zac :: Dall’altra parte, stessa cosa.
+> Fresco :: Gel e via, sei già vestita.
+! Prenota la prossima prima di uscire :: Tra quattro settimane non te ne ricorderai. L’agenda sì.
+* Mezza gamba
+* Gamba intera
+* Ascelle, braccia, inguine
+# 4
+~ Sveglia anche con quattro ore di sonno :: Prova i tre effetti.
+& È una simulazione, non una promessa.
+> Pettina :: Si vede dove manca e dove avanza.
+> Disegna :: Pinzetta e tinta, se serve.
+> Alza :: Ciglia curvate, mattine più corte.
+! Una passata di gel al mattino :: Dieci secondi e le sopracciglia stanno ferme fino a sera.
+* Sopracciglia
+* Ciglia
+* Tinta
+# 5
+& Premi sulla spalla. Quella destra, vero? È il mouse.
+> Spalle :: Partono sempre loro.
+> Collo :: Poi lui.
+> Testa :: E alla fine si spegne tutto.
+! Vieni di sera :: Poi vai dritta a letto e dormi come da bambina.
+* Rilassante
+* Spalle e collo
+@ Buonanotte pelle | letto | nav | Quattro gesti prima di dormire
+La pelle lavora di notte. Lasciala lavorare
+Quattro minuti, luce bassa, telefono in un’altra stanza. O almeno a faccia in giù.
+[tappe] Quattro minuti
+- Primo :: Detergente, anche dietro le orecchie.
+- Secondo :: Siero, se lo usi.
+- Terzo :: Crema, compreso il collo.
+- Quarto :: Mani e labbra. Buio.
+@ Prima del colloquio | uscita | | Pronta in 48 ore
+Hai un appuntamento importante dopodomani
+Niente rivoluzioni. Tre cose piccole che si notano.
+[griglia] In due giorni
+- Unghie :: Corte, pulite, un colore che non distrae.
+- Sopracciglia :: Solo i bordi.
+- Viso :: Idratazione. La pulizia profonda la settimana dopo.
+@ Un buono all’ultimo | regalo | | Il compleanno è domani?
+Il regalo delle undici e mezza di sera
+Hai dimenticato il compleanno. Capita. Scegli un trattamento, scrivi una riga, lo mandi dal telefono.
+[testo] Come arriva
+Il centro prepara il buono con il nome e la dedica. Lo inoltri tu, all’ora che vuoi. Nessuno saprà che erano le undici e mezza.
