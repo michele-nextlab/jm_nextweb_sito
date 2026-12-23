@@ -618,5 +618,45 @@
 "w": "300 800",
 "f": "Epilogue-43d9a5.woff2"
 }
+],
+"Gloock": [
+{
+"w": "400",
+"f": "Gloock-0f08cd.woff2"
+}
+],
+"Anton": [
+{
+"w": "400",
+"f": "Anton-912c3c.woff2"
+}
+],
+"Calistoga": [
+{
+"w": "400",
+"f": "Calistoga-5fbabc.woff2"
+}
+],
+"Plus Jakarta Sans": [
+{
+"w": "300 800",
+"f": "PlusJakartaSans-7660bd.woff2"
+}
+],
+"GFS Didot": [
+{
+"w": "400",
+"f": "GFSDidot-dcead1.woff2"
+}
+],
+"Cormorant Upright": [
+{
+"w": "400",
+"f": "CormorantUpright-e1ec6e.woff2"
+},
+{
+"w": "600",
+"f": "CormorantUpright-4ded75.woff2"
+}
 ]
 }
