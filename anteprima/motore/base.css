@@ -178,3 +178,4 @@ html:not(.fermo) .officina .tessera,html:not(.fermo) .officina .buono,html:not(.
 @media(max-width:900px){.avviso{font-size:13px;padding:7px 8px;white-space:nowrap}}
 @media(max-width:900px){img[data-pm]{object-position:var(--pm)!important}}
 .viva .quadro::after{top:-190px;bottom:-190px}
+.insieme .fila{padding:0}
