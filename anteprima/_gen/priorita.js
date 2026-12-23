@@ -2,6 +2,7 @@
    Ogni file: { slug, dati, regia, frasi, testo }. Il testo è una scheda leggibile:
    # Servizio | tipo foto [indice prenotazione] | {opzioni JSON della scena}     @ Pagina | foto | nav
    > passo :: testo      ! consiglio :: testo      * voce :: prezzo      ~ titolo scena :: testo
+   proposta: una pagina @ con lo stesso formato, rivolta al titolare; pannello: dati di /pannello/; strumenti: { nome: { t, cfg } } per i blocchi [strumento nome]; [prove] ha righe "- nome :: testo :: pagina.html | bottone"
    [blocco argomenti] Titolo  poi righe libere, "- a :: b", "* voce :: prezzo", "=> pagina | testo del link" */
 const fs = require('fs'), path = require('path');
 const due = r => r.split('::').map(x => x.trim());
@@ -31,7 +32,7 @@ function leggi(t) {
   return { S, P };
 }
 const PRI = {};
-for (const f of fs.readdirSync(path.join(__dirname, 'pri'))) { const m = require('./pri/' + f), { S, P } = leggi(m.testo); m.dati.servizi = S.map(s => [s.n, s.d]); m.regia.s = S.map(s => s.rif); m.regia.pc = blocchi((m.centro || '').trim().split('\n').map(x => x.trim()).filter(Boolean)); PRI[m.slug] = { ...m, S, P }; }
+for (const f of fs.readdirSync(path.join(__dirname, 'pri'))) { const m = require('./pri/' + f), { S, P } = leggi(m.testo); m.dati.servizi = S.map(s => [s.n, s.d]); m.regia.s = S.map(s => s.rif); m.regia.pc = blocchi((m.centro || '').trim().split('\n').map(x => x.trim()).filter(Boolean)); PRI[m.slug] = { ...m, S, P, PR: m.proposta && { ...leggi(m.proposta).P[0], id: 'proposta' } }; }
 module.exports = Object.assign(PRI, {});
 Object.defineProperty(PRI, 'leggi', { value: leggi });
 Object.defineProperty(PRI, 'blocchi', { value: blocchi });

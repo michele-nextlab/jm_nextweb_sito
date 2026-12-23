@@ -56,3 +56,4 @@ h1{font-size:26px;font-weight:800;letter-spacing:-.01em}.hd p{color:var(--mute)}
  .row{grid-template-columns:48px 1fr}.row>:last-child{grid-column:2}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 .row>div{min-width:0}.msg{overflow-wrap:anywhere}
+@media(max-width:860px){.pill{white-space:normal;display:inline-block;border-radius:12px}}
