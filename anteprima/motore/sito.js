@@ -33,3 +33,11 @@ if(!s.g)return;var h=gruppo('A che ora?'),o=OR[s.g.getDay()];for(var m=o[0],k=0;
 if(s.o==null)return;if(!VERI)box.appendChild(el('p','Orari di esempio: nel sito vero ci sono quelli del centro.','colore'));var c=el('button','Conferma la prenotazione','btn scuro');c.type='button';c.onclick=function(){box.textContent='';var f=el('div',null,'fatto');f.tabIndex=-1;f.appendChild(el('strong','Prenotazione di prova registrata'));f.appendChild(el('p',s.v[0]+', '+s.g.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})+' alle '+hm(s.o)+(colore?', colore '+colore:'')+'. Nel sito vero ricevi la conferma subito e un promemoria il giorno prima.'));var r=el('button','Fai un’altra prova','btn bordo');r.type='button';r.onclick=function(){s={v:null,g:null,o:null};dis()};f.appendChild(r);box.appendChild(f);f.focus()};box.appendChild(c)}
 dis()})();
 })();
+
+/* il 3D arriva dopo foto e testi, o al primo gesto */
+(function(){var u=document.currentScript&&document.currentScript.dataset.scene,fatto=false;if(!u)return;
+function metti(s,f){var n=document.createElement('script');n.src=s;if(f)n.onload=n.onerror=f;document.body.appendChild(n)}
+function via(){if(fatto)return;fatto=true;if(matchMedia('(prefers-reduced-motion:reduce)').matches)metti(u);else metti('/assets/vendor/three.min.js',function(){metti(u)})}
+['scroll','pointerdown','pointermove','keydown'].forEach(function(e){addEventListener(e,via,{once:true,passive:true})});
+function dopo(){setTimeout(function(){window.requestIdleCallback?requestIdleCallback(via,{timeout:800}):via()},300)}
+if(document.readyState==='complete')dopo();else addEventListener('load',dopo)})();

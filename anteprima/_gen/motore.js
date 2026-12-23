@@ -186,7 +186,7 @@ ${[...new Set(s.font.map(fb))].map(f => `<link rel="preload" href="/anteprima/fo
 <main id="contenuto">${p.c}
 </main>
 ${piede(id)}
-<script src="/anteprima/motore/sito.js?v=${V('sito.js')}" defer></script>${st ? `<script src="/anteprima/motore/strumenti.js?v=${V('strumenti.js')}" defer></script>` : ''}${tre ? `<script src="/assets/vendor/three.min.js" defer></script><script src="/anteprima/motore/scene.js?v=${V('scene.js')}" defer></script>` : ''}
+<script src="/anteprima/motore/sito.js?v=${V('sito.js')}"${tre ? ` data-scene="/anteprima/motore/scene.js?v=${V('scene.js')}"` : ''} defer></script>${st ? `<script src="/anteprima/motore/strumenti.js?v=${V('strumenti.js')}" defer></script>` : ''}
 </body></html>
 `);
   }
