@@ -78,6 +78,8 @@ pennelli|Pennelli da trucco|65 45
 perla|Unghie color perla su un maglione bianco|58 55
 phon|Una piega con spazzola e phon|55 45
 pietre|Massaggio con pietre calde|50 50
+verde|Una donna di spalle in mezzo a tante piante verdi|75 40
+ninfea|Una ninfea rosa aperta su acqua scura|75 60
 strada|Una via di paese bagnata, con i lampioni accesi|50 60
 lago|Un pontile di legno su un lago grigio, nella nebbia|60 55
 coda|Una fila di auto ferme alla sera, vista dal volante|60 45

@@ -6,6 +6,8 @@ const TIPI = require('./tipi.js'), TESTI = require('./foto-testi.js'), DIM = req
 Object.assign(FONTS, { 'Bodoni Moda': FONTS['Bodoni Moda'] || [{ w: '400 900', f: 'BodoniModa-25f68cb7.woff2' }], 'DM Sans': FONTS['DM Sans'] || [{ w: '300 800', f: 'DMSans-8ca1b7f2.woff2' }], Syne: FONTS.Syne || [{ w: '400 800', f: 'Syne-1a8bc927.woff2' }] });
 const DATI = ['a', 'b', 'c', 'd', 'e'].flatMap(f => { const m = require('./siti/' + f + '.js'); return Array.isArray(m) ? m : Object.values(m).flat(); });
 const REGIA = require('./regia.js');
+const PRI = require('./priorita.js');
+DATI.forEach(s => { const p = PRI[s.slug]; if (!p) return; Object.assign(s, { perche: s.perche }, p.dati, { X: p }); REGIA[s.slug] = p.regia; });
 let MIS = {}; try { MIS = require('./misure.json'); } catch (e) { }
 const LB = { acqua: [2560, 1440, 1280], amiche: [2400, 1350, 1200], s1: [2400, 1348, 1200], s2: [2400, 1348, 1200], s3: [2400, 1348, 1200] };
 const LBN = /^(acqua|amiche|viso2?|laser|corpo|piedi|endo|presso|mano|sole|shiatsu|prodotti|regalo|aperta|s[123])$/;
@@ -51,17 +53,18 @@ const ANALISI = [['Idratazione', 'Dove la pelle ha sete. Le zone scure bevono me
 
 function sito(s, ix) {
   const R = REGIA[s.slug]; if (!R) return 0;
-  s.prov = s.prov || (/Bergamo|Stezzano|Zogno|Seriate|Zanica/.test(s.citta) ? 'BG' : 'BS'); const DIR = path.join(ANT, s.slug), BASE = `https://jmnextweb.it/anteprima/${s.slug}/`, logo = s.logo || s.nome;
+  s.prov = s.prov || (/Bergamo|Stezzano|Zogno|Seriate|Zanica/.test(s.citta) ? 'BG' : 'BS'); const DIR = path.join(process.env.FUORI || ANT, s.slug), BASE = `https://jmnextweb.it/anteprima/${s.slug}/`, logo = s.logo || s.nome;
   const hair = /arrucch|hair/i.test(s.tipo + s.nome), nail = /nail|unghie/i.test(s.tipo + s.nome), PS = R.nomi || (hair ? ['Il salone', 'Servizi'] : nail ? ['Il salone', 'Unghie'] : [/studio/i.test(s.tipo) ? 'Lo studio' : /istituto/i.test(s.tipo) ? 'L’istituto' : /atelier/i.test(s.tipo) ? 'L’atelier' : 'Il centro', /solari|abbronz/i.test(s.tipo) ? 'Servizi' : 'Trattamenti']);
   const PC = slugga(PS[0].replace('’', '-')), PE = slugga(PS[1]), TT = s.tool.t, [TN, TSC] = ST[TT], PT = slugga(TN);
   /* servizi */
   const usati = new Set([PC, PE, PT, 'index', 'domande', 'prenota', 'contatti']);
   const SV = s.servizi.map((x, i) => {
-    const [tipo, foto, pr] = R.s[i].split(' '), T = TIPI[tipo]; if (!T) throw new Error(s.slug + ' tipo ' + tipo);
+    const [tipo, foto, pr] = R.s[i].split(' '), Q = s.X && s.X.S[i], T = Q ? { ...TIPI[tipo], ...Q.X } : TIPI[tipo]; if (!TIPI[tipo]) throw new Error(s.slug + ' tipo ' + tipo);
     let id = slugga(x[0]); if (usati.has(id)) id += '-2'; usati.add(id);
     let p = pr != null ? +pr : -1; if (pr == null) for (const k of (slugga(x[0]).split('-').filter(z => z.length > 4).join('|') + '|' + T.ch).split('|')) { if (!k) continue; p = s.pren.findIndex(q => q[0].toLowerCase().includes(k)); if (p >= 0) break; }
-    return { id, n: x[0], d: x[1], tipo, T, foto, p: p >= 0 ? s.pren[p] : null };
+    return { id, n: x[0], d: x[1], tipo, T, foto, Q, p: p >= 0 ? s.pren[p] : null };
   });
+  const XP = s.X ? s.X.P.map(p => { const id = slugga(p.n); if (usati.has(id)) throw new Error('pagina doppia ' + id); usati.add(id); return { id, ...p }; }) : [], FR = (s.X && s.X.frasi) || {};
   const PK = s.pren.map(q => slugga(q[0])), link = v => v.p ? `prenota.html?t=${PK[s.pren.indexOf(v.p)]}` : 'prenota.html';
   const c = s.col, carta = c.card || '#ffffff'; let tenue = mix(c.ink, c.bg, .32), k0 = .32; while (Math.min(cr(tenue, c.bg), cr(tenue, carta), cr(tenue, c.alt)) < 4.6 && k0 > 0) { k0 -= .04; tenue = mix(c.ink, c.bg, Math.max(0, k0)); }
   const F = f => (FONTS[f] || (() => { throw new Error('font ' + f); })()).map(x => `@font-face{font-family:"${f}";src:url(/anteprima/fonts/${x.f}) format("woff2");font-weight:${x.w};font-display:swap}`).join('');
@@ -87,12 +90,12 @@ function sito(s, ix) {
 <div class="tendina"><button type="button" id="apri-tr" aria-expanded="false" aria-controls="pannello">${PS[1]}</button>
 <div class="pannello" id="pannello"><ul>${SV.map(v => `<li><a href="${v.id}.html"${q(v.id)}>${img(v.foto, { s: '200px', muta: 1 })}<span>${E(v.n)}</span></a></li>`).join('')}</ul><p><a href="${PE}.html"${q(PE)}>Vedi tutto, con le durate</a><a href="domande.html"${q('domande')}>Domande</a></p></div></div>
 <a href="${PT}.html"${q(PT)}>${TN}</a>
-<a href="contatti.html"${q('contatti')}>Contatti</a>
+${XP.filter(p => p.nav).map(p => `<a href="${p.id}.html"${q(p.id)}>${E(p.n)}</a>\n`).join('')}<a href="contatti.html"${q('contatti')}>Contatti</a>
 <a class="nav-pren" href="prenota.html"${q('prenota')}>Prenota</a></nav></div></header>`;
   };
   const piede = id => `<footer class="piede"><div class="piede-su"><div><p class="logo">${E(logo)}</p><p>${E(s.ind)}<br>${E(s.citta)} (${s.prov})</p><p><a href="${telH}">${s.tel}</a>${WA ? `<br><a href="${WA}" target="_blank" rel="noopener">WhatsApp ${cel}</a>` : ''}</p></div>
 <nav aria-label="${PS[1]}"><h2>${PS[1]}</h2>${SV.map(v => `<a href="${v.id}.html">${E(v.n)}</a>`).join('')}</nav>
-<nav aria-label="Altre pagine"><h2>Scopri</h2><a href="${PC}.html">${PS[0]}</a><a href="${PT}.html">${TN}</a><a href="domande.html">Domande</a><a href="contatti.html">Contatti</a><a href="prenota.html">Prenota</a></nav></div>
+<nav aria-label="Altre pagine"><h2>Scopri</h2><a href="${PC}.html">${PS[0]}</a>${XP.map(p => `<a href="${p.id}.html">${E(p.n)}</a>`).join('')}<a href="${PT}.html">${TN}</a><a href="domande.html">Domande</a><a href="contatti.html">Contatti</a><a href="prenota.html">Prenota</a></nav></div>
 <div class="jm"><p>${id === PT && s.perche ? `<strong>${E(s.perche[0])}.</strong> ${E(s.perche[1])}` : 'Questo sito può diventare vostro. Mettiamo foto, prezzi e orari veri e colleghiamo la vostra agenda.'}</p>${btn('tel:+393384424011', 'Chiamateci: 338 442 4011', 'pieno')}
 <small>Proposta di Jessica e Michele, JM NextWeb, Brescia, fatta con dati pubblici: non è il sito ufficiale di ${E(s.nome)}. Le foto sono illustrative, non ritraggono il locale, lo staff o le clienti. Testi, durate e prenotazione sono dimostrativi: li confermiamo con voi prima di andare online.${s.fonte ? ' ' + E(s.fonte) : ''}</small></div></footer>
 <nav class="fisso" aria-label="Azioni rapide"><a href="${telH}">Chiama</a><a href="${PE}.html">${PS[1]}</a><a href="prenota.html">Prenota</a></nav>`;
@@ -102,7 +105,25 @@ function sito(s, ix) {
   const seduta = (t, L) => `<section class="seduta">${H2(t)}<ol>${L.map(x => `<li><h3>${E(x[0])}</h3><p>${E(x[1])}</p></li>`).join('')}</ol></section>`;
   const poi = v => `<a class="poi" href="${v.id}.html"><span class="poi-foto" data-profondo=".8">${img(v.foto, { s: '100vw', muta: 1 })}</span><span class="poi-testo"><small>Continua con</small><strong${h(v.n)}>${E(v.n)}</strong><span>${E(v.d)}</span></span></a>`;
   const onesta = o => `<section class="onesta">${H2(o[0])}<p>${E(o[1])}</p></section>`;
-  const durate = () => `<section class="prezzi"><div>${H2('Quanto tempo serve')}<p>I prezzi li inseriamo con voi, voce per voce.</p></div><ul>${s.pren.map((q, i) => `<li><a href="prenota.html?t=${PK[i]}"><span>${E(q[0])}</span><b>${E(q[1].replace(/ minuti/, ' min'))}</b></a></li>`).join('')}</ul></section>`;
+  const durate = () => `<section class="prezzi"><div>${H2(FR.tempo || 'Quanto tempo serve')}<p>${E(FR.prezzi || 'I prezzi li inseriamo con voi, voce per voce.')}</p></div><ul>${s.pren.map((q, i) => `<li><a href="prenota.html?t=${PK[i]}"><span>${E(q[0])}</span><b>${E(q[1].replace(/ minuti/, ' min'))}</b></a></li>`).join('')}</ul></section>`;
+  /* blocchi delle pagine in più */
+  const mappa = q => 'https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(q), tel39 = t => 'tel:+39' + t.replace(/\D/g, '');
+  const listino = (t, p, V) => `<section class="prezzi listino"><div>${H2(t)}${p.map(x => `<p>${E(x)}</p>`).join('')}</div><ul>${V.map(v => `<li><span>${E(v[0])}</span>${v[1] ? `<b>${E(v[1])}</b>` : ''}</li>`).join('')}</ul></section>`;
+  const lk = (l, c = 'bordo') => l ? btn((/^(https|tel)/.test(l[0]) ? l[0] : l[0] + '.html'), E(l[1]), c) : '';
+  let gira = 0;
+  const blocco = b => {
+    const pp = b.p.map(x => `<p>${E(x)}</p>`).join('');
+    if (b.k === 'testo') return `<section class="chi racconto">${H2(b.t)}<div>${pp}${lk(b.l)}</div></section>`;
+    if (b.k === 'foto') return `<section class="doppia${gira++ % 2 ? ' gira' : ''}"><div class="doppia-foto" data-profondo="1">${img(b.arg[0])}</div><div class="doppia-testo">${H2(b.t)}${pp}${lk(b.l, 'scuro')}</div></section>`;
+    if (b.k === 'griglia') return `<section class="griglia-voci">${H2(b.t)}${pp}<ul class="q${b.v.length}">${b.v.map(v => `<li><h3>${E(v[0])}</h3><p>${E(v[1])}</p></li>`).join('')}</ul></section>`;
+    if (b.k === 'tappe') return `<section class="tappe">${H2(b.t)}<ol>${b.v.map(v => `<li><b>${E(v[0])}</b><p>${E(v[1])}</p></li>`).join('')}</ol></section>`;
+    if (b.k === 'listino') return listino(b.t, b.p, b.v);
+    if (b.k === 'frase') return `<section class="frase-grande"><p>${E(b.t)}</p>${b.p[0] ? `<small>${b.l ? `<a href="${b.l[0].replace(/&/g, '&amp;')}" target="_blank" rel="noopener">${E(b.p[0])}</a>` : E(b.p[0])}</small>` : ''}</section>`;
+    if (b.k === 'trio') return `<section class="trio">${b.arg.map(f => `<div data-profondo=".8">${img(f, { s: '(max-width:900px) 100vw, 33vw' })}</div>`).join('')}</section>`;
+    if (b.k === 'date') return palco({ h2: b.t, x: pp, scena: `data-scena="calendario" data-stato='${A({ date: b.v.map((v, i) => [...v[0].split(' '), v[1], i === b.v.length - 1 ? 1 : 0]).map(d => [d[0], d[1], d[d.length - 2], d[d.length - 1]]) })}'`, foto: b.arg[0], nota: 'Esempio: le date vere si fissano insieme.' });
+    if (b.k === 'sedi') return `<section class="sedi">${H2(b.t)}<ul>${b.v.map(v => `<li><h3>${E(v[0])}</h3><p>${E(v[1])}</p>${v[3] ? `<p>${E(v[3])}</p>` : ''}<div class="fila">${btn(mappa(s.nome + ' ' + v[1]), 'Apri la mappa')}${v[2].split('/').map(t => btn(tel39(t), 'Chiama ' + t.trim(), 'bordo')).join('')}</div></li>`).join('')}</ul></section>`;
+    throw new Error('blocco ' + b.k);
+  };
   /* scelta dei servizi in prima pagina */
   const scegli = (() => {
     const t = R.scegli || via(['Da dove vuoi cominciare?', 'Di cosa hai voglia?', 'Scegli e guarda da vicino', 'Cosa ti serve oggi?']);
@@ -124,20 +145,21 @@ function sito(s, ix) {
   /* testi di presentazione: via le frasi che parlano del sito */
   const chi = (R.chi || s.storia.slice(1).map(p => p.split(/(?<=[.!?]) /).filter(f => !/\bsito\b|portale|qui sopra|in alto|pagine larghe/i.test(f)).join(' ')).filter(Boolean));
   const centro = `<section class="doppia${ix % 2 ? '' : ' gira'}"><div class="doppia-foto" data-profondo="1">${img(R.fc)}</div><div class="doppia-testo">${H2(s.storia[0])}<p>${E(chi[0].split(/(?<=[.!?]) /).slice(0, 2).join(' '))}</p>${btn(PC + '.html', R.vc || 'Conosci ' + PS[0].replace(/^(L|I)/, x => x.toLowerCase()))}</div></section>`;
-  const prova = s.prova ? `<section class="frase-grande"><p>${E(/recensioni/.test(s.storia[0]) ? s.storia[0] : s.prova[0])}</p><small><a href="${s.prova[1].replace(/&/g, '&amp;')}" target="_blank" rel="noopener">${E(s.prova[0])}</a></small></section>` : '';
+  const prova = s.prova ? `<section class="frase-grande"><p>${E(/recensioni/.test(s.storia[0]) ? s.storia[0] : s.prova[0])}</p><small><a href="${s.prova[1].replace(/&/g, '&amp;')}" target="_blank" rel="noopener">Leggi le recensioni</a></small></section>` : '';
   /* apertura */
   const [lay, ...agg] = (R.a || 'piena').split(' '), tin = agg.join(' '), piena = lay === 'piena' || lay === 'centro', chiara = !piena && !/tinta|buia|colma/.test(tin), ALI = { cornice: 2, colonne: 1 }[lay] ? (R.ali || []) : [];
   const cb = piena ? ['pieno', 'vetro'] : ['scuro', 'bordo'];
-  const hh = s.h1.length > 46 ? 4 : 3.3;
+  const hh = R.hh || (s.h1.length > 46 ? 4 : 3.3);
   const orT = R.or ? 'id="adesso">Guarda gli orari' : null;
   const hero = `<section class="hero ${piena ? '' : 'piana '}${lay} ${tin.replace('tinta', 'colma')}"><div class="hero-foto" data-profondo="1">${img(R.f, { su: 1, s: piena || /basso|fascia/.test(lay) ? '100vw' : '(max-width:900px) 100vw, 55vw', p: R.fp, pm: R.fm })}</div>${ALI.map(f => `<div class="ali">${img(f, { s: '24vw', muta: 1, su: 1 }).replace('fetchpriority="high"', '')}</div>`).join('')}
 <div class="hero-testo"><h1${h(E(s.h1), `;--rg:${hh}`)}>${E(s.h1)}</h1><p>${E(s.sub)}</p><div class="fila">${btn('prenota.html', E(s.cta || 'Prenota'), cb[0])}${btn(PT + '.html', E(s.cta2 || TN), cb[1])}</div>${orT ? `<p class="adesso" ${orT}</p>` : ''}</div></section>`;
+  const altre = R.casa ? `<section class="porte${R.casa.length === 4 ? ' quattro' : ''}">${H2(R.casaT)}<div>${R.casa.map(([id, f, r]) => { const p = XP.find(x => x.id === id); if (!p) throw new Error('casa ' + id); return `<a href="${id}.html"><span>${img(f || p.foto, { s: '(max-width:900px) 100vw, 30vw', muta: 1 })}</span><strong>${E(p.n)}</strong><small>${E(r)}</small></a>`; }).join('')}</div></section>` : '';
   const ORD = [[storia, scegli, teaser, centro, prova], [scegli, teaser, storia, centro, prova], [prova, storia, teaser, scegli, centro], [centro, scegli, storia, teaser, prova]][R.o ?? ix % 3];
   /* pagine */
   const P = {};
-  P.index = { t: `${s.nome}, ${s.tipo.toLowerCase()} ${inA}`, d: s.sub, cl: 'casa' + (chiara ? ' chiara' : ''), c: hero + ORD.join('\n') };
+  P.index = { t: `${s.nome}, ${s.tipo.toLowerCase()} ${inA}`, d: s.sub, cl: 'casa' + (chiara ? ' chiara' : ''), c: hero + (altre ? [...ORD.slice(0, 3), altre, ...ORD.slice(3)] : ORD).join('\n') };
   P[PC] = { t: `${PS[0]}, ${s.nome} ${inA}`, d: chi[0], c: apre({ tono: 'pietra', h1: s.storia[0], p: E(chi[0]), foto: R.fc, az: btn('prenota.html', E(s.cta || 'Prenota')) + btn('contatti.html', 'Dove siamo', 'bordo') })
-    + (chi[1] ? `<section class="frase-grande"><p>${E(chi[1])}</p>${R.firma ? `<small>${E(R.firma)}</small>` : ''}</section>` : '') + `<section class="insieme">${img(R.q[R.q.length - 1][0], { s: '100vw' })}<div>${H2(R.ins || via(['Vieni a vedere com’è', 'Ti aspettiamo', 'Il resto te lo raccontiamo di persona', 'Passa a trovarci']))}<div class="fila">${btn('contatti.html', 'Come arrivare', 'pieno')}${btn(telH, 'Chiama ' + s.tel, 'vetro')}</div></div></section>` + (P._, '') + scegli };
+    + (chi[1] ? `<section class="frase-grande"><p>${E(chi[1])}</p>${R.firma ? `<small>${E(R.firma)}</small>` : ''}</section>` : '') + `<section class="insieme">${img(R.q[R.q.length - 1][0], { s: '100vw' })}<div>${H2(R.ins || via(['Vieni a vedere com’è', 'Ti aspettiamo', 'Il resto te lo raccontiamo di persona', 'Passa a trovarci']))}<div class="fila">${btn('contatti.html', 'Come arrivare', 'pieno')}${btn(telH, 'Chiama ' + s.tel, 'vetro')}</div></div></section>` + (s.X ? s.X.regia.pc.map(blocco).join('') + (altre || scegli) : scegli) };
   P[PE] = { t: `${PS[1]}, ${s.nome} ${inA}`, d: `${SV.map(v => v.n).join(', ')}: ${s.nome}, ${s.ind}, ${s.citta}.`, c: `<section class="indice"><div class="indice-foto tratt-foto" data-profondo="1">${[...new Set(SV.map(v => v.foto))].map((f, i) => img(f, { muta: 1, s: '45vw', su: !i }).replace('<img ', i ? '<img ' : '<img class="su" ')).join('')}</div><div>${H1(s.hs || PS[1])}<ul>${SV.map(v => `<li><a href="${v.id}.html" data-foto="${v.foto}">${img(v.foto, { muta: 1, s: '92px' })}<span><strong>${E(v.n)}</strong>${E(v.d)}</span></a></li>`).join('')}</ul><p class="dubbio">Non sai cosa scegliere? <a href="${PT}.html">${E(s.cta2 || TN)}</a></p></div></section>${durate()}` };
   const conta = {};
   SV.forEach((v, i) => {
@@ -147,10 +169,10 @@ function sito(s, ix) {
     const grp = (id, L, n) => `<div class="tasti" id="${id}" role="group" aria-label="${n}">${L.map((x, j) => `<button type="button" aria-pressed="${!j}">${x}</button>`).join('')}</div>`;
     const tin = T.tinte ? `<div class="tinte2" id="tinte" role="group" aria-label="Colori">${T.tinte.map((x, j) => `<button type="button" data-c="${x[1]}" title="${x[0]}" aria-label="${x[0]}" aria-pressed="${!j}" style="--c:${x[1]}"></button>`).join('')}</div><p class="tinta-n" id="tinta-n" aria-live="polite">${T.tinte[0][0]}</p>` : '';
     const attr = `data-scena="${T.scena}"${T.modo ? ` data-modo="${T.modo}"` : ''}${T.c ? ` data-c="${T.c}"` : ''}${T.et ? ` data-et="${T.et}"` : ''}${T.stato ? ` data-stato='${A(T.stato)}'` : ''}`;
-    let az = btn(link(v), 'Prenota ' + (R.pn || 'adesso')), extra = '', tono = T.tono || pk(['pietra', 'acqua', 'accento']);
+    let az = btn(link(v), 'Prenota ' + (R.pn || 'adesso')), extra = '', AN, tono = T.tono || pk(['pietra', 'acqua', 'accento']);
     if (T.dove === 'apre') {
       if (T.nota) extra = `<p class="nota">${T.nota}</p>`;
-      if (T.analisi) extra = `<div class="tasti" id="analisi" role="group" aria-label="Scegli la lettura">${ANALISI.map((x, j) => `<button type="button" aria-pressed="${!j}" data-t="${x[1]}">${x[0]}</button>`).join('')}</div><p class="nota" id="analisi-t" aria-live="polite">${ANALISI[0][1]}</p>`;
+      if (T.analisi) extra = `<div class="tasti" id="analisi" role="group" aria-label="Scegli la lettura">${(AN = Array.isArray(T.analisi) ? T.analisi : ANALISI).map((x, j) => `<button type="button" aria-pressed="${!j}" data-t="${x[1]}">${x[0]}</button>`).join('')}</div><p class="nota" id="analisi-t" aria-live="polite">${AN[0][1]}</p>`;
       if (T.smalti) { extra = `<div class="smalti" id="smalti" role="group" aria-label="Colori">${[['Rosso vivo', '#c3122a'], ['Fucsia', '#d92b78'], ['Prugna', '#4c1f33'], ['Cipria', '#d9a08f'], ['Corallo', '#f0593e'], ['Notte', '#1c2541'], ['Salvia', '#6f8a6c'], ['Cioccolato', '#4a2a1e']].map((x, j) => `<button type="button" data-c="${x[1]}" title="${x[0]}" aria-label="${x[0]}" aria-pressed="${!j}" style="--c:${x[1]}"></button>`).join('')}</div><p class="nota smalto" id="smalto-n" aria-live="polite">Rosso vivo</p>`; const l = link(v) + (v.p ? '&amp;' : '?') + 'colore='; az = `<a class="btn scuro" id="smalto-l" data-h="${l}" href="${l}Rosso%20vivo">Prenota con questo colore</a>`; }
       if (T.scena === 'sole') extra = scala('sole-c', ['Mese', 0, 100, 10, 'Aprile', 'Settembre']).replace('id="sole-c-v" for="sole-c"', 'id="sole-v" for="sole-c"') + '<p class="nota" id="sole-t" aria-live="polite"></p>';
       if (T.cur) extra = cur;
@@ -158,15 +180,17 @@ function sito(s, ix) {
     }
     const cop = apre({ tono, h1: v.n, p: E(v.d), extra: dur + extra, az, foto, scena: T.dove === 'apre' ? attr : null });
     const pal = T.dove === 'palco' ? palco({ h2: pk(T.h2), x: (T.p ? `<p>${T.p}</p>` : '') + (T.forme ? grp('forme', T.forme, 'Forma') : '') + (T.arti ? grp('arti', T.arti, 'Disegno') : '') + tin + (T.cur ? `<div class="con-cursore">${cur}</div>` : ''), scena: attr, foto: FS[T.scena] || v.foto, nota: T.notap }) : '';
-    const sd = seduta(pk(['Come va, passo per passo', 'Cosa succede qui', 'In tre momenti', 'Come funziona']), pk(sed)), on = onesta(T.on);
-    P[v.id] = { t: `${v.n}, ${s.nome} ${inA}`, d: v.d, c: cop + (vi % 2 ? pal + on + sd : pal + sd + on) + poi(SV[(i + 1) % SV.length]) };
+    const sd = seduta(pk(FR.sed || ['Come va, passo per passo', 'Cosa succede qui', 'In tre momenti', 'Come funziona']), pk(sed)), on = onesta(T.on);
+    const lis = v.Q && v.Q.voci.length ? listino(FR.voci || 'Cosa puoi chiedere', [FR.prezzi || ''].filter(Boolean), v.Q.voci) : '', bl = v.Q ? v.Q.B.map(blocco).join('') : '';
+    P[v.id] = { t: `${v.n}, ${s.nome} ${inA}`, d: v.d, c: cop + (vi % 2 ? pal + bl + lis + on + sd : pal + sd + bl + lis + on) + poi(SV[(i + 1) % SV.length]) };
   });
   P[PT] = { t: `${TN}, ${s.nome} ${inA}`, d: s.tool.p, st: 1, c: `<section class="officina"><div>${H1(s.tool.h)}<p class="sotto">${E(s.tool.p)}</p>${box}</div><div class="officina-scena${/lampada|premi/.test(TSC) ? '' : ' solo3d'}${SF.test(TSC) ? ' su-foto' : ''}" ${scT(0)}>${img(fotoT)}</div></section>${poi(SV[0])}` };
-  const dg = [...s.faq, ...(hair ? [['Posso portare una foto?', 'Sì, aiuta molto. Poi si guarda insieme cosa si può fare con il tuo capello.']] : nail ? [['Se si solleva un’unghia?', 'Chiama subito: si sistema in pochi minuti, se non aspetti troppo.']] : [['Posso prenotare più cose insieme?', 'Sì. Scegli la prima dalla prenotazione e scrivi le altre: ti proponiamo un orario unico.']]), ['Come disdico?', 'Con una telefonata o dal messaggio di promemoria. Se lo fai il giorno prima, il posto va a un’altra persona.'], ['Si può pagare con la carta?', 'I metodi di pagamento li confermiamo con il titolare prima di mettere il sito online.']];
-  P.domande = { t: `Domande, ${s.nome} ${inA}`, d: dg.map(x => x[0]).slice(0, 3).join(' '), c: `<section class="domande"><div>${H1('Domande')}</div><div>${dg.map((x, i) => `<details${i ? '' : ' open'}><summary>${E(x[0])}</summary><p>${E(x[1])}</p></details>`).join('')}</div></section>${teaser}` };
-  P.prenota = { t: `Prenota, ${s.nome} ${inA}`, d: `Scegli cosa, giorno e ora. ${s.nome}, ${s.ind}, ${s.citta}.`, c: `<section class="prenota"><div class="pren-testo">${H1(R.pt || via(['Quando vieni?', 'Scegli la tua ora', 'Prenota']))}<p>Tre scelte e hai finito. Se preferisci parlare con qualcuno, <a href="${telH}">chiama ${s.tel}</a>.</p></div><div class="agenda" id="agenda" data-v='${A(s.pren.map((q, i) => [q[0].replace(/'/g, '’'), parseInt((q[1].match(/\d+/) || [30])[0]), PK[i]]))}'></div></section>` };
+  XP.forEach((p, i) => { P[p.id] = { t: `${p.n}, ${s.nome} ${inA}`, d: p.p[0], c: apre({ tono: ['acqua', 'pietra', 'accento'][i % 3], h1: p.h1, p: p.p.map(E).join('</p><p>'), foto: p.foto, az: btn('prenota.html', E(s.cta || 'Prenota')) + btn(telH, 'Chiama ' + s.tel, 'bordo') }) + p.B.map(blocco).join('') + (i + 1 < XP.length ? `<a class="poi" href="${XP[i + 1].id}.html"><span class="poi-foto" data-profondo=".8">${img(XP[i + 1].foto, { s: '100vw', muta: 1 })}</span><span class="poi-testo"><small>Continua con</small><strong${h(XP[i + 1].n)}>${E(XP[i + 1].n)}</strong><span>${E(XP[i + 1].h1)}</span></span></a>` : poi(SV[0])) }; });
+  const dg = s.X ? s.faq : [...s.faq, ...(hair ? [['Posso portare una foto?', 'Sì, aiuta molto. Poi si guarda insieme cosa si può fare con il tuo capello.']] : nail ? [['Se si solleva un’unghia?', 'Chiama subito: si sistema in pochi minuti, se non aspetti troppo.']] : [['Posso prenotare più cose insieme?', 'Sì. Scegli la prima dalla prenotazione e scrivi le altre: ti proponiamo un orario unico.']]), ['Come disdico?', 'Con una telefonata o dal messaggio di promemoria. Se lo fai il giorno prima, il posto va a un’altra persona.'], ['Si può pagare con la carta?', 'I metodi di pagamento li confermiamo con il titolare prima di mettere il sito online.']];
+  P.domande = { t: `Domande, ${s.nome} ${inA}`, d: dg.map(x => x[0]).slice(0, 3).join(' '), c: `<section class="domande"><div>${H1(FR.domande || 'Domande')}</div><div>${dg.map((x, i) => `<details${i ? '' : ' open'}><summary>${E(x[0])}</summary><p>${E(x[1])}</p></details>`).join('')}</div></section>${teaser}` };
+  P.prenota = { t: `Prenota, ${s.nome} ${inA}`, d: `Scegli cosa, giorno e ora. ${s.nome}, ${s.ind}, ${s.citta}.`, c: `<section class="prenota"><div class="pren-testo">${H1(R.pt || via(['Quando vieni?', 'Scegli la tua ora', 'Prenota']))}<p>${E(FR.pren || 'Tre scelte e hai finito. Se preferisci parlare con qualcuno,')} <a href="${telH}">chiama ${s.tel}</a>.</p></div><div class="agenda" id="agenda" data-v='${A(s.pren.map((q, i) => [q[0].replace(/'/g, '’'), parseInt((q[1].match(/\d+/) || [30])[0]), PK[i]]))}'></div></section>` };
   const NG = ['', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'], hm = m => Math.floor(m / 60) + ':' + ('0' + m % 60).slice(-2);
-  P.contatti = { t: `Contatti, ${s.nome} ${inA}`, d: `${s.nome}, ${s.ind}, ${s.citta}. Telefono ${s.tel}.`, c: `<section class="dove"><div>${H1(E(s.ind))}<p>${E(s.citta)} (${s.prov})</p><div class="fila">${btn(MAPPA, 'Apri la mappa')}${btn(telH, 'Chiama ' + s.tel, 'bordo')}${WA ? btn(WA, 'WhatsApp', 'bordo') : ''}</div>${R.or ? '<p class="adesso" id="adesso">Guarda gli orari qui accanto</p>' : ''}</div><div>${R.or ? `<table id="orari"><caption>Orari</caption><tbody>${[1, 2, 3, 4, 5, 6, 7].map(g => { const o = R.or[g % 7]; return `<tr data-g="${g % 7}"><th scope="row">${NG[g]}</th><td>${o === undefined ? 'da confermare' : o ? hm(o[0]) + ' - ' + hm(o[1]) : 'Chiuso'}</td></tr>`; }).join('')}</tbody></table><p class="fonte">Da fonti pubbliche, da confermare.</p>` : `<h2>Orari</h2><p class="nota-orari">Non li abbiamo trovati in una fonte sicura: li inseriamo con voi, giorno per giorno, e qui comparirà se siete aperti in questo momento.</p>`}</div></section><section class="insieme">${img(R.f, { s: '100vw', p: R.fp })}<div>${H2(R.ins2 || 'L’ora giusta è libera')}${btn('prenota.html', E(s.cta || 'Prenota'), 'pieno')}</div></section>` };
+  P.contatti = { t: `Contatti, ${s.nome} ${inA}`, d: `${s.nome}, ${s.ind}, ${s.citta}. Telefono ${s.tel}.`, c: `<section class="dove"><div>${H1(E(s.ind))}<p>${E(s.citta)} (${s.prov})</p><div class="fila">${btn(MAPPA, 'Apri la mappa')}${btn(telH, 'Chiama ' + s.tel, 'bordo')}${WA ? btn(WA, 'WhatsApp', 'bordo') : ''}</div>${R.or ? '<p class="adesso" id="adesso">Guarda gli orari qui accanto</p>' : ''}</div><div>${R.or ? `<table id="orari"><caption>Orari</caption><tbody>${[1, 2, 3, 4, 5, 6, 7].map(g => { const o = R.or[g % 7]; return `<tr data-g="${g % 7}"><th scope="row">${NG[g]}</th><td>${o === undefined ? 'da confermare' : o ? hm(o[0]) + ' - ' + hm(o[1]) + (o[2] ? ', ' + hm(o[2]) + ' - ' + hm(o[3]) : '') : 'Chiuso'}</td></tr>`; }).join('')}</tbody></table><p class="fonte">${E(FR.orari || 'Da fonti pubbliche, da confermare.')}</p>` : `<h2>Orari</h2><p class="nota-orari">Non li abbiamo trovati in una fonte sicura: li inseriamo con voi, giorno per giorno, e qui comparirà se siete aperti in questo momento.</p>`}</div></section><section class="insieme">${img(R.f, { s: '100vw', p: R.fp })}<div>${H2(R.ins2 || 'L’ora giusta è libera')}${btn('prenota.html', E(s.cta || 'Prenota'), 'pieno')}</div></section>` };
   /* scrittura */
   const fav = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='${c.acc}'/><text x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' text-anchor='middle' fill='${c.on}'>${logo.replace(/^L[’']/, '')[0]}</text></svg>`)}`;
   const LD = { '@context': 'https://schema.org', '@type': hair ? 'HairSalon' : nail ? 'NailSalon' : 'BeautySalon', name: s.nome, address: { '@type': 'PostalAddress', streetAddress: s.ind, addressLocality: citta, addressRegion: s.prov, addressCountry: 'IT' }, telephone: '+39 ' + s.tel, url: BASE };
@@ -190,6 +214,10 @@ ${piede(id)}
 </body></html>
 `);
   }
+  /* pagine di versioni precedenti: restano raggiungibili e portano all'elenco */
+  if (s.X) fs.readdirSync(DIR).filter(f => f.endsWith('.html') && !P[f.slice(0, -5)]).forEach(f => fs.writeFileSync(path.join(DIR, f), `<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Pagina spostata, ${E(s.nome)}</title><meta http-equiv="refresh" content="0;url=${PE}.html"></head><body><h1>Pagina spostata</h1><p><a href="${PE}.html">Vai a ${PS[1]}</a></p></body></html>
+`));
   return Object.keys(P);
 }
 module.exports = { DATI, REGIA };
