@@ -1,0 +1,2 @@
+@font-face{font-family:"Rozha One";src:url(/anteprima/fonts/RozhaOne-bb35a7.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Karla";src:url(/anteprima/fonts/Karla-3006de.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--notte:#1c2c5b;--petrolio:#2d4a9e;--su:#ffffff;--acqua:#f6d6d2;--pietra:#e9eef8;--carta:#ffffff;--testo:#1c2c5b;--tenue:#4d5b81;--chiaro:#ffffff;--fd:"Rozha One",Georgia,serif;--fb:"Karla",system-ui,sans-serif;--pd:400;--k:1.039;--ls:-.02em;--rb:99px;--ri:10px;--rf:8px;--n:5;--wn:5.92;--corallo:#96a5cf}

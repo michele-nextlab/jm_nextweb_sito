@@ -1,0 +1,2 @@
+@font-face{font-family:"Fredoka";src:url(/anteprima/fonts/Fredoka-9591ef.woff2) format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"Nunito";src:url(/anteprima/fonts/Nunito-166202.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--notte:#33265c;--petrolio:#d5402b;--su:#ffffff;--acqua:#ffd9c4;--pietra:#fff1e8;--carta:#ffffff;--testo:#33265c;--tenue:#64577e;--chiaro:#ffffff;--fd:"Fredoka",Georgia,serif;--fb:"Nunito",system-ui,sans-serif;--pd:600;--k:1.083;--ls:-.03em;--rb:99px;--ri:18px;--rf:28px;--n:6;--wn:2.44;--corallo:#d5402b}

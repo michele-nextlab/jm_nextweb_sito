@@ -1,0 +1,2 @@
+@font-face{font-family:"Caudex";src:url(/anteprima/fonts/Caudex-58f8dd.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Sora";src:url(/anteprima/fonts/Sora-0d0e5e.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--notte:#193b38;--petrolio:#0d6b5f;--su:#ffffff;--acqua:#dce5da;--pietra:#f2efe6;--carta:#ffffff;--testo:#193b38;--tenue:#4d6662;--chiaro:#ffffff;--fd:"Caudex",Georgia,serif;--fb:"Sora",system-ui,sans-serif;--pd:700;--k:1.073;--ls:-.04em;--rb:99px;--ri:12px;--rf:100px;--n:6;--wn:1.77;--corallo:#86b5af}

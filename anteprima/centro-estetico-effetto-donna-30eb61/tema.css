@@ -1,0 +1,2 @@
+@font-face{font-family:"Italiana";src:url(/anteprima/fonts/Italiana-dca43a.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Mulish";src:url(/anteprima/fonts/Mulish-50220d.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--notte:#3d0b1c;--petrolio:#8f1239;--su:#ffffff;--acqua:#eccfd3;--pietra:#f7ecec;--carta:#fffafa;--testo:#3d0b1c;--tenue:#714a56;--chiaro:#fffdfd;--fd:"Italiana",Georgia,serif;--fb:"Mulish",system-ui,sans-serif;--pd:400;--k:1.129;--ls:-.02em;--rb:99px;--ri:8px;--rf:6px;--n:6;--wn:5.55;--corallo:#c7899c}

@@ -1,0 +1,2 @@
+@font-face{font-family:"Gupter";src:url(/anteprima/fonts/Gupter-b5b945.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Cabin";src:url(/anteprima/fonts/Cabin-446914.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--notte:#2f3a26;--petrolio:#c02f56;--su:#ffffff;--acqua:#f7d9d6;--pietra:#fdf4ef;--carta:#ffffff;--testo:#2f3a26;--tenue:#585f4e;--chiaro:#ffffff;--fd:"Gupter",Georgia,serif;--fb:"Cabin",system-ui,sans-serif;--pd:500;--k:1.220;--ls:-.02em;--rb:99px;--ri:14px;--rf:160px;--n:6;--wn:5.02;--corallo:#e097ab}

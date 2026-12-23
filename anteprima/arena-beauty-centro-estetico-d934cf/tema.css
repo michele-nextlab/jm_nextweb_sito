@@ -1,0 +1,2 @@
+@font-face{font-family:"Cinzel";src:url(/anteprima/fonts/Cinzel-e7ed1a.woff2) format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"Mulish";src:url(/anteprima/fonts/Mulish-50220d.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--notte:#40261c;--petrolio:#9c3a1c;--su:#ffffff;--acqua:#e8d2ae;--pietra:#f3e7d3;--carta:#fffaf1;--testo:#40261c;--tenue:#6b5448;--chiaro:#fffdf8;--fd:"Cinzel",Georgia,serif;--fb:"Mulish",system-ui,sans-serif;--pd:600;--k:0.863;--ls:-.03em;--rb:2px;--ri:4px;--rf:0px;--n:5;--wn:7.02;--corallo:#ce9d8e}
